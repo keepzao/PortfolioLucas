@@ -76,6 +76,28 @@ window.SITE = (() => {
 
   addEventListener('load', () => ScrollTrigger.refresh());
 
+  /* menu + scroll badge: black over light/pink backgrounds, white over dark ones */
+  const toned = [...document.querySelectorAll('.bar > *, .badge')];
+  if (toned.length) {
+    const lin = v => (v /= 255) <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4);
+    const lum = c => { const m = c.match(/[\d.]+/g); if (!m || (m[3] != null && +m[3] < .5)) return null; return .2126 * lin(+m[0]) + .7152 * lin(+m[1]) + .0722 * lin(+m[2]); };
+    const behind = (x, y) => {
+      for (const el of document.elementsFromPoint(x, y)) {
+        if (toned.some(t => t.contains(el))) continue;
+        const l = lum(getComputedStyle(el).backgroundColor); if (l != null) return l;
+      }
+      return lum(getComputedStyle(document.body).backgroundColor) || 0;
+    };
+    let last = 0;
+    const tone = now => {
+      requestAnimationFrame(tone); if (now - last < 110) return; last = now;
+      toned.forEach(t => { const r = t.getBoundingClientRect(); if (!r.width) return;
+        const v = behind(r.left + r.width / 2, r.top + r.height / 2) > .2 ? 'light' : 'dark';
+        if (t.dataset.tone !== v) t.dataset.tone = v; });
+    };
+    requestAnimationFrame(tone);
+  }
+
   /* videos that follow the scroll.
      Online (Netlify serves byte ranges) the file loads directly, which is what iPhones need.
      Only the local preview server can't seek, so there the video is loaded whole as a blob.

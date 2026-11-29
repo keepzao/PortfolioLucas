@@ -46,8 +46,19 @@ async function init() {
     const tex = new THREE.CanvasTexture(cv);
     tex.colorSpace = THREE.SRGBColorSpace; tex.generateMipmaps = false; tex.minFilter = THREE.LinearFilter;
     tex.wrapT = THREE.ClampToEdgeWrapping; tex.repeat.set(1, 1 / 3);
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: tex, alphaTest: .5, toneMapped: false }));
-    scene.add(m); return { m, cv, tex };
+    const mat = new THREE.MeshBasicMaterial({ map: tex, alphaTest: .5, toneMapped: false });
+    const U = { uMx: { value: 0 }, uAmp: { value: 0 }, uTilt: { value: 0 }, uW: { value: .08 }, uT: { value: 0 } };
+    mat.onBeforeCompile = sh => {
+      Object.assign(sh.uniforms, U);
+      sh.vertexShader = 'uniform float uMx, uAmp, uTilt, uW, uT;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+        float d = (position.x - uMx) / uW, g = exp(-d * d);
+        transformed.x += (position.x - uMx) * g * uAmp * .9;                       // letters push apart (lens)
+        transformed.y *= 1. + g * uAmp * (.55 + .12 * sin(uT * 9. + position.x * 40.));   // and swell taller, jiggling
+        transformed.y += g * uTilt * (position.x - uMx) * 6.;                       // lean with the mouse speed
+      `);
+    };
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1, 240, 1), mat);
+    scene.add(m); return { m, cv, tex, U, amp: 0, vel: 0, tilt: 0, mx: 0, half: .5 };
   });
 
   let K = 1, W = 1, H = 1;                       // world units per css pixel
@@ -68,6 +79,7 @@ async function init() {
       const mH = c.measureText('H'), asc = mH.actualBoundingBoxAscent;
       let x = (cv.width - total) / 2; const y = cv.height / 2 + asc / 2;
       segs.forEach(([t, col]) => { c.fillStyle = col; c.fillText(t, x, y); x += c.measureText(t).width; });
+      planes[i].half = total / cv.width / 2; planes[i].U.uW.value = Math.min(.09, 150 / W);
       tex.needsUpdate = true;
       const [wx, wy] = toWorld(W / 2, r.top - box.top + lh / 2);
       m.scale.set(W * K, lh * K, 1); m.position.set(wx, wy, 0);
@@ -211,7 +223,10 @@ async function init() {
 
   /* ---------- loop ---------- */
   const M = { x: 0, y: 0, tx: 0, ty: 0 };
-  addEventListener('pointermove', e => { M.tx = e.clientX / innerWidth - .5; M.ty = e.clientY / innerHeight - .5; }, { passive: true });
+  const P = { x: -1e4, y: -1e4, vx: 0 };
+  addEventListener('pointermove', e => { M.tx = e.clientX / innerWidth - .5; M.ty = e.clientY / innerHeight - .5;
+    if (e.pointerType === 'mouse') { P.vx = e.clientX - P.x; P.x = e.clientX; P.y = e.clientY; } }, { passive: true });
+  document.addEventListener('pointerleave', () => { P.x = P.y = -1e4; });
   const clock = new THREE.Clock();
   const PINK = new THREE.Color(0xffe3ef), PALE = new THREE.Color(0xffffff);
   // adaptive quality: if the machine can't keep up, drop resolution and the colour dispersion
@@ -231,7 +246,15 @@ async function init() {
     planes.forEach((p, i) => {   // follow the DOM lines (intro layer + scroll layer), in percent of the line height
       const v = (gsap.getProperty(lineEls[i][0], 'yPercent') + gsap.getProperty(lineEls[i][1], 'yPercent')) / 115;
       p.tex.offset.y = 1 / 3 + Math.max(-1, Math.min(1, v)) / 3;
+      // hover: only over the letters of a line that is on screen
+      const r = domLines[i].getBoundingClientRect(), lx = P.x / W - .5;
+      const on = !reduce && !BRK.on && Math.abs(v) < .3 && P.y > r.top && P.y < r.bottom && Math.abs(lx) < p.half + .01;
+      if (on) p.mx += (lx - p.mx) * .25;
+      p.vel += ((on ? 1 : 0) - p.amp) * .09; p.vel *= .8; p.amp += p.vel;           // spring: overshoots, then settles
+      p.tilt += ((on ? Math.max(-1, Math.min(1, P.vx / 40)) : 0) - p.tilt) * .12;
+      p.U.uMx.value = p.mx; p.U.uAmp.value = p.amp * .6; p.U.uTilt.value = p.tilt * .05; p.U.uT.value = t;
     });
+    P.vx *= .85;
     // pink world rising from the bottom (same motion as the DOM curve)
     const R = curve.scale.x, topPx = H + (-.4 * H - H) * S.curve;           // top edge: 100% → -40vh
     curve.position.y = -((topPx - H / 2) * K) - R;

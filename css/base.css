@@ -35,7 +35,9 @@ body::after{content:"";position:fixed;inset:-50%;z-index:300;pointer-events:none
 @media not ((hover:hover) and (pointer:fine)){ .cur{display:none} }
 
 /* top bar */
-.bar{position:fixed;inset:0 0 auto 0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:18px var(--pad);pointer-events:none;mix-blend-mode:difference;color:#fff}
+.bar{position:fixed;inset:0 0 auto 0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:18px var(--pad);pointer-events:none;color:#fff}
+.bar > *,.badge{transition:color .35s ease}
+.bar [data-tone=light],.badge[data-tone=light]{color:#0B0A0B}
 .bar > *{pointer-events:auto}
 .bar .logo{font-family:var(--serif);font-size:24px;letter-spacing:-.01em;line-height:1}
 .bar .logo i{font-style:italic}
@@ -85,6 +87,7 @@ em{font-weight:inherit}
 .bar .lang button{font:600 10px/1 var(--sans);letter-spacing:.08em;padding:5px 7px;border-radius:99px;color:inherit;opacity:.55;cursor:pointer}
 .bar .lang button.on{opacity:1;background:currentColor}
 .bar .lang button.on{color:inherit}
-.bar .lang button.on{-webkit-text-fill-color:#000;mix-blend-mode:normal}
+.bar .lang button.on{-webkit-text-fill-color:#0B0A0B;mix-blend-mode:normal}
+.bar [data-tone=light] .lang button.on{-webkit-text-fill-color:#F6EFEA}
 @media (max-width:760px){ .bar nav .lang{display:inline-flex} }
 @media (max-width:760px){ .bar .logo{white-space:nowrap} .bar nav{gap:14px} .bar nav a.keep{white-space:nowrap} }

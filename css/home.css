@@ -42,7 +42,7 @@ main{position:relative;z-index:1}
 .reel:hover{transform:scale(1.05) rotate(-2deg)}
 .reel video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .reel span{position:absolute;left:10px;top:8px;color:#fff;background:rgba(0,0,0,.45);padding:3px 8px;border-radius:99px}
-.badge{position:absolute;right:var(--pad);bottom:22px;z-index:5;width:104px;height:104px;mix-blend-mode:difference;color:#fff}
+.badge{position:absolute;right:var(--pad);bottom:22px;z-index:5;width:104px;height:104px;color:#fff}
 .badge svg{width:100%;height:100%;animation:spin 14s linear infinite}
 .badge text{font-family:"DM Sans",sans-serif;font-size:8.6px;font-weight:600;letter-spacing:.18em;fill:currentColor}
 .badge i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:22px}
