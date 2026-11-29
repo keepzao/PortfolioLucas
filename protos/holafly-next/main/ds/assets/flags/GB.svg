@@ -1,0 +1,36 @@
+<svg width="32" height="24" viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_1_205)">
+<g clip-path="url(#clip1_1_205)">
+<mask id="mask0_1_205" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="24">
+<rect width="32" height="24" fill="white"></rect>
+</mask>
+<g mask="url(#mask0_1_205)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M0 0V24H32V0H0Z" fill="#2E42A5"></path>
+<mask id="mask1_1_205" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="24">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M0 0V24H32V0H0Z" fill="white"></path>
+</mask>
+<g mask="url(#mask1_1_205)">
+<mask id="mask2_1_205" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="24">
+<rect width="32" height="24" fill="white"></rect>
+</mask>
+<g mask="url(#mask2_1_205)">
+<path d="M-1.87205 0.621675L1.18927 -3.21367L33.9998 23.3789L30.9384 27.2142L-1.87205 0.621675Z" fill="white"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M-1.73096 -0.384243L-0.676474 -1.68207L15.345 11.8979L17.8435 11.065L34.5747 24.7925L33.5452 26.1103L17.5211 12.9352L15.0029 13.7745L-1.73096 -0.384243Z" fill="#E31D1C"></path>
+<rect width="4.9073" height="47.3017" transform="matrix(-0.62383 -0.78156 -0.78156 0.62383 36.0791 -0.836304)" fill="white"></rect>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M32.8584 0.615696L31.8039 -0.682129L16.7825 11.8978L14.284 11.065L-1.44724 23.7925L-0.417755 25.1102L14.6064 12.9351L17.1245 13.7745L32.8584 0.615696Z" fill="#E31D1C"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M19.5101 -1H12.4943V8.28571H-16.6865V15.7143H12.4943V25H19.5101V15.7143H48.7421V8.28571H19.5101V-1Z" fill="#F50100"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M12.4943 8.28571H-24.6865V15.7143H12.4943V41H19.5101V15.7143H56.7421V8.28571H19.5101V-25H12.4943V8.28571ZM13.8871 -23.6071V9.67857H-23.2937V14.3214H13.8871V39.6071H18.1173V14.3214H55.3492V9.67857H18.1173V-23.6071H13.8871Z" fill="white"></path>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_1_205">
+<rect width="32" height="24" fill="white"></rect>
+</clipPath>
+<clipPath id="clip1_1_205">
+<rect width="32" height="24" fill="white"></rect>
+</clipPath>
+</defs>
+</svg>

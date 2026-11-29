@@ -1,0 +1,19 @@
+/* REVIEW HUB ONLY · Material Symbols Rounded self-hosted (same glyphs the Lab loads from Google Fonts). */
+@font-face { font-family: 'Material Symbols Rounded'; font-style: normal; font-weight: 300 400; font-display: block; src: url('../ds/fonts/MaterialSymbolsRounded.woff2') format('woff2'); }
+
+/* REVIEW HUB ONLY · motion restored. In the Lab, embed=1 is the capture mode: [data-embed="1"] * { animation:none !important }
+   freezes every animation so screenshots are deterministic. The review player needs only the device-true layout, so
+   bridge.js swaps data-embed → data-review on the root once mounted (the Lab file is untouched) and the same three
+   layout rules are re-declared here. The approved motion then runs exactly as authored (durations, easing, delays). */
+[data-review="1"] { padding: 0 !important; background: var(--bg-primary) !important; gap: 0 !important; align-items: flex-start !important; }
+[data-review="1"] [data-phone] { border-radius: 0 !important; box-shadow: none !important; }
+[data-review="1"] [data-hf-stamp] { display: none !important; }
+
+/* REVIEW HUB ONLY · crisp rendering inside the scaled device (16-set).
+   Root cause of the blur: the Lab's entrance keyframes rest at `transform: translateY(0)` / `scale(1)` with
+   `animation-fill-mode: both`, so an animated card keeps an identity transform forever → own compositing layer →
+   rasterised at 1x and resampled by the shell's scale, while non-transformed siblings render at the final scale.
+   Redeclaring the keyframes with `transform: none` is not reliable in Chromium (the from-frame can be held), so bridge.js
+   releases finished entrance animations instead (see `settle()`); the class below is what it applies. Loops are untouched. */
+[data-review="1"] .hf-settled { animation: none !important; transform: none !important; opacity: 1 !important; }
+[data-review="1"] .lab-tap:not(:active) { transform: none; }

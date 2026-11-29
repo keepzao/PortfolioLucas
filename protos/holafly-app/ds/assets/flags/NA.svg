@@ -1,0 +1,28 @@
+<svg width="32" height="24" viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_1_133)">
+<g clip-path="url(#clip1_1_133)">
+<mask id="mask0_1_133" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="24">
+<rect width="32" height="24" fill="white"></rect>
+</mask>
+<g mask="url(#mask0_1_133)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M0 0V24H32V0H0Z" fill="#009933"></path>
+<mask id="mask1_1_133" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="24">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M0 0V24H32V0H0Z" fill="white"></path>
+</mask>
+<g mask="url(#mask1_1_133)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M0 0V24L32 0H0Z" fill="#3195F9"></path>
+<path d="M33.2603 -2.56006L35.6021 2.47998L35.9595 3.24951L35.2583 3.72803L0.42627 27.437L-0.481934 28.0552L-1.01221 27.0933L-3.87842 21.9019L-4.32275 21.0962L-3.55713 20.5864L31.7983 -2.97021L32.769 -3.6167L33.2603 -2.56006Z" fill="#E31D1C" stroke="#F7FCFF" stroke-width="2"></path>
+<path d="M7.83789 3.24493L9.76562 2.49396L9.01465 4.42169L11.0596 4.73517L9.44531 6.03009L11.0596 7.32404L9.01465 7.63751L9.76562 9.56525L7.83789 8.81427L7.52441 10.8592L6.23047 9.24493L4.93555 10.8592L4.62207 8.81427L2.69434 9.56525L3.44531 7.63751L1.40039 7.32404L3.01465 6.03009L1.40039 4.73517L3.44531 4.42169L2.69434 2.49396L4.62207 3.24493L4.93555 1.20001L6.23047 2.81427L7.52441 1.20001L7.83789 3.24493ZM6.23047 3.53009C4.84976 3.53009 3.73047 4.64938 3.73047 6.03009C3.73071 7.4106 4.84991 8.53009 6.23047 8.53009C7.61082 8.52985 8.73023 7.41045 8.73047 6.03009C8.73047 4.64953 7.61097 3.53033 6.23047 3.53009ZM6.23047 4.03009C7.33483 4.03033 8.23047 4.92567 8.23047 6.03009C8.23023 7.1343 7.33468 8.02985 6.23047 8.03009C5.12605 8.03009 4.23071 7.13445 4.23047 6.03009C4.23047 4.92552 5.1259 4.03009 6.23047 4.03009Z" fill="#FECA00"></path>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_1_133">
+<rect width="32" height="24" fill="white"></rect>
+</clipPath>
+<clipPath id="clip1_1_133">
+<rect width="32" height="24" fill="white"></rect>
+</clipPath>
+</defs>
+</svg>

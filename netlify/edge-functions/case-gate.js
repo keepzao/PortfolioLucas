@@ -41,11 +41,16 @@ export default async (request, context) => {
   const pass = Netlify.env.get("CASE_PASSWORD") || "";
   const token = pass ? await tokenFor(pass) : "";
 
+  const isProto = url.pathname.startsWith("/protos/");   // the live prototypes inside the case iPhones
+
   if (token && sameString(readCookie(request, COOKIE), token)) {
     const res = await context.next();
-    res.headers.set("cache-control", "private, no-store");
+    res.headers.set("cache-control", isProto ? "private, max-age=3600" : "private, no-store");
     return res;
   }
+
+  // prototypes are only reachable from an unlocked case: no password screen, just "locked"
+  if (isProto) return new Response("Locked. Open the case first.", { status: 401, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
 
   if (request.method === "POST") {
     const form = await request.formData().catch(() => null);
@@ -68,5 +73,5 @@ export default async (request, context) => {
 };
 
 export const config = {
-  path: ["/holafly", "/holafly.html", "/nubank", "/nubank.html", "/xp", "/xp.html"],
+  path: ["/holafly", "/holafly.html", "/nubank", "/nubank.html", "/xp", "/xp.html", "/protos/*"],
 };

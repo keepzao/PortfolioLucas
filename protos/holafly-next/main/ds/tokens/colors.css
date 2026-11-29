@@ -1,0 +1,209 @@
+/* ============================================================
+   Holafly / Volare — Color tokens (CSS)
+   Auto-generated from tokens/primitives.json + tokens/semantic.json
+   DO NOT EDIT — run `node tokens/generate.mjs` instead.
+   ------------------------------------------------------------
+   Layer 1 — Primitives  (--color-*, --gradient-*)
+   Layer 2 — Semantics   (--bg-*, --text-*, --icon-*, --border-*,
+                          --interaction-*, --feedback-*)
+
+   Always consume Layer 2 in components.
+   Edit Layer 1 to recolor the system; edit Layer 2 to remap intent.
+   ============================================================ */
+
+:root {
+  /* ============================================================
+     LAYER 1 — PRIMITIVES
+     ============================================================ */
+
+  /* Amber */
+  --color-amber-100: #FFF8EC;
+  --color-amber-200: #FFEAC0;
+  --color-amber-300: #FFCE6A;
+  --color-amber-400: #F8BA3D;
+  --color-amber-500: #C17B18;
+  --color-amber-600: #835617;
+
+  /* Baby Blue */
+  --color-baby-blue-100: #F8FDFF;
+  --color-baby-blue-200: #EDF9FE;
+  --color-baby-blue-300: #DCF4FF;
+  --color-baby-blue-400: #BFEBFF;
+  --color-baby-blue-500: #90C6DE;
+  --color-baby-blue-600: #176C93;
+
+  /* Blue */
+  --color-blue-100: #EBF3FF;
+  --color-blue-200: #BDD7FF;
+  --color-blue-300: #62A0FF;
+  --color-blue-400: #327DF0;
+  --color-blue-500: #2065CE;
+  --color-blue-600: #002968;
+
+  /* Green */
+  --color-green-100: #EDFFF4;
+  --color-green-200: #C5FFDB;
+  --color-green-300: #74FAA7;
+  --color-green-400: #48EC86;
+  --color-green-500: #32A45E;
+  --color-green-600: #206B43;
+
+  /* Magenta */
+  --color-magenta-100: #FFEEF0;
+  --color-magenta-200: #FFA4B0;
+  --color-magenta-300: #FF5A6F;
+  --color-magenta-400: #E6485C;
+  --color-magenta-500: #D22C49;
+  --color-magenta-600: #951C39;
+
+  /* Mint */
+  --color-mint-100: #ECFCF4;
+  --color-mint-200: #C4F8D9;
+  --color-mint-300: #85F4BF;
+  --color-mint-400: #36B37E;
+  --color-mint-500: #156F49;
+  --color-mint-600: #0B4D31;
+
+  /* Neutrals */
+  --color-neutral-100: #FFFFFF;
+  --color-neutral-200: #F8F8FB;
+  --color-neutral-300: #E4E6EA;
+  --color-neutral-400: #CCD0D7;
+  --color-neutral-500: #56575A;
+  --color-neutral-600: #292B2E;
+
+  /* Orange */
+  --color-orange-100: #FFFAF7;
+  --color-orange-200: #FDF3EE;
+  --color-orange-300: #FFE3D3;
+  --color-orange-400: #FFCCB0;
+  --color-orange-500: #E5B59A;
+  --color-orange-600: #B28870;
+
+  /* Purple */
+  --color-purple-100: #FFEEFE;
+  --color-purple-200: #E2BEE0;
+  --color-purple-300: #BD78B8;
+  --color-purple-400: #643560;
+  --color-purple-500: #4D2B49;
+  --color-purple-600: #3C263A;
+
+  /* Red */
+  --color-red-100: #FFEFEC;
+  --color-red-200: #FFCDC1;
+  --color-red-300: #FF876D;
+  --color-red-400: #EA5230;
+  --color-red-500: #C83D1E;
+  --color-red-600: #841C05;
+
+  /* Yellow */
+  --color-yellow-100: #FFFDF6;
+  --color-yellow-200: #FFFCEE;
+  --color-yellow-300: #FFF7D1;
+  --color-yellow-400: #FFF0AB;
+  --color-yellow-500: #E5D795;
+  --color-yellow-600: #B58741;
+
+  /* ---- Gradients (per brandbook screenshot — angles + ordered stops) ---- */
+  --gradient-holafly:  linear-gradient(45deg,  #E12B57 0%, #C8094E 100%); /* @kind color */
+  --gradient-explorer: linear-gradient(40deg,  #BFEBFF 0%, #F9EEF8 50%, #FFCCB0 100%); /* @kind color */
+  --gradient-roaming:  linear-gradient(45deg,  #F2FDEB 0%, #E0F4FD 100%); /* @kind color */
+  --gradient-sand:     linear-gradient(45deg,  #FFF7D1 0%, #F9EEF8 100%); /* @kind color */
+  --gradient-sunrise:  linear-gradient(45deg,  #BFEBFF 0%, #EDF9FE 50%, #FFFDF6 100%); /* @kind color */
+  --gradient-twilight: linear-gradient(45deg,  #FDF3EE 0%, #E2BEE0 100%); /* @kind color */
+  --gradient-blossom:  linear-gradient(180deg, #FEE5E9 0%, #FFEEF0 50%, #FFFFFF 100%); /* @kind color */
+  --gradient-skeleton: linear-gradient(0deg,   #F0F0F0 0%, #E0E0E0 100%); /* @kind color */
+  --gradient-silver:   linear-gradient(-60deg, #EDF4F8 0%, #B2BBCD 100%); /* @kind color */
+
+  /* ============================================================
+     LAYER 2 — SEMANTICS
+     ============================================================ */
+
+  /* ---- Backgrounds ---- */
+  --bg-neutral-primary:         var(--color-neutral-100);
+  --bg-neutral-secondary:       var(--color-neutral-200);
+  --bg-neutral-disabled:        var(--color-neutral-300);
+  --bg-inverse-primary:         var(--color-neutral-500);
+  --bg-inverse-secondary:       var(--color-neutral-600);
+  --bg-accent-magenta:          var(--color-magenta-100);
+  --bg-accent-magenta-medium:   var(--color-magenta-200);
+  --bg-accent-magenta-strong:   var(--color-magenta-300);
+  --bg-accent-magenta-deep:     var(--color-magenta-400);
+  --bg-accent-mint:             var(--color-mint-100);
+  --bg-accent-mint-medium:      var(--color-mint-200);
+  --bg-accent-mint-strong:      var(--color-mint-300);
+  --bg-accent-mint-deep:        var(--color-mint-400);
+  --bg-accent-orange:           var(--color-orange-100);
+  --bg-accent-orange-medium:    var(--color-orange-200);
+  --bg-accent-orange-strong:    var(--color-orange-300);
+  --bg-accent-orange-deep:      var(--color-orange-400);
+  --bg-accent-baby-blue:        var(--color-baby-blue-100);
+  --bg-accent-baby-blue-medium: var(--color-baby-blue-200);
+  --bg-accent-baby-blue-strong: var(--color-baby-blue-300);
+  --bg-accent-baby-blue-deep:   var(--color-baby-blue-400);
+  --bg-accent-yellow:           var(--color-yellow-100);
+  --bg-accent-yellow-medium:    var(--color-yellow-200);
+  --bg-accent-yellow-strong:    var(--color-yellow-300);
+  --bg-accent-yellow-deep:      var(--color-yellow-400);
+  --bg-accent-purple:           var(--color-purple-100);
+  --bg-accent-purple-medium:    var(--color-purple-200);
+  --bg-accent-purple-strong:    var(--color-purple-300);
+  --bg-accent-purple-deep:      var(--color-purple-400);
+  --bg-feedback-success:        var(--color-green-100);
+  --bg-feedback-error:          var(--color-red-100);
+  --bg-feedback-warning:        var(--color-amber-100);
+  --bg-feedback-information:    var(--color-blue-100);
+  --bg-conversion-primary:      var(--color-green-400);
+  --bg-conversion-secondary:    var(--color-green-500);
+  --bg-conversion-tertiary:     var(--color-green-600);
+
+  /* ---- Text ---- */
+  --text-neutral-primary:      var(--color-neutral-600);
+  --text-neutral-secondary:    var(--color-neutral-500);
+  --text-neutral-disabled:     var(--color-neutral-500);
+  --text-inverse:              var(--color-neutral-100);
+  --text-brand-primary:        var(--color-magenta-400);
+  --text-brand-secondary:      var(--color-magenta-500);
+  --text-accent-magenta:       var(--color-magenta-600);
+  --text-accent-mint:          var(--color-mint-600);
+  --text-accent-orange:        var(--color-orange-600);
+  --text-accent-baby-blue:     var(--color-baby-blue-600);
+  --text-accent-yellow:        var(--color-yellow-600);
+  --text-accent-purple:        var(--color-purple-600);
+  --text-feedback-success:     var(--color-green-600);
+  --text-feedback-error:       var(--color-red-600);
+  --text-feedback-warning:     var(--color-amber-600);
+  --text-feedback-information: var(--color-blue-500);
+
+  /* ---- Icons ---- */
+  --icon-neutral-primary:      var(--color-neutral-600);
+  --icon-neutral-secondary:    var(--color-neutral-500);
+  --icon-neutral-tertiary:     var(--color-neutral-400);
+  --icon-neutral-disabled:     var(--color-neutral-500);
+  --icon-inverse:              var(--color-neutral-100);
+  --icon-brand-primary:        var(--color-magenta-400);
+  --icon-brand-secondary:      var(--color-magenta-500);
+  --icon-accent-magenta:       var(--color-magenta-600);
+  --icon-accent-mint:          var(--color-mint-600);
+  --icon-accent-orange:        var(--color-orange-600);
+  --icon-accent-baby-blue:     var(--color-baby-blue-600);
+  --icon-accent-yellow:        var(--color-yellow-600);
+  --icon-accent-purple:        var(--color-purple-600);
+  --icon-feedback-success:     var(--color-green-600);
+  --icon-feedback-error:       var(--color-red-600);
+  --icon-feedback-warning:     var(--color-amber-600);
+  --icon-feedback-information: var(--color-blue-500);
+
+  /* ---- Borders ---- */
+  --border-neutral-subtle:       var(--color-neutral-300);
+  --border-neutral-medium:       var(--color-neutral-400);
+  --border-neutral-strong:       var(--color-neutral-500);
+  --border-neutral-deep:         var(--color-neutral-600);
+  --border-inverse:              var(--color-neutral-100);
+  --border-brand:                var(--color-magenta-400);
+  --border-conversion:           var(--color-green-400);
+  --border-feedback-success:     var(--color-green-600);
+  --border-feedback-error:       var(--color-red-600);
+  --border-feedback-warning:     var(--color-amber-600);
+  --border-feedback-information: var(--color-blue-500);
+}

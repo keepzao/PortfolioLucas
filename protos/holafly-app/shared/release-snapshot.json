@@ -1,0 +1,1491 @@
+{
+ "ios": {
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-18T20:13:37.103Z",
+  "platform": "ios",
+  "timezone": "Europe/Madrid",
+  "calendarMonth": {
+   "id": "2026-11",
+   "year": 2026,
+   "month": 11,
+   "day": 18,
+   "label": "November 2026",
+   "timezone": "Europe/Madrid"
+  },
+  "calendarRoadmapId": "M04",
+  "production": {
+   "versionId": "prod",
+   "versionIndex": 0,
+   "label": "Production",
+   "headline": "Production baseline • iOS store release not verified",
+   "basis": "baseline-unverified",
+   "appVersion": null,
+   "verifiedAt": null,
+   "baselineAnchoredAt": "2026-08-08",
+   "baselineStatus": "needs-review"
+  },
+  "plannedThisMonth": {
+   "id": "M04",
+   "index": 4,
+   "label": "Noviembre 2026",
+   "month": "2026-11",
+   "draft": false,
+   "kind": "planned-this-month",
+   "isCalendarMonth": true,
+   "features": [
+    {
+     "featureId": "M04-one-click-install",
+     "title": "One-click install (eSIM) — Spike",
+     "prototypeImplementation": "none",
+     "status": "Needs review",
+     "reasons": [
+      "no released build recorded for ios",
+      "no shipment evidence (release tracker, flag service or device capture) for ios",
+      "prototype implementation missing or partial",
+      "no QA approval for ios",
+      "unresolved source conflicts (1)"
+     ],
+     "conflicts": [
+      "roadmap/M04-2026-11/README.md says the month is empty and the manifest declares no features; docs/product/ROADMAP.md lists 'One-click install (eSIM) — Spike'. No prototype implementation exists."
+     ]
+    }
+   ]
+  },
+  "timeline": [
+   {
+    "id": "prod",
+    "index": 0,
+    "label": "Production",
+    "month": null,
+    "draft": false,
+    "kind": "baseline",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M01",
+    "index": 1,
+    "label": "August 2026",
+    "month": "2026-08",
+    "draft": false,
+    "kind": "planned-past-unverified",
+    "isCalendarMonth": false,
+    "features": [
+     {
+      "featureId": "M01-vpn",
+      "title": "VPN · security tools (Ad blocker, Parental Control, Safe Browsing)",
+      "prototypeImplementation": "implemented",
+      "status": "Needs review",
+      "reasons": [
+       "no released build recorded for ios",
+       "no shipment evidence (release tracker, flag service or device capture) for ios",
+       "no QA approval for ios",
+       "unresolved source conflicts (1)"
+      ],
+      "conflicts": [
+       "Prototype places it in M01 (Aug 2026); Google Sheet says M03 (Oct 2026, Blocked); Delivery deck says go-live 28-Sep-2026 (Release 4.9). No release evidence."
+      ]
+     },
+     {
+      "featureId": "M01-virtual-location",
+      "title": "Virtual location · elegir país sobre la VPN",
+      "prototypeImplementation": "implemented",
+      "status": "Needs review",
+      "reasons": [
+       "no released build recorded for ios",
+       "no shipment evidence (release tracker, flag service or device capture) for ios",
+       "no QA approval for ios",
+       "unresolved source conflicts (1)"
+      ],
+      "conflicts": [
+       "Same date conflict as M01-vpn (Aug vs Sep vs Oct/Blocked)."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "M02",
+    "index": 2,
+    "label": "September 2026",
+    "month": "2026-09",
+    "draft": false,
+    "kind": "planned-past-unverified",
+    "isCalendarMonth": false,
+    "features": [
+     {
+      "featureId": "M02-guest-account",
+      "title": "Guest account creation · log in or sign up (email, Apple, Google) + explore as guest",
+      "prototypeImplementation": "implemented",
+      "status": "Needs review",
+      "reasons": [
+       "no released build recorded for ios",
+       "no shipment evidence (release tracker, flag service or device capture) for ios",
+       "no QA approval for ios",
+       "unresolved source conflicts (1)"
+      ],
+      "conflicts": [
+       "Prototype: September 2026 (M02); deck ETA October 2026."
+      ]
+     },
+     {
+      "featureId": "M02-reusable-esim",
+      "title": "Reusable eSIM (+ transfer) · one eSIM groups several destination trips in Purchases",
+      "prototypeImplementation": "implemented",
+      "status": "Needs review",
+      "reasons": [
+       "no released build recorded for ios",
+       "no shipment evidence (release tracker, flag service or device capture) for ios",
+       "no QA approval for ios",
+       "unresolved source conflicts (1)"
+      ],
+      "conflicts": [
+       "'Controlled launch' claimed by deck; rollout scope and platforms unconfirmed."
+      ]
+     },
+     {
+      "featureId": "M02-airhelp",
+      "title": "AirHelp add-on de la eSIM reutilizable · oferta en el checkout (ver ≠ añadir), el add-on como parte del pedido, pestaña «Extras» en Purchases, detalle del producto y FAQs",
+      "prototypeImplementation": "implemented",
+      "status": "Needs review",
+      "reasons": [
+       "no released build recorded for ios",
+       "no shipment evidence (release tracker, flag service or device capture) for ios",
+       "no QA approval for ios",
+       "unresolved source conflicts (1)"
+      ],
+      "conflicts": [
+       "Deck claims 'launched 01-Sep' but no build, rollout or device capture confirms it."
+      ]
+     },
+     {
+      "featureId": "M02-transfer-receiver",
+      "title": "Accept transfer · el receptor acepta (o rechaza) el trip que le enviaron",
+      "prototypeImplementation": "implemented",
+      "status": "Prototype only · not verified",
+      "reasons": [
+       "no released build recorded for ios",
+       "no shipment evidence (release tracker, flag service or device capture) for ios",
+       "no QA approval for ios"
+      ],
+      "conflicts": []
+     },
+     {
+      "featureId": "M02-online-doctor",
+      "title": "Online Doctor · 24/7 Healthcare included (PDP: fila destacada + tarjeta + hoja de detalle)",
+      "prototypeImplementation": "implemented",
+      "status": "Needs review",
+      "reasons": [
+       "no released build recorded for ios",
+       "no shipment evidence (release tracker, flag service or device capture) for ios",
+       "no QA approval for ios",
+       "unresolved source conflicts (1)"
+      ],
+      "conflicts": [
+       "Prototype: M02 (Sep 2026); ROADMAP.md lists 'Online Dr. (checkout add-on)' under M05 (Dec 2026)."
+      ]
+     },
+     {
+      "featureId": "M02-health-covered",
+      "title": "Health Covered · Telehealth post-purchase (Figma New Services: Purchases card, Expand your coverage, Health Covered hub)",
+      "prototypeImplementation": "implemented",
+      "status": "Needs review",
+      "reasons": [
+       "no released build recorded for ios",
+       "no shipment evidence (release tracker, flag service or device capture) for ios",
+       "no QA approval for ios",
+       "unresolved source conflicts (1)"
+      ],
+      "conflicts": [
+       "Figma «Health Covered» is a newer definition of the hub that M02-online-doctor implements as «Benefit details»; product to decide whether it replaces it (opt-in until then)."
+      ]
+     },
+     {
+      "featureId": "M02-payment-methods",
+      "title": "Update payment methods · lista de tarjetas en el perfil (default, alta, edición, borrado en 3 casos) + banner de plan en riesgo",
+      "prototypeImplementation": "implemented",
+      "status": "Prototype only · not verified",
+      "reasons": [
+       "no released build recorded for ios",
+       "no shipment evidence (release tracker, flag service or device capture) for ios",
+       "no QA approval for ios"
+      ],
+      "conflicts": []
+     },
+     {
+      "featureId": "M02-reusable-home",
+      "title": "Reusable eSIM en Home · módulo «My eSIM» con el ciclo de vida de la eSIM",
+      "prototypeImplementation": "implemented",
+      "status": "Prototype only · not verified",
+      "reasons": [
+       "no released build recorded for ios",
+       "no shipment evidence (release tracker, flag service or device capture) for ios",
+       "no QA approval for ios"
+      ],
+      "conflicts": []
+     },
+     {
+      "featureId": "M02-cancel-order",
+      "title": "Order cancellation · motivo, revisión del reembolso, procesado y estados del pedido en Order summary",
+      "prototypeImplementation": "implemented",
+      "status": "Prototype only · not verified",
+      "reasons": [
+       "no released build recorded for ios",
+       "no shipment evidence (release tracker, flag service or device capture) for ios",
+       "no QA approval for ios"
+      ],
+      "conflicts": []
+     }
+    ]
+   },
+   {
+    "id": "M03",
+    "index": 3,
+    "label": "Octubre 2026",
+    "month": "2026-10",
+    "draft": false,
+    "kind": "planned-past-unverified",
+    "isCalendarMonth": false,
+    "features": [
+     {
+      "featureId": "M03-travel-insurance",
+      "title": "Travel insurance (Intermundial) · banner en la Thank You Page + landing personalizada + quote form + cobertura + checkout Shopify, proceso y resultado",
+      "prototypeImplementation": "implemented",
+      "status": "Needs review",
+      "reasons": [
+       "no released build recorded for ios",
+       "no shipment evidence (release tracker, flag service or device capture) for ios",
+       "no QA approval for ios",
+       "unresolved source conflicts (1)"
+      ],
+      "conflicts": [
+       "Prototype: M03 (Oct 2026); ROADMAP.md lists it in the M02 row; market scope (EU residents only) not modelled."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "M04",
+    "index": 4,
+    "label": "Noviembre 2026",
+    "month": "2026-11",
+    "draft": false,
+    "kind": "planned-this-month",
+    "isCalendarMonth": true,
+    "features": [
+     {
+      "featureId": "M04-one-click-install",
+      "title": "One-click install (eSIM) — Spike",
+      "prototypeImplementation": "none",
+      "status": "Needs review",
+      "reasons": [
+       "no released build recorded for ios",
+       "no shipment evidence (release tracker, flag service or device capture) for ios",
+       "prototype implementation missing or partial",
+       "no QA approval for ios",
+       "unresolved source conflicts (1)"
+      ],
+      "conflicts": [
+       "roadmap/M04-2026-11/README.md says the month is empty and the manifest declares no features; docs/product/ROADMAP.md lists 'One-click install (eSIM) — Spike'. No prototype implementation exists."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "M05",
+    "index": 5,
+    "label": "Diciembre 2026",
+    "month": "2026-12",
+    "draft": false,
+    "kind": "planned",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M06",
+    "index": 6,
+    "label": "Enero 2027",
+    "month": "2027-01",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M07",
+    "index": 7,
+    "label": "Febrero 2027",
+    "month": "2027-02",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M08",
+    "index": 8,
+    "label": "Marzo 2027",
+    "month": "2027-03",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M09",
+    "index": 9,
+    "label": "Abril 2027",
+    "month": "2027-04",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M10",
+    "index": 10,
+    "label": "Mayo 2027",
+    "month": "2027-05",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M11",
+    "index": 11,
+    "label": "Junio 2027",
+    "month": "2027-06",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M12",
+    "index": 12,
+    "label": "Julio 2027",
+    "month": "2027-07",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M13",
+    "index": 13,
+    "label": "Agosto 2027",
+    "month": "2027-08",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M14",
+    "index": 14,
+    "label": "Septiembre 2027",
+    "month": "2027-09",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M15",
+    "index": 15,
+    "label": "Octubre 2027",
+    "month": "2027-10",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M16",
+    "index": 16,
+    "label": "Noviembre 2027",
+    "month": "2027-11",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M17",
+    "index": 17,
+    "label": "Diciembre 2027",
+    "month": "2027-12",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M18",
+    "index": 18,
+    "label": "Enero 2028",
+    "month": "2028-01",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M19",
+    "index": 19,
+    "label": "Febrero 2028",
+    "month": "2028-02",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M20",
+    "index": 20,
+    "label": "Marzo 2028",
+    "month": "2028-03",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M21",
+    "index": 21,
+    "label": "Abril 2028",
+    "month": "2028-04",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M22",
+    "index": 22,
+    "label": "Mayo 2028",
+    "month": "2028-05",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M23",
+    "index": 23,
+    "label": "Junio 2028",
+    "month": "2028-06",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M24",
+    "index": 24,
+    "label": "Julio 2028",
+    "month": "2028-07",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M25",
+    "index": 25,
+    "label": "Agosto 2028",
+    "month": "2028-08",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M26",
+    "index": 26,
+    "label": "Septiembre 2028",
+    "month": "2028-09",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M27",
+    "index": 27,
+    "label": "Octubre 2028",
+    "month": "2028-10",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   }
+  ],
+  "needsReview": [
+   {
+    "featureId": "M01-vpn",
+    "title": "VPN · security tools (Ad blocker, Parental Control, Safe Browsing)",
+    "conflicts": [
+     "Prototype places it in M01 (Aug 2026); Google Sheet says M03 (Oct 2026, Blocked); Delivery deck says go-live 28-Sep-2026 (Release 4.9). No release evidence."
+    ]
+   },
+   {
+    "featureId": "M01-virtual-location",
+    "title": "Virtual location · elegir país sobre la VPN",
+    "conflicts": [
+     "Same date conflict as M01-vpn (Aug vs Sep vs Oct/Blocked)."
+    ]
+   },
+   {
+    "featureId": "M02-guest-account",
+    "title": "Guest account creation · log in or sign up (email, Apple, Google) + explore as guest",
+    "conflicts": [
+     "Prototype: September 2026 (M02); deck ETA October 2026."
+    ]
+   },
+   {
+    "featureId": "M02-reusable-esim",
+    "title": "Reusable eSIM (+ transfer) · one eSIM groups several destination trips in Purchases",
+    "conflicts": [
+     "'Controlled launch' claimed by deck; rollout scope and platforms unconfirmed."
+    ]
+   },
+   {
+    "featureId": "M02-airhelp",
+    "title": "AirHelp add-on de la eSIM reutilizable · oferta en el checkout (ver ≠ añadir), el add-on como parte del pedido, pestaña «Extras» en Purchases, detalle del producto y FAQs",
+    "conflicts": [
+     "Deck claims 'launched 01-Sep' but no build, rollout or device capture confirms it."
+    ]
+   },
+   {
+    "featureId": "M02-online-doctor",
+    "title": "Online Doctor · 24/7 Healthcare included (PDP: fila destacada + tarjeta + hoja de detalle)",
+    "conflicts": [
+     "Prototype: M02 (Sep 2026); ROADMAP.md lists 'Online Dr. (checkout add-on)' under M05 (Dec 2026)."
+    ]
+   },
+   {
+    "featureId": "M02-health-covered",
+    "title": "Health Covered · Telehealth post-purchase (Figma New Services: Purchases card, Expand your coverage, Health Covered hub)",
+    "conflicts": [
+     "Figma «Health Covered» is a newer definition of the hub that M02-online-doctor implements as «Benefit details»; product to decide whether it replaces it (opt-in until then)."
+    ]
+   },
+   {
+    "featureId": "M03-travel-insurance",
+    "title": "Travel insurance (Intermundial) · banner en la Thank You Page + landing personalizada + quote form + cobertura + checkout Shopify, proceso y resultado",
+    "conflicts": [
+     "Prototype: M03 (Oct 2026); ROADMAP.md lists it in the M02 row; market scope (EU residents only) not modelled."
+    ]
+   },
+   {
+    "featureId": "M04-one-click-install",
+    "title": "One-click install (eSIM) — Spike",
+    "conflicts": [
+     "roadmap/M04-2026-11/README.md says the month is empty and the manifest declares no features; docs/product/ROADMAP.md lists 'One-click install (eSIM) — Spike'. No prototype implementation exists."
+    ]
+   }
+  ],
+  "platformRelease": {
+   "platform": "ios",
+   "appVersion": "TO_VERIFY",
+   "build": null,
+   "releaseDate": null,
+   "rolloutStatus": "unknown",
+   "features": [],
+   "evidence": [],
+   "capturedAt": null,
+   "verifiedAt": null,
+   "prototypeCommit": null,
+   "status": "needs-review",
+   "storeListing": "https://apps.apple.com/br/app/holafly-esim-unlimited-data/id1629600786"
+  },
+  "warnings": [
+   "M02-health-covered: unknown evidence type \"design\"",
+   "M02-health-covered: unknown evidence type \"roadmap\""
+  ],
+  "stale": false
+ },
+ "android": {
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-18T20:13:37.103Z",
+  "platform": "android",
+  "timezone": "Europe/Madrid",
+  "calendarMonth": {
+   "id": "2026-11",
+   "year": 2026,
+   "month": 11,
+   "day": 18,
+   "label": "November 2026",
+   "timezone": "Europe/Madrid"
+  },
+  "calendarRoadmapId": "M04",
+  "production": {
+   "versionId": "prod",
+   "versionIndex": 0,
+   "label": "Production",
+   "headline": "Production baseline • Android store release not verified",
+   "basis": "baseline-unverified",
+   "appVersion": null,
+   "verifiedAt": null,
+   "baselineAnchoredAt": "2026-08-08",
+   "baselineStatus": "needs-review"
+  },
+  "plannedThisMonth": {
+   "id": "M04",
+   "index": 4,
+   "label": "Noviembre 2026",
+   "month": "2026-11",
+   "draft": false,
+   "kind": "planned-this-month",
+   "isCalendarMonth": true,
+   "features": [
+    {
+     "featureId": "M04-one-click-install",
+     "title": "One-click install (eSIM) — Spike",
+     "prototypeImplementation": "none",
+     "status": "Needs review",
+     "reasons": [
+      "no released build recorded for android",
+      "no shipment evidence (release tracker, flag service or device capture) for android",
+      "prototype implementation missing or partial",
+      "no QA approval for android",
+      "unresolved source conflicts (1)"
+     ],
+     "conflicts": [
+      "roadmap/M04-2026-11/README.md says the month is empty and the manifest declares no features; docs/product/ROADMAP.md lists 'One-click install (eSIM) — Spike'. No prototype implementation exists."
+     ]
+    }
+   ]
+  },
+  "timeline": [
+   {
+    "id": "prod",
+    "index": 0,
+    "label": "Production",
+    "month": null,
+    "draft": false,
+    "kind": "baseline",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M01",
+    "index": 1,
+    "label": "August 2026",
+    "month": "2026-08",
+    "draft": false,
+    "kind": "planned-past-unverified",
+    "isCalendarMonth": false,
+    "features": [
+     {
+      "featureId": "M01-vpn",
+      "title": "VPN · security tools (Ad blocker, Parental Control, Safe Browsing)",
+      "prototypeImplementation": "implemented",
+      "status": "Needs review",
+      "reasons": [
+       "no released build recorded for android",
+       "no shipment evidence (release tracker, flag service or device capture) for android",
+       "no QA approval for android",
+       "unresolved source conflicts (1)"
+      ],
+      "conflicts": [
+       "Prototype places it in M01 (Aug 2026); Google Sheet says M03 (Oct 2026, Blocked); Delivery deck says go-live 28-Sep-2026 (Release 4.9). No release evidence."
+      ]
+     },
+     {
+      "featureId": "M01-virtual-location",
+      "title": "Virtual location · elegir país sobre la VPN",
+      "prototypeImplementation": "implemented",
+      "status": "Needs review",
+      "reasons": [
+       "no released build recorded for android",
+       "no shipment evidence (release tracker, flag service or device capture) for android",
+       "no QA approval for android",
+       "unresolved source conflicts (1)"
+      ],
+      "conflicts": [
+       "Same date conflict as M01-vpn (Aug vs Sep vs Oct/Blocked)."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "M02",
+    "index": 2,
+    "label": "September 2026",
+    "month": "2026-09",
+    "draft": false,
+    "kind": "planned-past-unverified",
+    "isCalendarMonth": false,
+    "features": [
+     {
+      "featureId": "M02-guest-account",
+      "title": "Guest account creation · log in or sign up (email, Apple, Google) + explore as guest",
+      "prototypeImplementation": "implemented",
+      "status": "Needs review",
+      "reasons": [
+       "no released build recorded for android",
+       "no shipment evidence (release tracker, flag service or device capture) for android",
+       "no QA approval for android",
+       "unresolved source conflicts (1)"
+      ],
+      "conflicts": [
+       "Prototype: September 2026 (M02); deck ETA October 2026."
+      ]
+     },
+     {
+      "featureId": "M02-reusable-esim",
+      "title": "Reusable eSIM (+ transfer) · one eSIM groups several destination trips in Purchases",
+      "prototypeImplementation": "implemented",
+      "status": "Needs review",
+      "reasons": [
+       "no released build recorded for android",
+       "no shipment evidence (release tracker, flag service or device capture) for android",
+       "no QA approval for android",
+       "unresolved source conflicts (1)"
+      ],
+      "conflicts": [
+       "'Controlled launch' claimed by deck; rollout scope and platforms unconfirmed."
+      ]
+     },
+     {
+      "featureId": "M02-airhelp",
+      "title": "AirHelp add-on de la eSIM reutilizable · oferta en el checkout (ver ≠ añadir), el add-on como parte del pedido, pestaña «Extras» en Purchases, detalle del producto y FAQs",
+      "prototypeImplementation": "implemented",
+      "status": "Needs review",
+      "reasons": [
+       "no released build recorded for android",
+       "no shipment evidence (release tracker, flag service or device capture) for android",
+       "no QA approval for android",
+       "unresolved source conflicts (1)"
+      ],
+      "conflicts": [
+       "Deck claims 'launched 01-Sep' but no build, rollout or device capture confirms it."
+      ]
+     },
+     {
+      "featureId": "M02-transfer-receiver",
+      "title": "Accept transfer · el receptor acepta (o rechaza) el trip que le enviaron",
+      "prototypeImplementation": "implemented",
+      "status": "Prototype only · not verified",
+      "reasons": [
+       "no released build recorded for android",
+       "no shipment evidence (release tracker, flag service or device capture) for android",
+       "no QA approval for android"
+      ],
+      "conflicts": []
+     },
+     {
+      "featureId": "M02-online-doctor",
+      "title": "Online Doctor · 24/7 Healthcare included (PDP: fila destacada + tarjeta + hoja de detalle)",
+      "prototypeImplementation": "implemented",
+      "status": "Needs review",
+      "reasons": [
+       "no released build recorded for android",
+       "no shipment evidence (release tracker, flag service or device capture) for android",
+       "no QA approval for android",
+       "unresolved source conflicts (1)"
+      ],
+      "conflicts": [
+       "Prototype: M02 (Sep 2026); ROADMAP.md lists 'Online Dr. (checkout add-on)' under M05 (Dec 2026)."
+      ]
+     },
+     {
+      "featureId": "M02-health-covered",
+      "title": "Health Covered · Telehealth post-purchase (Figma New Services: Purchases card, Expand your coverage, Health Covered hub)",
+      "prototypeImplementation": "implemented",
+      "status": "Needs review",
+      "reasons": [
+       "no released build recorded for android",
+       "no shipment evidence (release tracker, flag service or device capture) for android",
+       "no QA approval for android",
+       "unresolved source conflicts (1)"
+      ],
+      "conflicts": [
+       "Figma «Health Covered» is a newer definition of the hub that M02-online-doctor implements as «Benefit details»; product to decide whether it replaces it (opt-in until then)."
+      ]
+     },
+     {
+      "featureId": "M02-payment-methods",
+      "title": "Update payment methods · lista de tarjetas en el perfil (default, alta, edición, borrado en 3 casos) + banner de plan en riesgo",
+      "prototypeImplementation": "implemented",
+      "status": "Prototype only · not verified",
+      "reasons": [
+       "no released build recorded for android",
+       "no shipment evidence (release tracker, flag service or device capture) for android",
+       "no QA approval for android"
+      ],
+      "conflicts": []
+     },
+     {
+      "featureId": "M02-reusable-home",
+      "title": "Reusable eSIM en Home · módulo «My eSIM» con el ciclo de vida de la eSIM",
+      "prototypeImplementation": "implemented",
+      "status": "Prototype only · not verified",
+      "reasons": [
+       "no released build recorded for android",
+       "no shipment evidence (release tracker, flag service or device capture) for android",
+       "no QA approval for android"
+      ],
+      "conflicts": []
+     },
+     {
+      "featureId": "M02-cancel-order",
+      "title": "Order cancellation · motivo, revisión del reembolso, procesado y estados del pedido en Order summary",
+      "prototypeImplementation": "implemented",
+      "status": "Prototype only · not verified",
+      "reasons": [
+       "no released build recorded for android",
+       "no shipment evidence (release tracker, flag service or device capture) for android",
+       "no QA approval for android"
+      ],
+      "conflicts": []
+     }
+    ]
+   },
+   {
+    "id": "M03",
+    "index": 3,
+    "label": "Octubre 2026",
+    "month": "2026-10",
+    "draft": false,
+    "kind": "planned-past-unverified",
+    "isCalendarMonth": false,
+    "features": [
+     {
+      "featureId": "M03-travel-insurance",
+      "title": "Travel insurance (Intermundial) · banner en la Thank You Page + landing personalizada + quote form + cobertura + checkout Shopify, proceso y resultado",
+      "prototypeImplementation": "implemented",
+      "status": "Needs review",
+      "reasons": [
+       "no released build recorded for android",
+       "no shipment evidence (release tracker, flag service or device capture) for android",
+       "no QA approval for android",
+       "unresolved source conflicts (1)"
+      ],
+      "conflicts": [
+       "Prototype: M03 (Oct 2026); ROADMAP.md lists it in the M02 row; market scope (EU residents only) not modelled."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "M04",
+    "index": 4,
+    "label": "Noviembre 2026",
+    "month": "2026-11",
+    "draft": false,
+    "kind": "planned-this-month",
+    "isCalendarMonth": true,
+    "features": [
+     {
+      "featureId": "M04-one-click-install",
+      "title": "One-click install (eSIM) — Spike",
+      "prototypeImplementation": "none",
+      "status": "Needs review",
+      "reasons": [
+       "no released build recorded for android",
+       "no shipment evidence (release tracker, flag service or device capture) for android",
+       "prototype implementation missing or partial",
+       "no QA approval for android",
+       "unresolved source conflicts (1)"
+      ],
+      "conflicts": [
+       "roadmap/M04-2026-11/README.md says the month is empty and the manifest declares no features; docs/product/ROADMAP.md lists 'One-click install (eSIM) — Spike'. No prototype implementation exists."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "M05",
+    "index": 5,
+    "label": "Diciembre 2026",
+    "month": "2026-12",
+    "draft": false,
+    "kind": "planned",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M06",
+    "index": 6,
+    "label": "Enero 2027",
+    "month": "2027-01",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M07",
+    "index": 7,
+    "label": "Febrero 2027",
+    "month": "2027-02",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M08",
+    "index": 8,
+    "label": "Marzo 2027",
+    "month": "2027-03",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M09",
+    "index": 9,
+    "label": "Abril 2027",
+    "month": "2027-04",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M10",
+    "index": 10,
+    "label": "Mayo 2027",
+    "month": "2027-05",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M11",
+    "index": 11,
+    "label": "Junio 2027",
+    "month": "2027-06",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M12",
+    "index": 12,
+    "label": "Julio 2027",
+    "month": "2027-07",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M13",
+    "index": 13,
+    "label": "Agosto 2027",
+    "month": "2027-08",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M14",
+    "index": 14,
+    "label": "Septiembre 2027",
+    "month": "2027-09",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M15",
+    "index": 15,
+    "label": "Octubre 2027",
+    "month": "2027-10",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M16",
+    "index": 16,
+    "label": "Noviembre 2027",
+    "month": "2027-11",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M17",
+    "index": 17,
+    "label": "Diciembre 2027",
+    "month": "2027-12",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M18",
+    "index": 18,
+    "label": "Enero 2028",
+    "month": "2028-01",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M19",
+    "index": 19,
+    "label": "Febrero 2028",
+    "month": "2028-02",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M20",
+    "index": 20,
+    "label": "Marzo 2028",
+    "month": "2028-03",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M21",
+    "index": 21,
+    "label": "Abril 2028",
+    "month": "2028-04",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M22",
+    "index": 22,
+    "label": "Mayo 2028",
+    "month": "2028-05",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M23",
+    "index": 23,
+    "label": "Junio 2028",
+    "month": "2028-06",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M24",
+    "index": 24,
+    "label": "Julio 2028",
+    "month": "2028-07",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M25",
+    "index": 25,
+    "label": "Agosto 2028",
+    "month": "2028-08",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M26",
+    "index": 26,
+    "label": "Septiembre 2028",
+    "month": "2028-09",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   },
+   {
+    "id": "M27",
+    "index": 27,
+    "label": "Octubre 2028",
+    "month": "2028-10",
+    "draft": true,
+    "kind": "draft",
+    "isCalendarMonth": false,
+    "features": []
+   }
+  ],
+  "needsReview": [
+   {
+    "featureId": "M01-vpn",
+    "title": "VPN · security tools (Ad blocker, Parental Control, Safe Browsing)",
+    "conflicts": [
+     "Prototype places it in M01 (Aug 2026); Google Sheet says M03 (Oct 2026, Blocked); Delivery deck says go-live 28-Sep-2026 (Release 4.9). No release evidence."
+    ]
+   },
+   {
+    "featureId": "M01-virtual-location",
+    "title": "Virtual location · elegir país sobre la VPN",
+    "conflicts": [
+     "Same date conflict as M01-vpn (Aug vs Sep vs Oct/Blocked)."
+    ]
+   },
+   {
+    "featureId": "M02-guest-account",
+    "title": "Guest account creation · log in or sign up (email, Apple, Google) + explore as guest",
+    "conflicts": [
+     "Prototype: September 2026 (M02); deck ETA October 2026."
+    ]
+   },
+   {
+    "featureId": "M02-reusable-esim",
+    "title": "Reusable eSIM (+ transfer) · one eSIM groups several destination trips in Purchases",
+    "conflicts": [
+     "'Controlled launch' claimed by deck; rollout scope and platforms unconfirmed."
+    ]
+   },
+   {
+    "featureId": "M02-airhelp",
+    "title": "AirHelp add-on de la eSIM reutilizable · oferta en el checkout (ver ≠ añadir), el add-on como parte del pedido, pestaña «Extras» en Purchases, detalle del producto y FAQs",
+    "conflicts": [
+     "Deck claims 'launched 01-Sep' but no build, rollout or device capture confirms it."
+    ]
+   },
+   {
+    "featureId": "M02-online-doctor",
+    "title": "Online Doctor · 24/7 Healthcare included (PDP: fila destacada + tarjeta + hoja de detalle)",
+    "conflicts": [
+     "Prototype: M02 (Sep 2026); ROADMAP.md lists 'Online Dr. (checkout add-on)' under M05 (Dec 2026)."
+    ]
+   },
+   {
+    "featureId": "M02-health-covered",
+    "title": "Health Covered · Telehealth post-purchase (Figma New Services: Purchases card, Expand your coverage, Health Covered hub)",
+    "conflicts": [
+     "Figma «Health Covered» is a newer definition of the hub that M02-online-doctor implements as «Benefit details»; product to decide whether it replaces it (opt-in until then)."
+    ]
+   },
+   {
+    "featureId": "M03-travel-insurance",
+    "title": "Travel insurance (Intermundial) · banner en la Thank You Page + landing personalizada + quote form + cobertura + checkout Shopify, proceso y resultado",
+    "conflicts": [
+     "Prototype: M03 (Oct 2026); ROADMAP.md lists it in the M02 row; market scope (EU residents only) not modelled."
+    ]
+   },
+   {
+    "featureId": "M04-one-click-install",
+    "title": "One-click install (eSIM) — Spike",
+    "conflicts": [
+     "roadmap/M04-2026-11/README.md says the month is empty and the manifest declares no features; docs/product/ROADMAP.md lists 'One-click install (eSIM) — Spike'. No prototype implementation exists."
+    ]
+   }
+  ],
+  "platformRelease": {
+   "platform": "android",
+   "appVersion": "TO_VERIFY",
+   "build": null,
+   "releaseDate": null,
+   "rolloutStatus": "unknown",
+   "features": [],
+   "evidence": [],
+   "capturedAt": null,
+   "verifiedAt": null,
+   "prototypeCommit": null,
+   "status": "needs-review",
+   "storeListing": "https://play.google.com/store/apps/details?id=com.holafly.holafly"
+  },
+  "warnings": [
+   "M02-health-covered: unknown evidence type \"design\"",
+   "M02-health-covered: unknown evidence type \"roadmap\""
+  ],
+  "stale": false
+ },
+ "storeMetadata": {
+  "ios": {
+   "platform": "ios",
+   "country": "br",
+   "storeVersion": "4.13.0",
+   "storeReleaseDate": "2026-11-09T15:25:39Z",
+   "releaseNotes": "Gerenciar sua viagem ficou ainda mais fácil — adicione mais dias ao seu plano eSIM diretamente pelo cartão da viagem na tela inicial, e novos usuários agora podem se cadastrar em segundos com Google ou Apple. Também facilitamos o envio de feedback direto pelo app, atualizamos as telas de indicação e recompensas, e aprimoramos o design de várias telas para uma experiência mais fluida.\n\nDúvidas? Contate-nos 24/7 no app ou em holafly.com",
+   "minimumOsVersion": "15.6",
+   "bundleId": "com.holafly.Customers",
+   "trackViewUrl": "https://apps.apple.com/br/app/holafly-esim-unlimited-data/id1629600786?uo=4",
+   "capturedAt": "2026-11-18T20:13:17.844Z",
+   "source": "https://itunes.apple.com/lookup?id=1629600786&country=br",
+   "evidenceType": "store-listing",
+   "screenshots": {
+    "phone": [
+     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/1a/a8/71/1aa871f2-3bae-8ccd-8068-a1d469c1a77d/AN2834-IOS-PT_U0028BR_U0029-APP-STATIC-VT-1320X2868-1.png/320x480bb.jpg",
+     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/25/c0/8e/25c08e33-7d2c-ae5b-ae60-116698f7aee1/AN2834-IOS-PT_U0028BR_U0029-APP-STATIC-VT-1320X2868-2.png/320x480bb.jpg",
+     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/e4/da/ef/e4daef7f-93af-38da-0602-a092ddfa722e/AN2834-PT_U0028BR_U0029-APP-STATIC-VT-1320X2868-4-1.png/320x480bb.jpg",
+     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f7/de/0a/f7de0a76-6322-2668-76f6-af07ee753453/AN2834-IOS-PT_U0028BR_U0029-APP-STATIC-VT-1320X2868-5.png/320x480bb.jpg",
+     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/cf/e0/15/cfe01575-e24f-8402-45fc-44d3594e6cb1/AN2834-IOS-PT_U0028BR_U0029-APP-STATIC-VT-1320X2868-6.png/320x480bb.jpg",
+     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a8/d2/d6/a8d2d619-9a69-283a-d182-551f3c17b10b/AN2834-IOS-PT_U0028BR_U0029-APP-STATIC-VT-1320X2868-7.png/320x480bb.jpg",
+     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/fd/0f/e8/fd0fe8bc-6673-870f-496f-8b90e84c2c81/AN2834-IOS-PT_U0028BR_U0029-APP-STATIC-VT-1320X2868-8.png/320x480bb.jpg",
+     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/56/d7/56/56d75669-d727-4160-413c-e09d9415377a/AN2834-IOS-PT_U0028BR_U0029-APP-STATIC-VT-1320X2868-9.png/320x480bb.jpg"
+    ],
+    "tablet": [
+     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/df/65/6e/df656e13-431b-2ed9-bd6e-924ffc343171/AN2834-IOS-PT_U0028BR_U0029-APP-STATIC-VT-2064x2752-1.png/360x480bb.jpg",
+     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/01/81/49/018149b3-a391-7279-bad0-911dc6e69ca6/AN2834-IOS-PT_U0028BR_U0029-APP-STATIC-VT-2064x2752-2.png/360x480bb.jpg",
+     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/2d/60/da/2d60da50-b93d-f5f8-46f5-f90feda67f57/AN2834-IPAD-PT_U0028BR_U0029-APP-STATIC-VT-2064x2752-4-1.png/360x480bb.jpg",
+     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/73/3c/53/733c5302-5d11-6227-7823-c495dd157468/AN2834-IOS-PT_U0028BR_U0029-APP-STATIC-VT-2064x2752-5.png/360x480bb.jpg",
+     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ff/69/dc/ff69dc5a-5c51-b813-aae7-ff2bc0668971/AN2834-IOS-PT_U0028BR_U0029-APP-STATIC-VT-2064x2752-6.png/360x480bb.jpg",
+     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/38/85/90/38859019-b91a-a23f-9d89-17312696bee0/AN2834-IOS-PT_U0028BR_U0029-APP-STATIC-VT-2064x2752-7.png/360x480bb.jpg",
+     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/94/de/65/94de65ec-ee0e-d029-a0c4-2f5436f7f00d/AN2834-IOS-PT_U0028BR_U0029-APP-STATIC-VT-2064x2752-8.png/360x480bb.jpg",
+     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/0d/81/00/0d810075-4762-c489-873f-44442f16bbc9/AN2834-IOS-PT_U0028BR_U0029-APP-STATIC-VT-2064x2752-9.png/360x480bb.jpg"
+    ]
+   },
+   "caveat": "Store listing for one storefront. Does not prove features, flags or rollout.",
+   "evidence": {
+    "source": "https://itunes.apple.com/lookup?id=1629600786&country=br",
+    "platform": "ios",
+    "region": "br",
+    "version": "4.13.0",
+    "readAt": "2026-11-18T20:13:17.844Z",
+    "status": "listing-verified",
+    "confidence": "store-listing",
+    "missing": [],
+    "verifies": "published version, date and release notes on this storefront",
+    "doesNotVerify": "app screens, feature flags, staged rollout, other storefronts"
+   },
+   "fromCache": false,
+   "versionHistory": {
+    "status": "ok",
+    "versions": [
+     {
+      "version": "4.13.0",
+      "date": "2026-11-09T15:25:39.000Z",
+      "notes": "Gerenciar sua viagem ficou ainda mais fácil — adicione mais dias ao seu plano eSIM diretamente pelo cartão da viagem na tela inicial, e novos usuários agora podem se cadastrar em segundos com Google ou Apple. Também facilitamos o envio de feedback direto pelo app, atualizamos as telas de indicação e recompensas, e aprimoramos o design de várias telas para uma experiência mais fluida.\n\nDúvidas? Contate-nos 24/7 no app ou em holafly.com"
+     },
+     {
+      "version": "4.12.0",
+      "date": "2026-10-27T06:27:42.000Z",
+      "notes": "O checkout está mais claro do que nunca — veja seus descontos, complementos e o detalhamento de preços por item antes de confirmar, além de um aviso rápido quando sua lista de compras estiver pronta para mostrar seu novo eSIM. Adicionamos mais detalhes sobre os benefícios de viagem, como acesso a telemedicina, e simplificamos as etapas de instalação do eSIM. Também melhoramos a aparência e a acessibilidade em todo o aplicativo.\n\nDúvidas? Contate-nos 24/7 no app ou em holafly.com"
+     },
+     {
+      "version": "4.11.0",
+      "date": "2026-10-12T12:45:48.000Z",
+      "notes": "Esta atualização deixa os detalhes do seu plano mais claros e úteis: veja os benefícios Ultra, a proteção de viagem AirHelp+ e o suporte de saúde Meeting Doctors direto na página do seu plano, além de extras úteis como informações sobre eSIM reutilizável e disponibilidade de receitas médicas. O checkout também está mais tranquilo, com totais corretos no Google Pay e rótulos mais claros para planos trimestrais. Também corrigimos vários problemas visuais e melhoramos a estabilidade geral do app.\n\nDúvidas? Contate-nos 24/7 no app ou em holafly.com"
+     },
+     {
+      "version": "4.10.0",
+      "date": "2026-09-29T10:59:16.000Z",
+      "notes": "O Holafly agora é mais rápido e fluido desde o momento em que você abre o app, com uma inicialização mais veloz e um checkout mais confiável que mantém seu preço correto e os detalhes do seu plano claros em cada etapa. Instalar o eSIM e transferir planos de viagem também ficou mais confiável, para você se conectar e compartilhar seu plano sem complicações.\n\nDúvidas? Contate-nos 24/7 no app ou em holafly.com"
+     },
+     {
+      "version": "4.9.0",
+      "date": "2026-09-14T12:44:31.000Z",
+      "notes": "Gerencie seus eSIMs reutilizáveis como nunca antes com um novo conjunto de ferramentas para bloqueio de anúncios, controle parental, navegação segura e localização virtual, tudo em um só lugar. Renovamos sua tela inicial com um status de plano mais claro, um checkout mais fluido com novos complementos de viagem, e um aviso caso sua conexão caia. Além disso, agora é mais fácil explorar os detalhes do seu plano, com uma experiência mais refinada em todos os idiomas disponíveis.\n\nDúvidas? Contate-nos 24/7 no app ou em holafly.com"
+     },
+     {
+      "version": "4.8.0",
+      "date": "2026-08-31T12:42:02.000Z",
+      "notes": "Reservar seu eSIM ficou ainda mais fácil — aproveite um seletor de datas mais simples, opções de plano e seguro mais claras, e novas formas de aplicar descontos e recompensas no checkout. Também melhoramos o acompanhamento de pedidos com notificações de status e um histórico de pedidos mais claro, além de aprimorar a configuração e os ajustes do eSIM pelo caminho.\n\nDúvidas? Contate-nos 24/7 no app ou em holafly.com"
+     },
+     {
+      "version": "4.7.0",
+      "date": "2026-08-22T05:40:23.000Z",
+      "notes": "Gerenciar seus eSIMs ficou mais fácil, com dicas claras de ativação e instalação que te guiam em cada etapa. O checkout também está mais simples, com um resumo do pedido mais direto e opções de pagamento mais confiáveis, além de uma experiência de privacidade renovada e mais transparente. Também aprimoramos as telas de detalhes da viagem e do plano para tornar o gerenciamento das suas viagens ainda mais simples.\n\nDúvidas? Contate-nos 24/7 no app ou em holafly.com"
+     },
+     {
+      "version": "4.6.0",
+      "date": "2026-08-04T07:58:16.000Z",
+      "notes": "O checkout agora é mais rápido e confiável, com um processamento de pagamento mais fluido em cada etapa. Também renovamos a tela inicial com novos banners cheios de vida, adicionamos detalhes mais claros sobre a compatibilidade com eSIM e lançamos uma forma de ganhar recompensas ao indicar amigos, além de melhorar o suporte a idiomas de modo geral.\n\nDúvidas? Contate-nos 24/7 no app ou em holafly.com"
+     },
+     {
+      "version": "4.5.1",
+      "date": "2026-07-23T06:42:45.000Z",
+      "notes": "Correções de bugs e melhorias de desempenho.\n\nDúvidas? Contate-nos 24/7 no app ou em holafly.com"
+     },
+     {
+      "version": "4.5.0",
+      "date": "2026-07-20T11:36:29.000Z",
+      "notes": "Um novo carrossel de banners na tela inicial destaca as melhores ofertas e novidades assim que você abre o app.\n\nA página de detalhes do plano foi redesenhada com uma barra de resumo fixa mais clara e alternância fácil entre preços mensais e trimestrais — comparar opções agora é questão de um toque em vez de rolar a tela.\n\nSeus dados agora são carregados do cache, deixando o app instantâneo mesmo após uma breve queda de sinal. Suas compras, saldo de fidelidade e conteúdo inicial continuam disponíveis mesmo quando você está completamente offline. E se a conectividade for realmente o problema, as telas de erro descrevem a situação claramente e exibem um código de suporte para que nossa equipe possa te ajudar mais rápido.\n\nA Central de Ajuda agora está a um toque dentro do seu perfil. A seção Always On ganhou uma nova ficha informativa e um link direto \"Saiba mais\" para respostas rápidas.\n\nTambém nesta atualização: agora você pode solicitar uma transferência de produto dentro do app. Os filtros de busca permanecem ao voltar de uma página de plano. O preenchimento automático do número de telefone divide corretamente o prefixo do país. O calendário é exibido no seu idioma. Os links de FAQ estão agora localizados para todos os idiomas suportados.\n\nDúvidas? Contate-nos 24/7 no app ou em holafly.com"
+     },
+     {
+      "version": "4.4.1",
+      "date": "2026-07-09T05:09:48.000Z",
+      "notes": "Na Holafly, tornamos fácil manter você conectado enquanto viaja.\n\nEsta atualização inclui correções gerais de bugs e melhorias de desempenho.\n\nDúvidas? Contate-nos 24/7 no app ou em holafly.com"
+     },
+     {
+      "version": "4.4.0",
+      "date": "2026-07-06T10:55:41.000Z",
+      "notes": "Na Holafly, tornamos fácil manter você conectado enquanto viaja.\n\nEsta atualização inclui correções gerais de bugs e melhorias de desempenho.\n\nDúvidas? Contate-nos 24/7 no app ou em holafly.com"
+     },
+     {
+      "version": "4.3.1",
+      "date": "2026-06-26T11:07:59.000Z",
+      "notes": "Na Holafly, tornamos fácil manter você conectado enquanto viaja.\n\nEsta atualização inclui correções gerais de bugs e melhorias de desempenho.\n\nDúvidas? Contate-nos 24/7 no app ou em holafly.com"
+     },
+     {
+      "version": "4.3.0",
+      "date": "2026-06-23T08:55:53.000Z",
+      "notes": "Na Holafly, facilitamos sua conexão enquanto você viaja.\n\nMelhoramos o processo de checkout com um melhor preenchimento automático e otimizamos o fluxo de cancelamento. Esta atualização também inclui correções de bugs e melhorias de desempenho.\n\nDúvidas? Fale conosco 24/7 no app ou em holafly.com"
+     },
+     {
+      "version": "4.2.1",
+      "date": "2026-06-12T05:26:12.000Z",
+      "notes": "O Holafly 4.2 chegou! Aproveite um checkout mais fluido com validação de confirmação de e-mail, detalhes de planos mais claros com informações de cobertura mais ricas e preços localizados, e uma experiência de parceiro renovada apoiada por uma rede mais estável.\n\nDúvidas? Contate-nos 24/7 no app ou em holafly.com"
+     },
+     {
+      "version": "4.2.0",
+      "date": "2026-06-10T07:55:37.000Z",
+      "notes": "O Holafly 4.2 chegou! Aproveite um checkout mais fluido com validação de confirmação de e-mail, detalhes de planos mais claros com informações de cobertura mais ricas e preços localizados, e uma experiência de parceiro renovada apoiada por uma rede mais estável.\n\nDúvidas? Contate-nos 24/7 no app ou em holafly.com"
+     },
+     {
+      "version": "4.1.0",
+      "date": "2026-05-26T05:59:17.000Z",
+      "notes": "O Holafly 4.1 chegou! Aproveite uma experiência de fidelidade aprimorada com HolaCoins rastreados em cada etapa, peça novamente seus planos favoritos com um toque usando o novo botão Comprar novamente e descubra ofertas melhores com etiquetas de desconto mais inteligentes em todos os planos.\n\nDúvidas? Contate-nos 24/7 no app ou em holafly.com"
+     },
+     {
+      "version": "4.0.2",
+      "date": "2026-05-12T05:20:53.000Z",
+      "notes": "Bem-vindo à Holafly 4.0! Redesenhamos o app do zero para oferecer mais tranquilidade com uma experiência mais rápida e fluida. Aproveite uma interface renovada, desempenho ultrarrápido e uma base mais estável para suas viagens globais.\n\nDúvidas? Contate-nos 24/7 no app ou em holafly.com"
+     },
+     {
+      "version": "4.0.1",
+      "date": "2026-05-08T20:22:14.000Z",
+      "notes": "Bem-vindo à Holafly 4.0! Redesenhamos o app do zero para oferecer mais tranquilidade com uma experiência mais rápida e fluida. Aproveite uma interface renovada, desempenho ultrarrápido e uma base mais estável para suas viagens globais. Dúvidas? Contate-nos 24/7 no app ou em holafly.com"
+     },
+     {
+      "version": "4.0.0",
+      "date": "2026-05-06T10:55:41.000Z",
+      "notes": "Bem-vindo à Holafly 4.0! Redesenhamos o app do zero para oferecer mais tranquilidade com uma experiência mais rápida e fluida. Aproveite uma interface renovada, desempenho ultrarrápido e uma base mais estável para suas viagens globais. Dúvidas? Contate-nos 24/7 no app ou em holafly.com"
+     },
+     {
+      "version": "3.21.0",
+      "date": "2026-04-09T08:16:54.000Z",
+      "notes": "Na Holafly, facilitamos a sua conexão enquanto você viaja.Melhoramos as verificações de compatibilidade de dispositivos e corrigimos a exibição do status de instalação do eSIM. Correções de erros e melhorias de desempenho.Perguntas? Fale conosco 24/7 no app ou em holafly.com"
+     },
+     {
+      "version": "3.20.0",
+      "date": "2026-03-30T20:42:27.000Z",
+      "notes": "Na Holafly, facilitamos a sua conexão enquanto você viaja.\n\nNovos benefícios do Travel Club com a AirHelp já disponíveis.\n\nUsuários corporativos agora podem ver dados da empresa e baixar faturas em \"Meus eSIMs\".\n\nPerfil de usuário melhorado e correção de erros na instalação do eSIM.\n\nCorreções de erros e melhorias de desempenho.\n\nDúvidas? Contate-nos 24/7 no app ou em holafly.com"
+     },
+     {
+      "version": "3.19.0",
+      "date": "2026-03-13T13:03:14.000Z",
+      "notes": "Na Holafly, facilitamos sua conexão enquanto você viaja.Melhoramos o processo de ativação do eSIM e corrigimos um erro com os códigos de desconto na finalização da compra. Esta atualização também inclui correções de erros e melhorias de desempenho para garantir uma conexão mais estável em suas viagens.Dúvidas? Fale conosco 24/7 no app ou em holafly.com"
+     },
+     {
+      "version": "3.18.1",
+      "date": "2026-02-27T07:44:46.000Z",
+      "notes": "Na Holafly, facilitamos a sua ligação enquanto viaja. Esta atualização inclui uma apresentação de moeda mais precisa e melhorias gerais de desempenho. Corrigimos erros e otimizámos a aplicação para garantir uma experiência mais fluida durante as suas viagens.\n\nDúvidas? Contacte-nos 24/7 na app ou em holafly.com"
+     },
+     {
+      "version": "3.18.0",
+      "date": "2026-02-24T08:26:13.000Z",
+      "notes": "Na Holafly, facilitamos a sua ligação enquanto viaja. Esta atualização inclui uma apresentação de moeda mais precisa e melhorias gerais de desempenho. Corrigimos erros e otimizámos a aplicação para garantir uma experiência mais fluida durante as suas viagens.\n\nDúvidas? Contacte-nos 24/7 na app ou em holafly.com"
+     }
+    ],
+    "source": "https://apps.apple.com/br/app/holafly-esim-unlimited-data/id1629600786",
+    "fetchedAt": "2026-11-18T20:13:18.855Z",
+    "fromCache": false
+   },
+   "regions": {
+    "br": {
+     "version": "4.13.0",
+     "date": "2026-11-09T15:25:39Z"
+    },
+    "us": {
+     "version": "4.13.0",
+     "date": "2026-11-09T15:25:39Z"
+    },
+    "es": {
+     "version": "4.13.0",
+     "date": "2026-11-09T15:25:39Z"
+    },
+    "mx": {
+     "version": "4.13.0",
+     "date": "2026-11-09T15:25:39Z"
+    },
+    "gb": {
+     "version": "4.13.0",
+     "date": "2026-11-09T15:25:39Z"
+    }
+   },
+   "regionDiscrepancy": null,
+   "lastSuccessfulCheck": "2026-11-18T20:13:17.844Z"
+  },
+  "android": {
+   "platform": "android",
+   "country": "br",
+   "capturedAt": "2026-11-18T20:13:18.197Z",
+   "source": "https://play.google.com/store/apps/details?id=com.holafly.holafly&hl=en&gl=br",
+   "evidenceType": "store-listing",
+   "trackViewUrl": "https://play.google.com/store/apps/details?id=com.holafly.holafly",
+   "caveat": "Public Play listing for one storefront. Does not prove features, flags or staged rollout.",
+   "storeVersion": "4.13.0",
+   "storeReleaseDate": "2026-11-06",
+   "releaseNotes": "Sign up faster with Google or Apple and enjoy a smoother onboarding. Managing your trips is easier, with a quick way to add more days and clearer help when a transfer email doesn't match your account. We also refreshed the referral and rewards pages.",
+   "screenshots": {
+    "phone": [
+     "https://play-lh.googleusercontent.com/cE18s30_6_1ZGHozrJwzzpcKEUV0672nIaX_jyMDFxwlZ4XkRvidG0olXfXGLJ8wiXAA52NQclzoZXJiHvvj4Z4=w720-h1600",
+     "https://play-lh.googleusercontent.com/jtMewRQUy8fY1MxvBd577N6xZ5LfNMQuRMUp5pyOcMvipL2B36HqJ7YIl7G9Tzeab12LBy72mAdTvVQfBtDCb-M=w720-h1600",
+     "https://play-lh.googleusercontent.com/X-KysLhEE9RS2o-9FOlnFJFXljYoU2JK3nhNAlrA2LspzICEmen99GAnSvM-bAIWT7VH_VMXulAWwQYsMzVW=w720-h1600",
+     "https://play-lh.googleusercontent.com/HgJ09M6BOw54dp5cWB3VfcRysM66VirlJmqe-uwLzD6IJiJwWq4ro_RyvL-gdX_wx-ncj8YHrqlLOG2YZy0_Yos=w720-h1600",
+     "https://play-lh.googleusercontent.com/3WRgptKK0dFR5NTVUwWsBxXQBioBT9FF2ipxaAdQrMTxGS_6J0mSruoEc3mNksxdOlB7wMsnGdOHd0d-wHmes5w=w720-h1600",
+     "https://play-lh.googleusercontent.com/HspCqQiO-F4XCjMcQLAdQoUZxuFj15JDvH0-RIl3yAPh3qTZ92KthUB17CF9GFhl-BmcLhvqWiiSPt3C2So5PQ=w720-h1600",
+     "https://play-lh.googleusercontent.com/xqNO6z9Lvore9uGejcyE82KUWRWvU39umoEYXmT-S40qS7zPnfipSKFJKQnMF2aj80Zvv_bPolz2lV42Xdev=w720-h1600",
+     "https://play-lh.googleusercontent.com/JpvIjMF6QjUg68_Qb_JY3okSJKJfN4rDbfpEo9eNabVPxAI08dG-_8VZRyR_DtUzw7PnBkf2T7eQqKPhntwF=w720-h1600",
+     "https://play-lh.googleusercontent.com/W3ZeuPhYhjSkcvMRUBYgsRlLk0qsICivebJZeuym9QXL4TFd1l0fzlFxJAShq47gs55J9otgIzC4BJLHyBs7bFM=w720-h1600",
+     "https://play-lh.googleusercontent.com/aP3J6nSqpiL3niRnOh8ROZGyE5_3BZF88Oujil_GSc9IRkNSL2m9_er_bbPpomxjbIP8_91Pz3_OAstYm0lY2Q=w720-h1600",
+     "https://play-lh.googleusercontent.com/tEoSWsXzAtZ0e1_iYcH9eEp9pFI1tlb6f2g5yN8eaTSqX-jkufY4ro2XvhoBGUp5n7FszMQJv0DzEzx9ZEU=w720-h1600",
+     "https://play-lh.googleusercontent.com/KlxNOdHR7tlRY6c1MZgv8Jsm8KS0sv7XZjifDFs3KXxhVoVbs_oGfuBhNIWWdrTyH1gxE3njf--w6NJyyHMGbxs=w720-h1600",
+     "https://play-lh.googleusercontent.com/ERiHIJPIX9LvbZO0b9RyEDW8KfaZccmBYO4tTcZezVk5Xi1hNF_SKqkWTyTUVifJMxctI2eHorwhR3XqDCqjK-o=w720-h1600",
+     "https://play-lh.googleusercontent.com/nixsqSHL4oiOMafZk3lnC2Vwd0s9SFLiFEKAlpPIt2FZgC7eO6Xngs921zvsgStKE8TCjcdqtrGMNH8r_yONVc4=w720-h1600",
+     "https://play-lh.googleusercontent.com/SvojcAsNIdcmCj-FLaWVSrI4J0t11jLLMynUsL2ceZEO5JufHvUrob325gW9NsI_sAp9vmkM5oN8LrBZ1rVj=w720-h1600",
+     "https://play-lh.googleusercontent.com/7NwtsQZYMx0acvwBt_SB7rzh8gIb2u2ESxHKfavJQGJFW4I51G-lHDLBQYglryl_fBGTunGIEnYaaA0szx700S8=w720-h1600"
+    ]
+   },
+   "versionHistory": {
+    "status": "not-public",
+    "note": "Google Play shows only the current version publicly; history and rollout need the Play Developer API."
+   },
+   "evidence": {
+    "source": "https://play.google.com/store/apps/details?id=com.holafly.holafly&hl=en&gl=br",
+    "platform": "android",
+    "region": "br",
+    "version": "4.13.0",
+    "readAt": "2026-11-18T20:13:18.197Z",
+    "status": "listing-verified",
+    "confidence": "store-listing",
+    "missing": [],
+    "verifies": "published version, date and release notes on this storefront",
+    "doesNotVerify": "app screens, feature flags, staged rollout, other storefronts"
+   },
+   "fromCache": false,
+   "regions": {
+    "br": {
+     "version": "4.13.0",
+     "date": "2026-11-06"
+    },
+    "us": {
+     "version": "4.13.0",
+     "date": "2026-11-06"
+    },
+    "es": {
+     "version": "4.13.0",
+     "date": "2026-11-06"
+    }
+   },
+   "regionDiscrepancy": null,
+   "lastSuccessfulCheck": "2026-11-18T20:13:18.197Z"
+  },
+  "collectedAt": "2026-11-03T10:00:00.000Z"
+ },
+ "mode": "artifact-static"
+}

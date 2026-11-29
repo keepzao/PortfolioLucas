@@ -1,0 +1,1063 @@
+<!doctype html>
+<html lang="en" data-experience="lab" data-entry="Holafly%20App%20Lab.dc.html" data-shared="shared/" data-ds="ds/" data-home="index.html" data-other="app.html" data-console="dashboard.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Holafly Studio</title>
+<script>/* 25-nov · always opens in light; the theme button still switches, and the choice follows the visit (tab session) only */ (function () { var t = 'light'; try { if (sessionStorage.getItem('hf-theme') === 'dark') t = 'dark'; } catch (e) {} document.documentElement.setAttribute('data-theme', t); })();</script>
+<style>/* icons shipped with the artifact (no Google Fonts call) */ @font-face { font-family: "Material Symbols Rounded"; src: url("ds/fonts/MaterialSymbolsRounded.woff2") format("woff2"); font-weight: 100 700; font-style: normal; font-display: block; }</style>
+<style>
+/* Layout: a design-review desk — controls on the left, the phone on a lit stage, release truth one tab away. */
+@font-face { font-family: "Modern Era"; src: url("ds/fonts/ModernEra-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Modern Era"; src: url("ds/fonts/ModernEra-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Modern Era"; src: url("ds/fonts/ModernEra-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+:root {
+  --bg: #f3f1f4; --panel: #ffffff; --line: #e6e2ea; --fg: #1f1a24; --muted: #6c6474; --soft: #f6f4f8;
+  --brand: #e31c5f; --brand-soft: #fde8ef; --lab: #8a2db0; --lab-soft: #f3e7f8;
+  --ok: #1b7444; --ok-soft: #e2f3e8; --warn: #8f5400; --warn-soft: #fcefd7; --bad: #b42318; --bad-soft: #fde8e6;
+  --stage-a: #fbe9ef; --stage-b: #ece8f6; --bezel: #111014; --bezel-edge: #3b3840;
+  --accent: var(--brand); --accent-soft: var(--brand-soft);
+  --font: "Modern Era", "Avenir Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+:root[data-experience="lab"] { --accent: var(--lab); --accent-soft: var(--lab-soft); --stage-a: #f1e6f7; --stage-b: #e7ecf8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #141118; --panel: #1d1a22; --line: #342f3c; --fg: #f2eef6; --muted: #a79fb1; --soft: #24202a;
+  --brand: #ff4f87; --brand-soft: #3c1726; --lab: #cf86ea; --lab-soft: #33203b;
+  --ok: #63d394; --ok-soft: #173426; --warn: #f0b660; --warn-soft: #3a2a12; --bad: #ff8a80; --bad-soft: #3d1715;
+  --stage-a: #2a1720; --stage-b: #1c1a2c; --bezel: #050506; --bezel-edge: #4a4652; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #141118; --panel: #1d1a22; --line: #342f3c; --fg: #f2eef6; --muted: #a79fb1; --soft: #24202a;
+  --brand: #ff4f87; --brand-soft: #3c1726; --lab: #cf86ea; --lab-soft: #33203b;
+  --ok: #63d394; --ok-soft: #173426; --warn: #f0b660; --warn-soft: #3a2a12; --bad: #ff8a80; --bad-soft: #3d1715;
+  --stage-a: #2a1720; --stage-b: #1c1a2c; --bezel: #050506; --bezel-edge: #4a4652; color-scheme: dark }
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.45 var(--font); }
+.msr { font-family: "Material Symbols Rounded"; font-weight: normal; font-style: normal; line-height: 1; font-size: 20px; display: inline-block; -webkit-font-feature-settings: "liga"; font-feature-settings: "liga"; vertical-align: middle; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.app { display: grid; grid-template-rows: auto 1fr; height: 100%; }
+header.top { display: flex; align-items: center; gap: 10px; padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); background: var(--panel); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+/* Back to Home: one small control at the start of the header (state is kept in localStorage and restored on return) */
+.back { display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 10px 0 6px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 500; white-space: nowrap; }
+.back:hover { color: var(--fg); background: var(--soft); }
+.back .msr { font-size: 18px; }
+.brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--fg); font-weight: 700; }
+.brand img { width: 22px; height: 22px; }
+.seg { display: inline-flex; background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 3px; gap: 2px; }
+.seg a, .seg button, .seg > span { border: 0; background: none; text-decoration: none; color: var(--muted); padding: 6px 12px; border-radius: 9px; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.seg .on { background: var(--panel); color: var(--fg); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.seg .on .msr { color: var(--accent); }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.chip { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 4px 10px; font-size: 12.5px; background: var(--soft); border: 1px solid var(--line); white-space: nowrap; }
+.chip .msr { font-size: 16px; }
+.chip.warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+.chip.ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+.chip.bad { background: var(--bad-soft); color: var(--bad); border-color: transparent; }
+.spacer { flex: 1; }
+.chips.status { flex-wrap: nowrap; min-width: 0; overflow: hidden; }
+.iconbtn { border: 1px solid var(--line); background: var(--panel); border-radius: 10px; height: 34px; padding: 0 10px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--fg); white-space: nowrap; }
+
+.body { display: grid; grid-template-columns: 388px minmax(0, 1fr); min-height: 0; }
+aside { background: var(--panel); border-right: 1px solid var(--line); display: grid; grid-template-rows: auto 1fr; min-height: 0; }
+.tabs { display: flex; gap: 0; padding: 10px 8px 0; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); }
+.tabs button { white-space: nowrap; flex: none; border: 0; background: none; padding: 9px 7px; font-size: 13.5px; gap: 5px; border-bottom: 2px solid transparent; color: var(--muted); font-weight: 500; display: inline-flex; gap: 6px; align-items: center; }
+.tabs button.on { color: var(--fg); border-bottom-color: var(--accent); }
+:root[data-experience="lab"] .tabs button { flex: 1 1 auto; justify-content: center; }
+:root[data-experience="lab"] .tabs .msr { display: none; }
+.pane > * { min-width: 0; }
+.pane { overflow: auto; padding: 14px 14px 28px; display: grid; gap: 16px; align-content: start; }
+.pane[hidden] { display: none; }
+h3 { margin: 0; font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
+.block { display: grid; gap: 8px; }
+.search { width: 100%; height: 36px; border: 1px solid var(--line); background: var(--soft); border-radius: 10px; padding: 0 10px 0 34px; }
+.searchwrap { position: relative; }
+.searchwrap .msr { position: absolute; left: 9px; top: 8px; color: var(--muted); font-size: 19px; }
+.list { display: grid; gap: 2px; }
+.item { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; border: 0; background: none; border-radius: 9px; padding: 7px 9px; color: var(--fg); }
+.item:hover { background: var(--soft); }
+.item.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.item .sub { color: var(--muted); font-size: 12px; font-weight: 400; margin-left: auto; }
+.states { display: flex; flex-wrap: wrap; gap: 5px; padding: 2px 4px 8px 26px; }
+.states button { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 3px 9px; font-size: 12px; color: var(--muted); }
+.states button.on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.grouplabel { font-size: 12px; color: var(--muted); padding: 8px 9px 2px; font-weight: 600; }
+.users { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.users button { border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 7px 9px; text-align: left; font-size: 12.5px; }
+.users button.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.exp { border: 1px solid var(--line); border-radius: 12px; padding: 10px 11px; background: var(--panel); text-align: left; display: grid; gap: 3px; width: 100%; }
+.exp.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.exp b { font-size: 13.5px; }
+.exp small { color: var(--muted); }
+.exps { display: grid; gap: 6px; }
+/* 05-nov · Innovation Lab Ideas cards */
+.ideas { gap: 8px; }
+.idea { grid-template-columns: 36px minmax(0,1fr) auto; align-items: center; gap: 10px; padding: 12px; border-radius: 14px; cursor: pointer; transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease; }
+.idea:hover { border-color: var(--accent); }
+.idea:active { transform: scale(.99); }
+.idea-ic { width: 36px; height: 36px; border-radius: 10px; background: var(--soft); display: flex; align-items: center; justify-content: center; }
+.idea-ic .msr { color: var(--accent); font-size: 20px; }
+.idea.base .idea-ic .msr { color: var(--muted); }
+.idea-tx { display: grid; gap: 2px; min-width: 0; }
+.idea-tx small { color: var(--muted); line-height: 1.35; }
+.idea-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 3px; font-size: 11px; color: var(--muted); }
+.idea-go { display: inline-flex; align-items: center; gap: 0; font-size: 12px; font-weight: 600; color: var(--accent); white-space: nowrap; }
+.idea-go .msr { font-size: 18px; }
+details.adv summary small { color: var(--muted); font-weight: 400; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.row label { color: var(--muted); font-size: 12.5px; min-width: 86px; }
+/* 05-nov (d) · experience picker: compact tiles, one selected state, progressive disclosure */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+.tile { position: relative; width: 100%; min-height: 84px; display: grid; justify-items: start; align-content: space-between; gap: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); color: var(--fg); cursor: pointer; text-align: left; font: inherit; transition: border-color .15s ease, background .15s ease, transform .1s ease; }
+.tile:hover { border-color: var(--accent); }
+.tile:active { transform: scale(.98); }
+.tile:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.tile.on { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 1px var(--accent) inset; }
+.tile-ic { width: 32px; height: 32px; border-radius: 9px; background: var(--soft); display: grid; place-items: center; }
+.tile.on .tile-ic { background: var(--panel); }
+.tile-ic .msr { color: var(--accent); font-size: 19px; }
+.tile-n { font-size: 13px; font-weight: 700; line-height: 1.25; }
+.tile-on { position: absolute; top: 8px; right: 8px; width: 20px; height: 20px; border-radius: 999px; background: var(--accent); display: grid; place-items: center; }
+.tile-on .msr { font-size: 14px; color: #fff; }
+.picked { display: grid; gap: 8px; padding: 12px; border-radius: 12px; background: var(--soft); }
+.picked-tx { display: grid; gap: 2px; } .picked-tx small { color: var(--muted); }
+.picked-sc { display: grid; gap: 1px; font-size: 12.5px; }
+.picked .go { justify-self: start; }
+/* FA-01 · Experience Simulator */
+.sim { display: grid; gap: 10px; padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); font-size: 13px; }
+.sim-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sim .sub { display: block; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.sim-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; }
+.sim-steps li { font-size: 10px; text-align: center; padding-top: 7px; border-top: 3px solid var(--line); color: var(--muted); overflow: hidden; text-overflow: ellipsis; transition: border-color .3s ease, color .3s ease; }
+.sim-steps li.done { border-color: var(--ok); } .sim-steps li.on { border-color: var(--fg); color: var(--fg); font-weight: 700; }
+.sim-now { display: grid; gap: 2px; padding: 10px; border-radius: 10px; background: var(--soft); } .sim-now small { color: var(--muted); }
+.sim-row .seg { flex-wrap: wrap; }
+.sim-msg { display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; border-radius: 10px; background: var(--soft); } .sim-msg .msr { font-size: 18px; }
+.sim-msg.ok { background: var(--ok-soft); color: var(--ok); } .sim-msg.no { background: var(--warn-soft); color: var(--warn); }
+.sim-g { display: grid; gap: 5px; margin-top: 6px; } .sim-gl { font-size: 12px; font-weight: 600; }
+.sim-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.sim-b { border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 999px; padding: 6px 11px; font: 500 12.5px/1.2 inherit; font-family: inherit; cursor: pointer; transition: background .15s ease, transform .15s ease; }
+.sim-b:hover { background: var(--soft); } .sim-b:active { transform: scale(.97); } .sim-b.p { background: var(--fg); color: var(--bg); border-color: transparent; } .sim-b:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.sim-e { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-top: 1px solid var(--line); } .sim-e span { color: var(--muted); text-align: right; }
+.sim-cond { display: flex; flex-wrap: wrap; gap: 6px; } .sim-cond span { font-size: 11.5px; padding: 3px 8px; border-radius: 999px; background: var(--soft); color: var(--muted); }
+.sim-feed div { display: flex; gap: 8px; padding: 3px 0; } .sim-feed time { color: var(--muted); font-variant-numeric: tabular-nums; flex-shrink: 0; }
+.sim-p { margin: 0; color: var(--muted); font-size: 12px; } .sim-p .msr { font-size: 14px; vertical-align: -2px; }
+.item.jx { align-items: flex-start; } .jx-t { display: grid; gap: 1px; } .jx-t small { color: var(--muted); font-size: 11.5px; font-weight: 400; }
+@media (prefers-reduced-motion: reduce) { .sim-b, .sim-steps li { transition: none; } }
+.sec { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.sec > summary { list-style: none; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 12px; cursor: pointer; border-radius: 12px; }
+.sec > summary::-webkit-details-marker { display: none; }
+.sec > summary:focus-visible { outline: 2px solid var(--fg); outline-offset: 1px; }
+.sec-t { flex: 1; min-width: 0; display: grid; gap: 1px; } .sec-t b { font-size: 13px; } .sec-t small { color: var(--muted); font-size: 11.5px; }
+.sec > summary .msr { color: var(--muted); transition: transform .2s ease; } .sec[open] > summary .msr { transform: rotate(180deg); }
+.sec-in { display: grid; gap: 10px; padding: 0 12px 12px; }
+@media (prefers-reduced-motion: reduce) { .tile, .sec > summary .msr { transition: none; } }
+.brief { background: var(--soft); border-radius: 10px; padding: 10px 12px; font-size: 12.5px; color: var(--muted); display: grid; gap: 6px; }
+.brief b { color: var(--fg); }
+select.sel { height: 34px; border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 0 8px; max-width: 100%; }
+.card { border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: grid; gap: 6px; }
+.card .t { font-weight: 700; }
+.card .m { color: var(--muted); font-size: 12.5px; }
+.card .m.clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.tl { display: grid; gap: 6px; }
+.tl .r { display: grid; grid-template-columns: 74px 1fr; gap: 8px; align-items: start; font-size: 12.5px; }
+.tl .r .k { font-variant-numeric: tabular-nums; color: var(--muted); }
+.tl .r ul { margin: 2px 0 0; padding-left: 16px; color: var(--muted); }
+.note { font-size: 12px; color: var(--muted); }
+
+.stage { position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-height: 0; background: radial-gradient(1200px 700px at 30% 10%, var(--stage-a), transparent 60%), radial-gradient(900px 600px at 90% 90%, var(--stage-b), transparent 60%), var(--bg); }
+.fit { min-height: 0; display: grid; place-items: center; padding: 18px; overflow: hidden; }
+.device { position: relative; width: calc(390px + 24px); height: calc(844px + 24px); border-radius: 60px; background: var(--bezel); padding: 12px; box-shadow: 0 0 0 2px var(--bezel-edge), 0 40px 80px -30px rgba(20, 10, 30, .45), 0 18px 40px -20px rgba(20, 10, 30, .35); transform-origin: center center; }
+.device.android { border-radius: 40px; }
+.screen { position: relative; width: 390px; height: 844px; border-radius: 48px; overflow: hidden; background: #fff; }
+.device.android .screen { border-radius: 30px; }
+.screen iframe { width: 390px; height: 844px; border: 0; display: block; }
+.island { position: absolute; top: 11px; left: 50%; transform: translateX(-50%); width: 120px; height: 34px; border-radius: 20px; background: #000; z-index: 3; pointer-events: none; }
+.device.android .island { width: 14px; height: 14px; border-radius: 50%; top: 14px; }
+.loading { position: absolute; inset: 0; display: grid; place-items: center; background: var(--panel); color: var(--muted); z-index: 2; font-size: 13px; transition: opacity .25s; }
+.loading[hidden] { display: none; }
+/* Roadmap ↔ prototype */
+.rm { border: 1px solid var(--line); border-radius: 14px; padding: 12px 12px 12px 14px; display: grid; gap: 8px; background: var(--panel); position: relative; overflow: hidden; }
+.rm::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--line); }
+.rm[data-a="prototype"]::before { background: var(--ok); }
+.rm[data-a="closest"]::before { background: var(--lab); }
+.rm.focus { box-shadow: 0 0 0 2px var(--accent); }
+.rm .hd { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; }
+.rm .tt { font-weight: 700; font-size: 14px; line-height: 1.3; }
+.rm .mt { display: flex; flex-wrap: wrap; gap: 5px; }
+.rm .nt { color: var(--muted); font-size: 12.5px; }
+.rm .acts { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip.lab { background: var(--lab-soft); color: var(--lab); border-color: transparent; }
+.chip.plan { background: var(--soft); color: var(--muted); border-style: dashed; }
+.vcard { gap: 8px; }
+.vcard.sim { border-style: dashed; }
+.vcard .row { justify-content: space-between; }
+.vlist summary { cursor: pointer; font-size: 12.5px; color: var(--muted); }
+.vlist .sub { font-size: 12px; color: var(--muted); }
+.vlist ul { margin: 6px 0 0; padding-left: 16px; font-size: 12.5px; display: grid; gap: 3px; }
+.vlist li .sub { margin-left: 6px; }
+.vlist li.new { font-weight: 600; }
+.vlist li.none { color: var(--muted); }
+.flist { list-style: none; padding-left: 0 !important; gap: 8px !important; }
+.flist li { display: grid; gap: 2px; padding: 6px 0; border-bottom: 1px dashed var(--line); }
+.flist li.off .fname { color: var(--muted); }
+.frow { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.fname { display: flex; flex-direction: column; gap: 1px; }
+.flink { color: var(--accent); text-decoration: none; }
+.fswitch { flex: none; width: 36px; height: 20px; border-radius: 999px; border: 0; padding: 2px; background: var(--line); display: inline-flex; transition: background .2s; }
+.fswitch i { width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: transform .2s cubic-bezier(.2,.8,.2,1); }
+.fswitch.on { background: var(--accent); }
+.fswitch.on i { transform: translateX(16px); }
+.fswitch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.seg.cmp { padding: 2px; }
+.seg.cmp button { padding: 5px 10px; font-size: 12.5px; }
+.vlist li .acts { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 6px; }
+.vlist .go.ghost { padding: 4px 9px; font-size: 12px; }
+.diffgrp { display: grid; gap: 4px; margin-top: 8px; }
+.srows { display: grid; gap: 8px; }
+.card.fig summary { cursor: pointer; font-size: 12.5px; }
+.card.fig[open] { gap: 8px; }
+.srow { display: grid; gap: 2px; padding: 8px 10px; border-radius: 10px; background: var(--soft); }
+.srow .sub { font-size: 12px; color: var(--muted); }
+.diffgrp > .sub { font-weight: 600; }
+.go { display: inline-flex; align-items: center; gap: 6px; text-align: left; border: 0; border-radius: 10px; padding: 8px 12px; background: var(--accent); color: #fff; font-weight: 700; font-size: 13px; text-decoration: none; }
+.go .msr { font-size: 18px; transition: transform .2s cubic-bezier(.2,.8,.2,1); }
+.go:hover .msr { transform: translateX(3px); }
+.go.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); font-weight: 500; }
+.go.ghost:hover { background: var(--soft); }
+.months { display: flex; gap: 6px; overflow-x: auto; overflow-y: hidden; min-height: 58px; padding-bottom: 4px; scrollbar-width: thin; }
+.months button { flex: none; border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 6px 10px; display: grid; gap: 1px; text-align: left; min-width: 76px; }
+.months button b { font-size: 13px; }
+.months button small { color: var(--muted); font-size: 11.5px; }
+.months button.on { border-color: var(--accent); background: var(--accent-soft); }
+.months button.on b { color: var(--accent); }
+.hero { border-radius: 16px; padding: 14px; background: linear-gradient(135deg, var(--accent-soft), var(--soft)); display: grid; gap: 6px; }
+.hero b { font-size: 16px; }
+.hero p { margin: 0; color: var(--muted); font-size: 12.5px; }
+.stats { display: flex; gap: 6px; flex-wrap: wrap; }
+.mgroup { display: grid; gap: 8px; }
+.mgroup > h4 { margin: 4px 0 0; font-size: 13px; display: flex; gap: 8px; align-items: baseline; }
+.mgroup > h4 small { color: var(--muted); font-weight: 400; }
+.backlog { display: grid; gap: 6px; counter-reset: b; }
+.backlog .bi { display: grid; grid-template-columns: 24px 1fr; gap: 8px; font-size: 12.5px; }
+.backlog .bi .n { width: 22px; height: 22px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-weight: 700; font-size: 12px; }
+.backlog .bi .m { color: var(--muted); }
+.ctx { justify-self: center; margin: 12px 16px 0; z-index: 5; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; max-width: calc(100% - 24px); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 5px 6px 5px 12px; box-shadow: 0 10px 30px -14px rgba(20,10,30,.4); font-size: 12.5px; }
+.ctx[hidden] { display: none; }
+.ctx:empty { display: none; }
+.ctx .lbl { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ctx .lbl b { color: var(--accent); }
+.ctx button { border: 0; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 5px 10px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.ctx button.x { background: none; color: var(--muted); padding: 5px; }
+.loading .pulse { width: 44px; height: 44px; border-radius: 14px; background: var(--accent-soft); display: grid; place-items: center; }
+.loading .pulse img { width: 26px; height: 26px; }
+.loading .in { display: grid; gap: 10px; justify-items: center; }
+.loading { opacity: 1; }
+.loading.out { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .rm.enter { animation: rmIn .42s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 40ms); }
+  @keyframes rmIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .rm { transition: transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s; }
+  .rm:hover { transform: translateY(-1px); box-shadow: 0 10px 24px -18px rgba(20,10,30,.45); }
+  .loading .pulse { animation: pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse { 50% { transform: scale(.92); opacity: .7; } }
+  .ctx:not([hidden]) { animation: ctxIn .35s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes ctxIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+}
+.caption { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; padding: 0 16px 16px; }
+.caption .where { font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .loading { transition: none; } }
+
+@media (max-width: 900px) {
+  .app { height: auto; }
+  .body { grid-template-columns: 1fr; }
+  .stage { order: -1; height: 80vh; height: 80svh; }
+  #expSwitch { order: 3; width: 100%; }
+  #expSwitch a, #expSwitch span { flex: 1; justify-content: center; }
+  #platform, #langSwitch { order: 4; }
+  aside { border-right: 0; border-top: 1px solid var(--line); }
+  .pane { max-height: none; }
+  header.top .chips.status { display: none; }
+  .back .lbl { display: none; }
+  .back { padding: 0 7px; }
+}
+
+/* ===== 05-nov (e) · shell in the launcher's language: glass, a lit stage, gradient actions, in both themes
+   (day: ivory and rose; night: ink). Navigation chrome only; the phone (iframe) keeps the app exactly as it is. ===== */
+:root:is(html)[data-experience] {
+  --bg: #faf6f7; --panel: #ffffff; --line: rgba(40,22,46,.10); --line-2: rgba(40,22,46,.18); --fg: #1d1722; --muted: #6a6072; --soft: rgba(40,22,46,.05);
+  --glass: rgba(255,255,255,.62); --glass-2: rgba(255,255,255,.92);
+  --brand: #e31c5f; --brand-2: #ff6a3d; --brand-soft: rgba(227,28,95,.10); --lab: #8a2db0; --lab-2: #5b3fd6; --lab-soft: rgba(138,45,176,.10);
+  --ok: #1b7444; --ok-soft: #e1f3e8; --warn: #8f5400; --warn-soft: #fcefd7; --bad: #b42318; --bad-soft: #fde8e6;
+  --bezel: #111014; --bezel-edge: #3b3840; --bar-bg: rgba(250,246,247,.74); --aside-bg: rgba(255,255,255,.58); --ctx-bg: rgba(255,255,255,.85);
+  --map-ink: linear-gradient(90deg, rgba(120,40,90,.16), rgba(80,40,140,.10)); --dev-shadow: 0 60px 120px -50px rgba(60,20,50,.5); --cta-ink: #ffffff; --wash: .10;
+  color-scheme: light;
+  --accent: var(--brand); --accent-2: var(--brand-2); --accent-soft: var(--brand-soft); --ease: cubic-bezier(.16,1,.3,1);
+  --stage-a: color-mix(in srgb, var(--accent) 24%, transparent); --stage-b: color-mix(in srgb, var(--lab-2) 18%, transparent);
+}
+@media (prefers-color-scheme: dark) { :root:is(html)[data-experience]:not([data-theme="light"]) {
+  --bg: #0d0a11; --panel: #17121c; --line: rgba(255,255,255,.10); --line-2: rgba(255,255,255,.18); --fg: #f7f2f8; --muted: #b6abbd; --soft: rgba(255,255,255,.055);
+  --glass: rgba(255,255,255,.045); --glass-2: rgba(255,255,255,.08);
+  --brand: #ff4f7b; --brand-2: #ff8a5c; --brand-soft: rgba(255,79,123,.16); --lab: #c792ff; --lab-2: #8f6bff; --lab-soft: rgba(199,146,255,.16);
+  --ok: #63d394; --ok-soft: rgba(99,211,148,.14); --warn: #f0b660; --warn-soft: rgba(240,182,96,.14); --bad: #ff8a80; --bad-soft: rgba(255,138,128,.14);
+  --bezel: #050407; --bezel-edge: #3a3340; --bar-bg: rgba(13,10,17,.62); --aside-bg: rgba(23,18,28,.55); --ctx-bg: rgba(23,18,28,.75);
+  --map-ink: linear-gradient(90deg, rgba(255,255,255,.14), rgba(255,255,255,.06)); --dev-shadow: 0 60px 120px -40px rgba(0,0,0,.9); --cta-ink: #120c16; --wash: .16;
+  color-scheme: dark; } }
+:root:is(html)[data-experience][data-theme="dark"] {
+  --bg: #0d0a11; --panel: #17121c; --line: rgba(255,255,255,.10); --line-2: rgba(255,255,255,.18); --fg: #f7f2f8; --muted: #b6abbd; --soft: rgba(255,255,255,.055);
+  --glass: rgba(255,255,255,.045); --glass-2: rgba(255,255,255,.08);
+  --brand: #ff4f7b; --brand-2: #ff8a5c; --brand-soft: rgba(255,79,123,.16); --lab: #c792ff; --lab-2: #8f6bff; --lab-soft: rgba(199,146,255,.16);
+  --ok: #63d394; --ok-soft: rgba(99,211,148,.14); --warn: #f0b660; --warn-soft: rgba(240,182,96,.14); --bad: #ff8a80; --bad-soft: rgba(255,138,128,.14);
+  --bezel: #050407; --bezel-edge: #3a3340; --bar-bg: rgba(13,10,17,.62); --aside-bg: rgba(23,18,28,.55); --ctx-bg: rgba(23,18,28,.75);
+  --map-ink: linear-gradient(90deg, rgba(255,255,255,.14), rgba(255,255,255,.06)); --dev-shadow: 0 60px 120px -40px rgba(0,0,0,.9); --cta-ink: #120c16; --wash: .16;
+  color-scheme: dark;
+}
+:root:is(html)[data-experience="lab"] { --accent: var(--lab); --accent-2: var(--lab-2); --accent-soft: var(--lab-soft); --stage-b: color-mix(in srgb, #4fd1c5 16%, transparent); }
+body { background: radial-gradient(900px 600px at 0% 0%, color-mix(in srgb, var(--accent) calc(var(--wash) * 100%), transparent), transparent 60%), radial-gradient(900px 700px at 100% 100%, rgba(143,107,255,.14), transparent 60%), var(--bg); -webkit-font-smoothing: antialiased; }
+select.sel option { background: var(--panel); color: var(--fg); }
+
+/* glass header */
+header.top { position: relative; z-index: 6; background: var(--bar-bg); border-bottom: 1px solid var(--line); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); gap: 12px; padding-block: 12px; }
+.brand { font-size: 15px; letter-spacing: -.01em; }
+.brand img { width: 24px; height: 24px; }
+.back { height: 34px; border-color: var(--line); background: var(--glass); transition: background .2s ease, color .2s ease, transform .3s var(--ease); }
+.back:hover { background: var(--glass-2); transform: translateX(-2px); }
+.seg { background: var(--glass); border-color: var(--line); border-radius: 13px; }
+.seg a, .seg button, .seg > span { border-radius: 10px; transition: color .2s ease, background .2s ease; }
+.seg a:hover, .seg button:hover { color: var(--fg); background: var(--glass-2); }
+.seg .on, .seg .on:hover { background: var(--fg); color: var(--bg); box-shadow: 0 6px 18px -10px color-mix(in srgb, var(--accent) 80%, transparent); }
+.seg .on .msr { color: var(--accent); }
+:root:is(html)[data-experience][data-theme="dark"] .seg .on .msr { color: color-mix(in srgb, var(--accent) 70%, #120c16); }
+@media (prefers-color-scheme: dark) { :root:is(html)[data-experience]:not([data-theme="light"]) .seg .on .msr { color: color-mix(in srgb, var(--accent) 70%, #120c16); } }
+.themebtn { width: 34px; padding: 0; justify-content: center; }
+.chip { background: var(--glass); border-color: var(--line); }
+.iconbtn { background: var(--glass); border-color: var(--line); border-radius: 12px; transition: background .2s ease; }
+.iconbtn:hover { background: var(--glass-2); }
+
+/* glass control panel */
+aside { background: var(--aside-bg); border-right: 1px solid var(--line); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.tabs { border-bottom-color: var(--line); padding-inline: 10px; }
+.tabs button { position: relative; transition: color .2s ease; }
+.tabs button:hover { color: var(--fg); }
+.tabs button.on { border-bottom-color: transparent; }
+.tabs button.on::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: -1px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); box-shadow: 0 0 12px var(--accent); }
+h3 { letter-spacing: .14em; color: var(--muted); }
+.search { background: var(--glass); border-color: var(--line); transition: border-color .2s ease, background .2s ease; }
+.search:focus { border-color: var(--accent); background: var(--glass-2); outline: none; }
+.item { transition: background .15s ease, color .15s ease; }
+.item:hover { background: var(--glass-2); }
+.item.on { background: linear-gradient(90deg, var(--accent-soft), transparent); color: var(--fg); box-shadow: inset 2px 0 0 var(--accent); }
+.states button, .users button, .months button { background: var(--glass); border-color: var(--line); transition: border-color .2s ease, background .2s ease; }
+.states button:hover, .users button:hover, .months button:hover { border-color: var(--line-2); }
+.states button.on, .users button.on, .months button.on { border-color: var(--accent); background: var(--accent-soft); color: var(--fg); }
+.months button.on b { color: var(--accent); }
+select.sel { background: var(--glass); border-color: var(--line); }
+.card, .rm, .sec, .exp { background: var(--glass); border-color: var(--line); border-radius: 16px; }
+.rm::before { opacity: .9; }
+.picked { background: linear-gradient(135deg, var(--accent-soft), var(--glass)); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); border-radius: 16px; }
+.brief, .srow { background: var(--glass); }
+.hero { background: linear-gradient(135deg, var(--accent-soft), var(--glass)); border: 1px solid var(--line); }
+
+/* experience tiles */
+.tiles { gap: 10px; }
+.tile { min-height: 92px; background: var(--glass); border-color: var(--line); border-radius: 16px; overflow: hidden; isolation: isolate; transition: border-color .25s ease, transform .35s var(--ease), box-shadow .35s var(--ease); }
+.tile::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(160px circle at 20% 0%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 70%); opacity: 0; transition: opacity .3s ease; }
+.tile:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 50%, transparent); box-shadow: 0 16px 30px -20px color-mix(in srgb, var(--accent) 80%, transparent); }
+.tile:hover::before, .tile.on::before { opacity: 1; }
+.tile.on { background: var(--glass-2); border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset, 0 18px 36px -22px var(--accent); }
+.tile-ic { background: color-mix(in srgb, var(--accent) 16%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent); width: 34px; height: 34px; border-radius: 10px; }
+.tile.on .tile-ic { background: color-mix(in srgb, var(--accent) 24%, transparent); }
+.tile-on { background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.tile-on .msr { color: var(--cta-ink); }
+
+/* actions */
+.go { background: linear-gradient(120deg, var(--accent), var(--accent-2)); color: var(--cta-ink); border-radius: 12px; box-shadow: 0 10px 22px -14px var(--accent); transition: transform .3s var(--ease), box-shadow .3s ease; }
+.go:hover { transform: translateY(-1px); box-shadow: 0 14px 28px -14px var(--accent); }
+.go.ghost { background: var(--glass); color: var(--fg); border: 1px solid var(--line); box-shadow: none; }
+.go.ghost:hover { background: var(--glass-2); transform: none; }
+.fswitch { background: rgba(255,255,255,.16); }
+.fswitch.on { background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+
+/* the lit stage: brand dot map, accent glow, floor light under the phone */
+.stage { background: radial-gradient(900px 620px at 50% 38%, var(--stage-a), transparent 62%), radial-gradient(800px 600px at 90% 95%, var(--stage-b), transparent 60%), transparent; isolation: isolate; overflow: hidden; }
+.stage::before { content: ""; position: absolute; inset: 4% -10% auto; aspect-ratio: 379 / 243; z-index: -1; background: var(--map-ink); -webkit-mask: url("assets/map-dots.svg") center / contain no-repeat; mask: url("assets/map-dots.svg") center / contain no-repeat; opacity: .5; pointer-events: none; }
+.stage::after { content: ""; position: absolute; left: 25%; right: 25%; bottom: 6%; height: 90px; z-index: -1; background: radial-gradient(ellipse at center, color-mix(in srgb, var(--accent) 45%, transparent), transparent 70%); filter: blur(24px); pointer-events: none; }
+.device { box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 0 0 2px var(--bezel-edge), var(--dev-shadow), 0 30px 80px -40px color-mix(in srgb, var(--accent) 70%, transparent); background: linear-gradient(160deg, #3a3340, #0b080e 35%, #1d1822); }
+.loading { background: var(--panel); }
+.loading .pulse { background: var(--accent-soft); }
+.ctx { background: var(--ctx-bg); border-color: var(--line); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 16px 40px -18px rgba(0,0,0,.8); }
+.ctx button { background: var(--accent-soft); color: var(--fg); }
+.caption { color: var(--muted); }
+.caption .where { color: var(--fg); }
+.note { color: var(--muted); }
+a { color: inherit; }
+/* entrances (once per load) */
+@media (prefers-reduced-motion: no-preference) {
+  header.top { animation: shIn .6s var(--ease) both; }
+  aside { animation: shIn .7s var(--ease) .06s both; }
+  .fit { animation: shStage .9s var(--ease) .12s both; }
+  @keyframes shIn { from { opacity: 0; transform: translateY(10px); filter: blur(4px); } }
+  @keyframes shStage { from { opacity: 0; transform: translateY(24px) scale(.98); } }
+}
+@media (prefers-reduced-motion: reduce) { .tile, .go, .back, .tabs button, .item { transition: none !important; } .tile:hover, .go:hover { transform: none; } }
+
+/* 25-nov · Fill: only the prototype, as big as the window allows. Esc or the floating button exits. */
+html.fill .top, html.fill aside, html.fill .caption, html.fill .ctx { display: none !important; }
+html.fill .app { grid-template-rows: 1fr; height: 100vh; height: 100dvh; }
+html.fill .body { grid-template-columns: 1fr; height: 100%; }
+html.fill .stage { order: 0; height: 100vh; height: 100dvh; grid-template-rows: minmax(0, 1fr); }
+html.fill .fit { padding: 12px; }
+.fillx { position: fixed; top: 14px; right: 14px; z-index: 50; display: none; align-items: center; gap: 6px; height: 40px; padding: 0 14px 0 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel, #fff); color: var(--fg); font: 600 13px/1 var(--font); cursor: pointer; box-shadow: 0 8px 24px -10px rgba(20,10,30,.35); }
+.fillbtn { position: absolute; top: 14px; right: 14px; z-index: 5; background: var(--fg); color: var(--bg); border-color: transparent; box-shadow: 0 8px 24px -10px rgba(20,10,30,.4); }
+html.fill .fillbtn { display: none; }
+@media (max-width: 900px) { .fillbtn { top: 10px; right: 10px; } }
+.fillbtn .msr { color: inherit; }
+html.fill .fillx { display: inline-flex; animation: fillIn .4s ease both; }
+.fillx .msr { font-size: 20px; }
+@keyframes fillIn { from { opacity: 0; transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { html.fill .fillx { animation: none; } }
+</style>
+<script src="shared/shell-i18n.js"></script>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <a class="back" id="backHome" href="index.html" data-testid="back-home" aria-label="Back to Home"><span class="msr" aria-hidden="true">arrow_back</span><span class="lbl">Back to Home</span></a>
+    <a class="brand" id="home" href="index.html"><img src="assets/isotype-coral.svg" alt="">Holafly</a>
+    <nav class="seg" aria-label="Experience" id="expSwitch"></nav>
+    <div class="chips status" id="statusChips"></div>
+    <span class="spacer"></span>
+    <div class="seg" role="group" aria-label="Platform" id="platform">
+      <button type="button" data-p="ios"><span class="msr" aria-hidden="true">phone_iphone</span>iOS</button>
+      <button type="button" data-p="android"><span class="msr" aria-hidden="true">phone_android</span>Android</button>
+    </div>
+    <div class="seg" role="group" aria-label="Prototype language" id="langSwitch">
+      <button type="button" data-l="en" title="English">EN</button>
+      <button type="button" data-l="es" title="Español">ES</button>
+      <button type="button" data-l="pt" lang="pt-BR" title="Português (Brasil)">PT</button>
+    </div>
+    <button type="button" class="iconbtn themebtn" id="themeBtn" aria-label="Switch to dark theme" title="Theme"><span class="msr" aria-hidden="true">dark_mode</span></button>
+    <a class="iconbtn" href="dashboard.html"><span class="msr" aria-hidden="true">monitoring</span>Sync console</a>
+  </header>
+  <div class="body">
+    <aside aria-label="Controls">
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="pane" id="pane-nav" role="tabpanel"></div>
+      <div class="pane" id="pane-exp" role="tabpanel" hidden></div>
+      <div class="pane" id="pane-rel" role="tabpanel" hidden></div>
+    </aside>
+    <main class="stage">
+      <div class="ctx" id="ctx" hidden data-testid="roadmap-context"></div>
+      <button type="button" class="iconbtn fillbtn" id="fillTop" aria-pressed="false" data-testid="fill-top" title="Fill (F)"><span class="msr" aria-hidden="true">fit_screen</span>Fill</button>
+      <button type="button" class="fillx" id="fillExit" data-testid="fill-exit"><span class="msr" aria-hidden="true">close_fullscreen</span>Exit fill</button>
+      <div class="fit" id="fit">
+        <div class="device" id="device">
+          <div class="screen">
+            <div class="island" aria-hidden="true"></div>
+            <div class="loading" id="loading"><div class="in"><span class="pulse"><img src="assets/isotype-coral.svg" alt=""></span><span>Loading the prototype…</span></div></div>
+            <iframe id="frame" class="shell-frame" title="Holafly prototype"></iframe>
+          </div>
+        </div>
+      </div>
+      <div class="caption">
+        <span class="where" id="where"></span>
+        <button class="iconbtn" type="button" id="restart"><span class="msr" aria-hidden="true">restart_alt</span>Restart</button>
+        <button class="iconbtn" type="button" id="fillBtn" aria-pressed="false" data-testid="fill"><span class="msr" aria-hidden="true">fit_screen</span>Fill</button>
+        <a class="iconbtn" id="full" target="_top"><span class="msr" aria-hidden="true">open_in_full</span>Full screen</a>
+      </div>
+    </main>
+  </div>
+</div>
+<script type="module">
+import { calendarMonth, roadmapIdForMonth, formatDate } from './shared/roadmap/calendar.js';
+const D = document.documentElement.dataset;
+const EXP = D.experience, LAB = EXP === 'lab';
+const $ = (id) => document.getElementById(id);
+const h = (tag, attrs = {}, ...kids) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (v == null || v === false) continue; if (k === 'class') n.className = v; else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v === true ? '' : v); } for (const c of kids.flat()) if (c != null && c !== false) n.append(c.nodeType ? c : document.createTextNode(String(c))); return n; };
+const icon = (n) => h('span', { class: 'msr', 'aria-hidden': 'true' }, n);
+const getJson = (u) => fetch(u, { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).catch(() => null);
+const store = { get(k) { try { return JSON.parse(localStorage.getItem('holafly-studio:' + k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem('holafly-studio:' + k, JSON.stringify(v)); } catch {} } };
+
+const [catalog, snap, status] = await Promise.all([getJson(D.shared + 'catalog.json'), getJson(D.shared + 'release-snapshot.json'), getJson(D.shared + 'status.json')]);
+const q = new URLSearchParams(location.search);
+const LAB_KEYS = ['lab', 'exp', 'experiment', 'variant', 'features', 'ola', 'opstep', 'scenario', 'connectivity', 'device', 'mode'];
+const saved = store.get(EXP) || {};
+const st = {
+  platform: q.get('platform') || saved.platform || 'ios',
+  // prototype language: ?lang= wins, else the launcher / Review Hub preference (same key), else English
+  lang: (() => { const v = (q.get('lang') || (() => { try { return localStorage.getItem('hf-review-lang'); } catch { return ''; } })() || 'en').toLowerCase().slice(0, 2); return ['en', 'es', 'pt'].includes(v) ? v : 'en'; })(),
+  user: q.get('user') || saved.user || 'active',
+  screen: q.get('screen') || saved.screen || 'home',
+  estado: q.get('estado') || null,
+  version: q.get('version') || saved.version || null,
+  exp: null, variant: 'A', scenario: null, ola: false, connectivity: 'online', opstep: true,
+  tab: 'nav', notice: null,
+  from: null, // roadmap initiative id the current view was opened from
+  ff: { on: [], off: [] }, // product feature switches for the simulated month (studio only; the app reads ?ff=)
+};
+if (saved.ff && Array.isArray(saved.ff.on)) st.ff = { on: saved.ff.on, off: saved.ff.off || [] };
+if (q.get('ff') !== null) { st.ff = { on: [], off: [] }; String(q.get('ff') || '').split(',').filter(Boolean).forEach((x) => (x[0] === '-' ? st.ff.off : st.ff.on).push(x.replace(/^[+-]/, ''))); }
+const TAB_IDS = ['nav', 'exp', 'rel'];
+let focusId = q.get('focus');
+// Lab deep link: exp=ID@variant:scenario
+const expQ = q.get('exp');
+if (LAB && expQ) { const m = /^([A-Z]{2}-\d{2})(?:@([^:]+))?(?::(.+))?$/.exec(expQ.split(',')[0]); if (m) Object.assign(st, { exp: m[1], variant: m[2] || 'A', scenario: m[3] || null, tab: 'exp' }); }
+else if (LAB && saved.exp) Object.assign(st, { exp: saved.exp, variant: saved.variant || 'A', scenario: saved.scenario || null, ola: !!saved.ola, opstep: saved.opstep !== false, connectivity: saved.connectivity || 'online' });
+if (LAB && q.get('ola')) st.ola = true;
+// 05-nov (Harsh): in the Lab, Innovation Lab Ideas is the default entry; an explicit tab, screen or state in the link still wins
+if (LAB && !q.get('tab') && !q.get('screen') && !q.get('estado')) st.tab = 'exp';
+{ const t = q.get('tab') === 'next' ? 'rel' : q.get('tab'); if (t && TAB_IDS.includes(t) && (LAB || t !== 'exp')) st.tab = t; } // 'next' = the former Lab explorer, now in Release
+const upcoming = status?.roadmapUpcoming || [];
+if (q.get('from') && upcoming.some((r) => r.id === q.get('from'))) st.from = q.get('from');
+if (LAB && q.get('opstep') === 'off') st.opstep = false;
+const dropped = LAB ? [] : LAB_KEYS.filter((k) => q.has(k));
+if (['app', 'lab'].includes(q.get('back'))) st.backTo = q.get('back');
+
+const S = () => snap?.[st.platform];
+// Product versioning. Every roadmap month is a version of the PRODUCT: the production baseline (default), then planned
+// product simulations built cumulatively from the prototype's own roadmap registry (baseline + every month up to the one
+// chosen). A month is never a release unless the ledger verifies it. Lab experiments are a separate axis (Experiments tab).
+const KIND = { baseline: 'Production baseline', verified: 'Verified production', 'planned-past-unverified': 'Planned simulation · release not verified', 'planned-this-month': 'Planned simulation · this month', planned: 'Planned simulation', draft: 'Planned simulation · nothing specified yet' };
+const PRODUCTION_KINDS = ['baseline', 'verified'];
+function allowedVersions() { return S()?.timeline || []; }
+if (st.version) {
+  const row = allowedVersions().find((t) => t.id === st.version || String(t.index) === st.version);
+  if (row) st.version = row.id === 'prod' ? null : row.id;
+  else if (snap) { st.notice = 'Version ' + st.version + ' does not exist. Showing the production baseline.'; st.version = null; }
+}
+const prodVersion = () => S()?.production?.versionId || 'prod';
+const versionRow = () => allowedVersions().find((t) => t.id === (st.version || prodVersion()));
+const isSimulation = () => !!versionRow() && !PRODUCTION_KINDS.includes(versionRow().kind);
+const shortTitle = (t) => String(t).split('·')[0].trim();
+const PF = catalog?.productFeatures || [];
+const vIndex = (id) => (catalog?.versions || []).findIndex((v) => v.id === id);
+function activeFeatures(versionId, ff = st.ff) {
+  const v = Math.max(0, vIndex(versionId || 'prod'));
+  const born = PF.filter((x) => x.version <= v && !ff.off.includes(x.id) && (!x.optIn || ff.on.includes(x.id)));
+  const replaced = new Set(born.flatMap((x) => x.replaces));
+  const alive = born.filter((x) => !replaced.has(x.id)); const ids = new Set(alive.map((x) => x.id));
+  return alive.filter((x) => x.requires.every((r) => ids.has(r)));
+}
+const featureOn = (id) => activeFeatures(st.version || prodVersion()).some((x) => x.id === id);
+// Switch one feature without touching any other; a feature whose month is later moves the simulation to that month.
+function setFeature(id, on) {
+  const pf = PF.find((x) => x.id === id); if (!pf) return;
+  const ff = { on: st.ff.on.filter((x) => x !== id), off: st.ff.off.filter((x) => x !== id) };
+  if (on && pf.optIn) ff.on.push(id);
+  if (!on && !pf.optIn) ff.off.push(id);
+  if (on) for (const r of pf.requires) { ff.off = ff.off.filter((x) => x !== r); }
+  st.ff = ff;
+  if (on && vIndex(pf.versionId) > vIndex(st.version || prodVersion())) st.version = pf.versionId;
+  go();
+}
+const ffParam = () => [...st.ff.on.map((x) => '+' + x), ...st.ff.off.map((x) => '-' + x)].join(',');
+const figmaUrl = (fg) => fg ? 'https://www.figma.com/design/' + fg.fileKey + (fg.nodes?.[0] ? '?node-id=' + fg.nodes[0].replace(':', '-') : '') : null;
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const vLabel = (t) => t.month ? MONTH_NAMES[+t.month.slice(5, 7) - 1] + ' ' + t.month.slice(0, 4) : t.label;
+
+function appUrl() {
+  const p = new URLSearchParams();
+  p.set('screen', st.screen); if (st.estado) p.set('estado', st.estado);
+  p.set('user', st.user);
+  const v = st.version || (!LAB && prodVersion() !== 'prod' ? prodVersion() : null);
+  if (v && v !== 'prod') p.set('version', v);
+  if (ffParam()) p.set('ff', ffParam());
+  if (LAB && st.exp) {
+    p.set('lab', '1');
+    p.set('exp', `${st.exp}@${st.variant}${st.scenario ? ':' + st.scenario : ''}`);
+    if (st.ola) p.set('ola', st.exp);
+    if (!st.opstep && st.exp === 'ER-01') p.set('opstep', 'off');
+    if (st.connectivity !== 'online') p.set('connectivity', st.connectivity);
+    p.set('device', st.platform);
+  }
+  p.set('lang', st.lang);
+  p.set('embed', '1');
+  // Device-true frame (embed) with the app's own animation running; captures and parity omit it.
+  p.set('motion', 'on');
+  return D.entry + '?' + p.toString();
+}
+
+// ---------- header ----------
+function renderHeader() {
+  const carry = st.version ? '?version=' + encodeURIComponent(st.version) : '';
+  $('expSwitch').replaceChildren(
+    h(LAB ? 'a' : 'span', { class: LAB ? '' : 'on', href: LAB ? D.other + carry : null, 'aria-current': LAB ? null : 'page', 'data-testid': LAB ? null : 'experience-badge' }, icon('smartphone'), 'Holafly App'),
+    h(LAB ? 'span' : 'a', { class: LAB ? 'on' : '', href: LAB ? null : D.other + carry, 'aria-current': LAB ? 'page' : null }, icon('science'), 'Holafly App Lab'));
+  const s = S(); const tz = s?.timezone || 'Europe/Madrid'; const cal = calendarMonth(new Date(), tz);
+  const chips = [h('span', { class: 'chip', 'data-testid': 'calendar-month', title: 'Product timezone ' + tz }, icon('calendar_month'), `${cal.label} · ${roadmapIdForMonth(cal.id)}`)];
+  if (!s) chips.push(h('span', { class: 'chip warn', 'data-testid': 'production-headline' }, icon('cloud_off'), 'Release status unavailable · showing baseline'));
+  if (s && !isSimulation()) chips.push(h('span', { class: 'chip ' + (s.production.basis === 'verified-release' ? 'ok' : 'warn'), 'data-testid': 'production-headline', title: status?.productionVerification?.gap || '' }, icon(s.production.basis === 'verified-release' ? 'verified' : 'info'), status?.productionVerification?.labels?.[st.platform] || s.production.headline));
+  // Product version on screen: production, or a planned simulation. An experiment is a third, separate state.
+  const vr = versionRow();
+  if (vr && isSimulation()) chips.push(h('span', { class: 'chip plan', 'data-testid': 'version-status', title: 'Planned product simulation: not a released version' }, icon('event_upcoming'), `Planned simulation · ${vr.id} ${vLabel(vr)}`));
+  if (LAB && st.exp) chips.push(h('span', { class: 'chip lab', 'data-testid': 'experiment-status', title: 'Innovation Lab concept: not part of the product' }, icon('science'), 'Experimental concept · ' + st.exp));
+  $('statusChips').replaceChildren(...chips);
+  for (const b of $('platform').querySelectorAll('button')) { b.classList.toggle('on', b.dataset.p === st.platform); b.setAttribute('aria-pressed', String(b.dataset.p === st.platform)); }
+  for (const b of $('langSwitch').querySelectorAll('button')) { b.classList.toggle('on', b.dataset.l === st.lang); b.setAttribute('aria-pressed', String(b.dataset.l === st.lang)); }
+}
+
+// ---------- tabs ----------
+// 05-nov: Lab order and names for people new to the project; the App shell keeps Screens · Release
+const TABS = LAB ? [['exp', 'Innovation Lab Ideas', 'lightbulb'], ['nav', 'App Screens', 'apps'], ['rel', 'Product Roadmap', 'timeline']] : [['nav', 'Screens', 'apps'], ['rel', 'Release', 'timeline']];
+function renderTabs() {
+  $('tabs').replaceChildren(...TABS.map(([id, label, ic]) => h('button', { type: 'button', role: 'tab', class: st.tab === id ? 'on' : '', 'aria-selected': String(st.tab === id), onclick: () => { st.tab = id; renderTabs(); renderRel(); } }, icon(ic), label)));
+  for (const id of TAB_IDS) $('pane-' + id).hidden = st.tab !== id;
+  $('tabs').closest('aside').dataset.tab = st.tab;
+}
+
+// ---------- screens ----------
+let filter = '';
+function renderNav() {
+  const pane = $('pane-nav');
+  const users = h('div', { class: 'users' }, ...(catalog?.users || []).map((u) => h('button', { type: 'button', class: st.user === u.id ? 'on' : '', title: u.hint, onclick: () => { st.user = u.id; st.estado = null; go(); } }, u.label)));
+  const opt = (t) => h('option', { value: t.id, selected: (st.version || prodVersion()) === t.id ? true : null },
+    t.id === 'prod' ? 'Production baseline' : `${t.id} · ${vLabel(t)}${t.kind === 'planned-this-month' ? ' · this month' : ''}${t.kind === 'draft' && !t.features.length ? ' · nothing planned yet' : ''}`);
+  const rows = allowedVersions();
+  const verSel = h('select', { class: 'sel', id: 'version', 'data-testid': 'version-select', 'aria-label': 'Product version', onchange: (e) => { st.version = e.target.value === prodVersion() ? null : e.target.value; st.from = null; go(); } },
+    h('optgroup', { label: 'Production' }, ...rows.filter((t) => PRODUCTION_KINDS.includes(t.kind)).map(opt)),
+    h('optgroup', { label: 'Planned product simulations' }, ...rows.filter((t) => !PRODUCTION_KINDS.includes(t.kind)).map(opt)));
+  const list = h('div', { class: 'list' });
+  for (const g of catalog?.screenGroups || []) {
+    const items = g.screens.filter((s) => !filter || (s.label + ' ' + s.id).toLowerCase().includes(filter));
+    if (!items.length) continue;
+    list.append(h('div', { class: 'grouplabel' }, g.label));
+    for (const s of items) {
+      list.append(h('button', { type: 'button', class: 'item' + (st.screen === s.id ? ' on' : ''), onclick: () => { st.screen = s.id; st.estado = null; go(); } }, s.label, s.states.length > 1 ? h('span', { class: 'sub' }, s.states.length + ' states') : null));
+      if (st.screen === s.id && s.states.length > 1) list.append(h('div', { class: 'states' }, ...s.states.map((x) => h('button', { type: 'button', class: (st.estado || 'base') === x.id ? 'on' : '', onclick: () => { st.estado = x.id === 'base' ? null : x.id; go(); } }, x.label))));
+    }
+  }
+  const vIdx = (id) => (catalog?.versions || []).findIndex((v) => v.id === id);
+  const curV = vIdx(st.version || prodVersion());
+  const feats = (catalog?.featureScreens || []).filter((x) => (!filter || (x.label + ' ' + x.id).toLowerCase().includes(filter)));
+  if (feats.length) {
+    list.append(h('div', { class: 'grouplabel' }, 'Added by roadmap months'));
+    for (const x of feats) {
+      list.append(h('button', { type: 'button', class: 'item' + (st.screen === x.id ? ' on' : ''), title: x.featureId, onclick: () => { st.screen = x.id; st.estado = null; if (vIdx(x.versionId) > curV) st.version = x.versionId; go(); } }, x.label, h('span', { class: 'sub' }, x.versionId)));
+      if (st.screen === x.id && x.states.length > 1) list.append(h('div', { class: 'states' }, ...x.states.map((y) => h('button', { type: 'button', class: (st.estado || 'base') === y.id ? 'on' : '', onclick: () => { st.estado = y.id === 'base' ? null : y.id; go(); } }, y.id === 'base' ? 'Default' : y.label))));
+    }
+  }
+  const search = h('input', { class: 'search', type: 'search', id: 'screenSearch', placeholder: 'Find a screen', value: filter, 'aria-label': 'Find a screen', oninput: (e) => { filter = e.target.value.toLowerCase(); renderNav(); const i = $('screenSearch'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); } });
+  pane.replaceChildren(...[
+    st.notice ? h('div', { class: 'card', 'data-testid': 'version-notice', style: 'background:var(--warn-soft);border-color:transparent;color:var(--warn)' }, st.notice) : null,
+    dropped.length ? h('div', { class: 'note', 'data-testid': 'lab-params-ignored' }, 'Lab parameters in this link were ignored: ' + dropped.join(', ') + '.') : null,
+    h('div', { class: 'block' }, h('h3', {}, 'User'), users),
+    h('div', { class: 'block' }, h('h3', {}, 'Product version'), verSel, versionCard()),
+    h('div', { class: 'block' }, h('h3', {}, 'Screens'), h('div', { class: 'searchwrap' }, icon('search'), search), list),
+  ].filter(Boolean));
+}
+
+// ---------- experiments ----------
+function renderExp() {
+  if (!LAB) return;
+  const pinned = $('pane-exp').scrollTop;
+  const pane = $('pane-exp');
+  // 06-nov: the six original tiles keep their places; new experiences join at the end (FA-01 is the seventh)
+  const ORDER = ['ER-01', 'FC-01', 'HU-01', 'OP-01', 'PN-01', 'TP-01', 'FA-01', 'FA-02', 'GR-02', 'TK-01'];
+  const rank = (id) => { const i = ORDER.indexOf(id); return i < 0 ? ORDER.length : i; };
+  const exps = (catalog?.experiments || []).slice().sort((x, y) => rank(x.id) - rank(y.id));
+  // 05-nov: plain language first (what it is, what it does), internal ids and counts after
+  const IDEA = {
+    'ER-01': ['flight_takeoff', 'Prepare everything before your trip.'],
+    'PN-01': ['call', 'Call and text with your Holafly number.'],
+    'TP-01': ['map', 'Plan and organize your next trip.'],
+    'OP-01': ['offline_pin', 'Your trip essentials, available offline.'],
+    'FC-01': ['wifi_find', 'Find and fix connection problems, step by step.'],
+    'HU-01': ['notifications_active', 'Heads-up alerts about flights, weather and safety.'],
+    'FA-01': ['diversity_3', 'Buy for two or more, share each eSIM by link.'],
+    'FA-02': ['group_add', 'Buy for everyone in today’s app, then send each eSIM.'],
+    'GR-02': ['travel_explore', 'A first look at Trip Checks, coming soon.'],
+    'TK-01': ['luggage', 'Insurance, flight protection and a doctor, in one kit.'],
+  };
+  // 05-nov (d): compact tiles (icon + short name); Current App lives on the launcher, not here.
+  // A tile always opens the experience's genuine first visit (FRESH), reloads the phone and replays its entrance,
+  // also when it is already the open one. A scenario picked below opens exactly that scenario.
+  const tiles = h('div', { class: 'tiles', role: 'list' },
+    ...exps.map((e) => { const [ic, desc] = IDEA[e.id] || ['science', e.hypothesis || '']; const on = st.exp === e.id;
+      return h('div', { role: 'listitem' }, h('button', { type: 'button', class: 'tile' + (on ? ' on' : ''), 'aria-pressed': String(on), 'data-testid': 'idea-' + e.id, title: desc, 'aria-label': shortName(e) + ' · ' + e.id + (on ? ' · open, select to start again' : ''), onclick: () => freshStart(e) },
+        h('span', { class: 'tile-ic' }, icon(ic)), h('span', { class: 'tile-n' }, shortName(e)), on ? h('span', { class: 'tile-on', 'aria-hidden': 'true' }, icon('check')) : null)); }));
+  const e = exps.find((x) => x.id === st.exp);
+  const ctl = [];
+  if (e) {
+    const [, desc] = IDEA[e.id] || ['', ''];
+    const scn = e.scenarioGroups.flatMap((g) => g.scenarios).find((x) => x.id === st.scenario);
+    ctl.push(h('div', { class: 'picked', 'data-testid': 'picked' }, h('div', { class: 'picked-tx' }, h('b', {}, shortName(e)), h('small', {}, desc)),
+      h('div', { class: 'picked-sc' }, h('span', { class: 'sub' }, 'Now showing'), h('span', {}, scn ? scn.label : (st.scenario || 'Default'))),
+      h('button', { type: 'button', class: 'go ghost', 'data-testid': 'start-over', onclick: () => freshStart(e) }, icon('restart_alt'), 'Start from the first visit')));
+    if (e.id === 'FA-01' || e.id === 'FA-02') ctl.push(h('section', { class: 'sim', id: 'fa-sim', 'data-testid': 'fa-sim', 'aria-label': 'Experience Simulator' }));
+    // 18-nov (owner review): FA-02 runs V1's journey after payment (as-is profile), so it shares V1's simulator (bridge FA01)
+    const sc = h('div', { class: 'list' });
+    for (const g of e.scenarioGroups) { sc.append(h('div', { class: 'grouplabel' }, g.label)); for (const x of g.scenarios) sc.append(h('button', { type: 'button', class: 'item' + (e.id === 'FA-01' || e.id === 'FA-02' ? ' jx' : '') + (st.scenario === x.id ? ' on' : ''), title: x.hint, 'data-testid': 'scn-' + x.id, onclick: () => { st.scenario = x.id; go({ force: true }); if (e.id === 'FA-01') renderExp(); } }, e.id === 'FA-01' ? h('span', { class: 'jx-t' }, h('b', {}, x.label), h('small', {}, x.hint)) : x.label)); }
+    if (e.id === 'FA-01' || e.id === 'FA-02') sc.prepend(h('div', { class: 'note' }, 'Jumping to a state replaces the journey in the phone with a prepared one. To keep your progress, use the Experience Simulator above.'));
+    const sec = (key, testid, title, sub, kids) => h('details', { class: 'sec', 'data-testid': testid, open: st.open?.[key] ? true : null, ontoggle: (ev) => { st.open = { ...(st.open || {}), [key]: ev.target.open }; } }, h('summary', {}, h('span', { class: 'sec-t' }, h('b', {}, title), h('small', {}, sub)), icon('expand_more')), h('div', { class: 'sec-in' }, ...kids));
+    ctl.push(sec('sc', 'explore-scenarios', e.id === 'FA-01' || e.id === 'FA-02' ? 'Journey explorer' : 'Explore scenarios', e.scenarioGroups.reduce((n, g) => n + g.scenarios.length, 0) + (e.id === 'FA-01' || e.id === 'FA-02' ? ' prepared states, by journey stage' : ' states of this experience'), [sc]));
+    const adv = [];
+    adv.push(h('div', { class: 'row' }, h('label', {}, 'Variant'), h('div', { class: 'seg' }, ...e.variants.map((v) => h('button', { type: 'button', class: st.variant === v.id ? 'on' : '', onclick: () => { st.variant = v.id; go(); } }, v.label)))));
+    if (e.hasModes) adv.push(h('div', { class: 'row' }, h('label', {}, 'Maturity'), h('div', { class: 'seg' }, h('button', { type: 'button', class: !st.ola ? 'on' : '', onclick: () => { st.ola = false; go(); } }, 'V1 · no AI'), h('button', { type: 'button', class: st.ola ? 'on' : '', onclick: () => { st.ola = true; go(); } }, 'V2 · with Ola'))));
+    if (e.id === 'ER-01') adv.push(h('div', { class: 'row' }, h('label', {}, 'Offline Pack step'), h('div', { class: 'seg' }, h('button', { type: 'button', class: st.opstep ? 'on' : '', onclick: () => { st.opstep = true; go(); } }, 'On'), h('button', { type: 'button', class: !st.opstep ? 'on' : '', onclick: () => { st.opstep = false; go(); } }, 'Off'))));
+    adv.push(h('div', { class: 'row' }, h('label', {}, 'Connection'), h('div', { class: 'seg' }, ...['online', 'degraded', 'offline'].map((c) => h('button', { type: 'button', class: st.connectivity === c ? 'on' : '', onclick: () => { st.connectivity = c; go(); } }, c[0].toUpperCase() + c.slice(1))))));
+    adv.push(h('div', { class: 'note' }, e.deviceAxis ? 'This experience behaves differently on iOS and Android. Switch the device at the top.' : 'Device: switch iOS or Android at the top.'));
+    adv.push(h('div', { class: 'note' }, h('span', { class: 'chip ok' }, 'In the prototype'), ' Lab concept · ' + e.id + ' · ' + (e.status || 'test-ready') + '. Not part of the product.'));
+    ctl.push(sec('adv', 'prototype-settings', 'Advanced settings', (e.hasModes ? 'variant, maturity, ' : 'variant, ') + 'connection, device', adv));
+    if (e.hypothesis) ctl.push(sec('res', 'research-details', 'Research details', 'hypothesis, question, task', [h('div', { class: 'brief' }, h('div', {}, h('b', {}, 'Hypothesis. '), e.hypothesis), e.researchQuestion ? h('div', {}, h('b', {}, 'Question. '), e.researchQuestion) : null, e.participantTask ? h('div', {}, h('b', {}, 'Task. '), e.participantTask) : null)]));
+    // 17-nov · GR-02: the engineering handoff ships with the experiment (objective, flow, states, events, metrics, scope)
+    const HANDOFF = { 'TK-01': 'lab/experiments/TK-01/handoff.html', 'GR-02': 'lab/experiments/GR-02/handoff.html', 'FA-02': 'lab/experiments/FA-02/handoff.html' };
+    if (HANDOFF[e.id]) ctl.push(h('a', { class: 'go ghost', href: HANDOFF[e.id], target: '_blank', rel: 'noopener', 'data-testid': 'handoff-link' }, icon('description'), 'Engineering handoff'));
+  }
+  pane.replaceChildren(h('div', { class: 'block' }, h('h3', { id: 'choose-h' }, 'Choose an experience'), tiles), ...ctl);
+  if (LAB && typeof renderSim === 'function') renderSim();
+
+  pane.scrollTop = pinned;
+}
+// Short names for the tiles (the catalog label keeps its long form elsewhere)
+const SHORT = { 'ER-01': 'Get Ready', 'PN-01': 'Phone Number', 'TP-01': 'Trip Planner', 'OP-01': 'Offline Pack', 'FC-01': 'Fix Connection', 'HU-01': 'Heads Up', 'FA-01': 'Hola Family V1', 'FA-02': 'Hola Family V2 · As-Is', 'GR-02': 'Get Ready · First Look', 'TK-01': 'Travel Kit' };
+const shortName = (e) => SHORT[e.id] || e.label.split('(')[0].trim();
+// The genuine first visit of each experience: what a person sees the first time, before anything is set up.
+// PN-01 · pn-first-visit clears only the holafly.lab.pn.* keys (its patch); ER-01 · no-trip; OP-01 · not set up yet.
+const FRESH = { 'PN-01': 'pn-first-visit', 'ER-01': 'no-trip', 'OP-01': 'op-not-configured', 'TP-01': 'tp-first-use', 'HU-01': 'hu-opt-in', 'FC-01': 'fc-attention', 'FA-01': 'fa-home-start', 'FA-02': 'fa2-home', 'GR-02': 'gr-home-first-visit', 'TK-01': 'tk-home-first-visit' };
+function freshStart(e) {
+  const known = (id) => e.scenarioGroups.some((g) => g.scenarios.some((x) => x.id === id));
+  Object.assign(st, { exp: e.id, variant: e.variants.find((v) => v.id !== 'control')?.id || 'A', scenario: known(FRESH[e.id]) ? FRESH[e.id] : e.defaultScenario, ola: false, connectivity: 'online', opstep: true, screen: 'home', estado: null, from: null });
+  go({ force: true });
+}
+
+// ---------- release & roadmap ----------
+const SRC = { ok: ['ok', 'Connected'], export: ['ok', 'Browser export'], 'export-stale': ['warn', 'Export is old'], synthetic: ['warn', 'Synthetic data'], disconnected: ['warn', 'Not connected'], 'auth-required': ['bad', 'Authorization required'], error: ['bad', 'Error'], 'not-configured': ['', 'Not configured'], 'not-run': ['', 'Never run'] };
+// What the real app is, per platform, and how the prototype's production baseline compares (scripts/verify-production.mjs).
+const PLAT = (name) => /iOS/.test(name) ? 'ios' : 'android';
+const pv = (name) => status?.productionVerification?.platforms?.[PLAT(name)];
+const ev = (name) => pv(name)?.evidence;
+const CAT = { 1: 'Confirmed production change', 2: 'Probable change · needs verification', 3: 'Planned roadmap change', 4: 'Experimental Lab feature', 5: 'Insufficient evidence' };
+function showInApp(t) {
+  if (LAB) { const p = new URLSearchParams({ screen: t.screen, tab: 'rel' }); if (t.estado) p.set('estado', t.estado); if (t.version) p.set('version', t.version); if (t.user) p.set('user', t.user); location.href = D.other + '?' + p.toString(); return; }
+  Object.assign(st, { screen: t.screen, estado: t.estado || null, version: t.version || null, from: null }); if (t.user) st.user = t.user; go();
+}
+function productionCard() {
+  const v = status?.productionVerification; const s = S();
+  if (!v) return h('div', { class: 'card' }, s ? s.production.headline : 'Release status unavailable');
+  const p = v.platforms[st.platform]; const OS = st.platform === 'ios' ? 'iOS' : 'Android';
+  const diffs = (c) => v.differences.filter((d) => d.category === c);
+  const item = (d) => h('li', {}, h('b', {}, d.area), h('div', { class: 'sub' }, d.real), h('div', { class: 'sub' }, 'Prototype: ' + d.prototype),
+    d.prototypeState || d.month ? h('div', { class: 'acts' },
+      d.prototypeState ? h('button', { type: 'button', class: 'go ghost', onclick: () => showInApp({ screen: d.prototypeState.screen, user: d.prototypeState.user || 'active', estado: d.prototypeFeature ? null : d.prototypeState.estado }) }, 'Baseline', icon('north_east')) : null,
+      d.prototypeFeature && d.month ? h('button', { type: 'button', class: 'go ghost', 'data-testid': 'diff-view-month', onclick: () => showInApp({ screen: d.prototypeState?.screen || 'home', estado: d.prototypeState?.estado, user: 'active', version: d.month }) }, d.month + ' simulation', icon('north_east')) : null) : null);
+  // Age of the last successful store check, computed when the page opens: an old build shows its data as stale.
+  const age = (iso) => { if (!iso) return null; const hrs = (Date.now() - new Date(iso).getTime()) / 36e5; return hrs < 1 ? 'less than an hour ago' : hrs < 48 ? Math.round(hrs) + ' h ago' : Math.round(hrs / 24) + ' days ago'; };
+  const isStale = (x) => x.stale || (x.lastSuccessfulCheck && (Date.now() - new Date(x.lastSuccessfulCheck).getTime()) > 3 * 864e5);
+  const vb = v.visualBaseline || {};
+  const storeRow = (k) => { const x = v.platforms[k]; const os = k === 'ios' ? 'iOS' : 'Android';
+    const regs = x.regions ? Object.entries(x.regions) : [];
+    return h('div', { class: 'srow', 'data-testid': 'store-release-' + k },
+      h('div', { class: 'row', style: 'justify-content:space-between' }, h('b', {}, os + ' ' + (x.current?.version || '—')), h('span', { class: 'chip ' + (isStale(x) ? 'warn' : x.current ? 'ok' : 'warn') }, isStale(x) ? 'Stale' : x.current ? 'Listing verified' : 'Unavailable')),
+      x.current ? h('div', { class: 'sub' }, 'Released ' + x.current.date.slice(0, 10) + (regs.length ? ' · same version in ' + regs.filter(([, r]) => r.version === x.current.version).map(([c]) => c.toUpperCase()).join(', ') : '')) : null,
+      x.regionDiscrepancy ? h('div', { class: 'sub', style: 'color:var(--warn)' }, 'Different versions by region: ' + x.regionDiscrepancy.join(', ')) : null,
+      h('div', { class: 'sub' }, 'Last successful check ' + (age(x.lastSuccessfulCheck) || 'never') + (x.lastError ? ' · last attempt failed: ' + x.lastError : '')));
+  };
+  return h('div', { class: 'card', 'data-testid': 'production-verification' },
+    h('div', { class: 't' }, 'Latest store release'),
+    h('div', { class: 'srows' }, storeRow('ios'), storeRow('android')),
+    h('div', { class: 't', style: 'margin-top:6px' }, 'Verified visual baseline'),
+    h('div', { class: 'row', style: 'justify-content:space-between' }, h('span', {}, 'Production baseline · anchored ' + (vb.anchoredAt || '—')), h('span', { class: 'chip ' + (vb.verified ? 'ok' : 'warn'), 'data-testid': 'visual-baseline-status' }, vb.verified ? 'Verified' : 'Not verified against a build')),
+    h('div', { class: 'm', 'data-testid': 'visual-baseline' }, `Corresponds to iOS ${vb.correspondsTo?.ios || '?'} (last release before the anchor). The stores are ${vb.behindBy?.ios || 0} iOS releases ahead, so the default experience is older than the app people download. ${vb.promotionRule || ''}`),
+    h('div', { class: 'row', style: 'justify-content:space-between;margin-top:4px' }, h('span', { class: 't' }, v.labels[st.platform]), h('span', { class: 'chip ' + (p.experienceVerified ? 'ok' : '') }, p.experienceVerified ? 'Verified production' : 'Store listing only')),
+    h('div', { class: 'm' }, p.baselineMatch
+      ? `The baseline (anchored ${v.baselineAnchoredAt}) corresponds to ${OS} ${p.baselineMatch.version} of ${p.baselineMatch.date.slice(0, 10)}, the last release before it. ${p.releasesSinceBaseline.length} releases since; the store now lists ${p.current?.version}.`
+      : st.platform === 'android' ? 'Google Play publishes no version history, so the baseline cannot be matched to an Android release. The current listing is read below.' : 'No store history available to match the baseline.'),
+    h('div', { class: 'm' }, v.gap || ''),
+    p.releasesSinceBaseline.length ? h('details', { class: 'vlist' }, h('summary', {}, `${OS} releases since the baseline · ${p.releasesSinceBaseline.length}`),
+      h('ul', {}, ...p.releasesSinceBaseline.map((r) => h('li', {}, h('b', {}, r.version), ' · ' + r.date.slice(0, 10),
+        r.matches.length ? h('span', { class: 'sub' }, ' · in prototype months: ' + r.matches.map((m) => m.featureId).join(', ')) : null,
+        h('div', { class: 'sub' }, r.notes.split('\n')[0].slice(0, 240)))))) : null,
+    h('details', { class: 'vlist', 'data-testid': 'differences' }, h('summary', {}, `Real app vs baseline · ${v.counts[2]} probable · ${v.counts[5]} unclear · ${v.counts.match} match · ${v.counts[1]} confirmed`),
+      ...[1, 2, 5].map((c) => h('div', { class: 'diffgrp' }, h('div', { class: 'sub' }, `${c} · ${CAT[c]} (${diffs(c).length})`), diffs(c).length ? h('ul', {}, ...diffs(c).map(item)) : h('div', { class: 'sub' }, 'None.'))),
+      h('div', { class: 'sub' }, `Also tracked: ${v.counts[3]} planned roadmap changes and ${v.counts[4]} Lab-only concepts, not part of the real app.`)),
+    h('div', { class: 'm' }, 'App Store Connect API: ' + v.access.appStoreConnect + '. Play Developer API: ' + v.access.playDeveloperApi + '.'));
+}
+
+function renderRel() {
+  const s = S(); const src = status?.sync?.sources || {};
+  const storeCard = (name, x) => h('div', { class: 'card' }, h('div', { class: 'row' }, h('span', { class: 't' }, name), h('span', { class: 'chip ' + (SRC[x?.status]?.[0] || '') }, SRC[x?.status]?.[1] || 'Unknown')),
+    x?.storeVersion ? h('div', {}, `Lists ${x.storeVersion} · ${formatDate(x.storeReleaseDate, s?.timezone)}${x.country ? ' · ' + String(x.country).toUpperCase() : ''}`) : h('div', { class: 'm' }, x?.error || 'No data yet'),
+    x?.releaseNotes ? h('div', { class: 'm clamp', title: x.releaseNotes }, '“' + x.releaseNotes + '”') : null,
+    x?.at ? h('div', { class: 'm' }, 'Checked ' + new Date(x.at).toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })) : null,
+    ev(name) ? h('div', { class: 'm' }, h('span', { class: 'chip ' + (ev(name).status === 'listing-verified' ? 'ok' : 'warn'), 'data-testid': 'store-evidence' }, { 'listing-verified': 'Listing verified', incomplete: 'Listing incomplete', unavailable: 'Unavailable' }[ev(name).status] || ev(name).status),
+      ' ' + (ev(name).status === 'listing-verified' ? 'Version, date and notes from the official listing. Screens, flags and rollout are not verified.' : ev(name).reason || ('Missing: ' + (ev(name).missing || []).join(', ')))) : null,
+    pv(name)?.screenshots ? h('div', { class: 'm' }, h('a', { href: x?.trackViewUrl || '#', target: '_blank', rel: 'noopener', style: 'color:inherit' }, pv(name).screenshots + ' official screenshots'), pv(name).history === 'ok' ? ' · version history read' : pv(name).history === 'not-public' ? ' · no public version history' : '') : null);
+  const tl = h('div', { class: 'tl' }, ...(s?.timeline || []).filter((t) => !t.draft || t.features.length).map((t) => h('div', { class: 'r' }, h('span', { class: 'k' }, t.id + (t.isCalendarMonth ? ' ●' : '')),
+    h('div', {}, h('span', { class: 'chip ' + ({ baseline: 'ok', verified: 'ok', 'planned-past-unverified': 'warn', 'planned-this-month': 'warn' }[t.kind] || '') }, { baseline: 'Production baseline', verified: 'Released & verified', 'planned-past-unverified': 'Planned · no release evidence', 'planned-this-month': 'Planned this month', planned: 'Planned', draft: 'Draft' }[t.kind] || t.kind),
+      t.features.length ? h('ul', {}, ...t.features.map((f) => h('li', {}, `${f.title.split('·')[0].trim()} — ${f.status}${f.prototypeImplementation === 'none' ? ' · not in prototype' : ''}`))) : null))));
+  $('pane-rel').replaceChildren(
+    productionCard(),
+    roadmapExplorer(),
+    h('div', { class: 'block' }, h('h3', {}, 'Stores'), storeCard('App Store (iOS)', src.appStore), storeCard('Google Play (Android)', src.googlePlay)),
+    h('div', { class: 'block' }, h('h3', {}, 'Internal roadmap'), h('div', { class: 'card' }, h('div', { class: 'row' }, h('span', { class: 't' }, 'roadmap-internal.h-ltd.net'), h('span', { class: 'chip ' + (SRC[src.roadmap?.status]?.[0] || '') }, SRC[src.roadmap?.status]?.[1] || 'Unknown')), h('div', { class: 'm' }, src.roadmap?.error || src.roadmap?.note || ''))),
+    h('div', { class: 'block' }, h('h3', {}, 'Timeline (prototype roadmap)'), tl),
+    h('div', { class: 'note' }, status?.sync?.lastRun ? 'Last sync ' + new Date(status.sync.lastRun).toLocaleString('en-GB') + '. ' : '', h('a', { href: D.console, style: 'color:var(--accent)' }, 'Open the sync console')));
+  if (focusId && st.tab === 'rel') requestAnimationFrame(() => { const pane = $('pane-rel'), el = pane.querySelector(`[data-initiative="${CSS.escape(focusId)}"]`); if (el) pane.scrollTop = el.offsetTop - pane.offsetTop - pane.clientHeight / 3; });
+}
+
+// ---------- product version card ----------
+// What the selected version contains: cumulative implemented features (new this month marked), what the month plans but
+// the prototype does not implement yet, and, in the Lab, that experiments are a separate switch.
+function versionCard() {
+  const vr = versionRow(); if (!vr) return null;
+  const tl = allowedVersions(); const at = tl.indexOf(vr);
+  const act = activeFeatures(vr.id);
+  const optional = PF.filter((x) => x.optIn && x.version <= Math.max(0, vIndex(vr.id)) && !act.some((a) => a.id === x.id));
+  const built = act.map((x) => ({ featureId: x.id, title: x.label, month: x.versionId, isNew: x.versionId === vr.id, pf: x }));
+  const notBuilt = vr.features.filter((f) => f.prototypeImplementation === 'none');
+  const plannedHere = upcoming.filter((r) => r.month && r.month === vr.month && avail(r) !== 'app' && !notBuilt.some((f) => f.featureId === r.mappedFeatureId));
+  const prod = !isSimulation();
+  return h('div', { class: 'card vcard' + (prod ? '' : ' sim'), 'data-testid': 'version-card' },
+    h('div', { class: 'row' }, h('span', { class: 't' }, KIND[vr.kind] || vr.kind), prod ? null : h('span', { class: 'chip plan' }, 'Not a released version')),
+    h('div', { class: 'm' }, prod
+      ? (S()?.production?.basis === 'verified-release' ? 'Verified against a release record and QA sign-off.' : 'The latest production experience this prototype represents (anchored ' + (S()?.production?.baselineAnchoredAt || 'Aug 2026') + '). Release check: see the Release tab.')
+      : `Production baseline plus every product change implemented in the months up to ${vLabel(vr)}. Planned, not released.`),
+    built.length || optional.length || st.ff.off.length ? h('details', { class: 'vlist', open: !prod || st.ff.on.length || st.ff.off.length ? true : null, 'data-testid': 'feature-switches' }, h('summary', {}, `In this version · ${built.length} product change${built.length === 1 ? '' : 's'}${st.ff.on.length + st.ff.off.length ? ' · switched by you' : ''}`),
+      h('ul', { class: 'flist' }, ...built.map((f) => featureRow(f.pf, true, f.isNew)),
+        ...PF.filter((x) => st.ff.off.includes(x.id) && x.version <= Math.max(0, vIndex(vr.id))).map((x) => featureRow(x, false, false)),
+        ...optional.filter((x) => !st.ff.off.includes(x.id)).map((x) => featureRow(x, false, false))),
+      st.ff.on.length || st.ff.off.length ? h('button', { type: 'button', class: 'go ghost', 'data-testid': 'features-reset', onclick: () => { st.ff = { on: [], off: [] }; go(); } }, 'Back to the planned configuration') : null) : null,
+    notBuilt.length || plannedHere.length ? h('div', { class: 'vlist' }, h('div', { class: 'sub' }, 'Planned for this month, not prototyped yet'),
+      h('ul', {}, ...notBuilt.map((f) => h('li', { class: 'none' }, shortTitle(f.title))), ...plannedHere.map((r) => h('li', { class: 'none' }, r.title)))) : null,
+    LAB ? h('div', { class: 'note' }, 'Innovation Lab Ideas are not part of this version. Open them in the Innovation Lab Ideas tab.') : null);
+}
+
+// One product feature: switch (Enabled / Off), dependencies, Figma source. Studio-only; the phone never shows it.
+function featureRow(pf, on, isNew) {
+  const deps = pf.requires.map((r) => PF.find((x) => x.id === r)?.label || r);
+  const blocked = !on && pf.requires.some((r) => !featureOn(r) && !PF.find((x) => x.id === r)?.optIn && st.ff.off.includes(r));
+  return h('li', { class: (on ? '' : 'off ') + (isNew ? 'new' : ''), 'data-feature': pf.id },
+    h('div', { class: 'frow' },
+      h('span', { class: 'fname' }, pf.label, h('span', { class: 'sub' }, on ? (isNew ? 'new in ' + pf.versionId : pf.versionId) : pf.optIn ? pf.versionId + ' · off by default' : pf.versionId + ' · switched off')),
+      h('button', { type: 'button', role: 'switch', 'aria-checked': String(on), 'aria-label': (on ? 'Disable ' : 'Enable ') + pf.label, class: 'fswitch' + (on ? ' on' : ''), 'data-testid': 'feature-switch-' + pf.id, onclick: () => setFeature(pf.id, !on) }, h('i', {}))),
+    deps.length ? h('div', { class: 'sub' }, 'Requires ' + deps.join(', ') + (blocked ? ' (switched off)' : '')) : null,
+    pf.figma ? h('a', { class: 'sub flink', href: figmaUrl(pf.figma), target: '_blank', rel: 'noopener' }, 'Figma source ↗') : null);
+}
+
+// ---------- roadmap: initiatives by month, with their destinations ----------
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const monthLabel = (m) => { const [y, mm] = String(m).split('-'); return MONTHS[+mm - 1] + ' ' + y; };
+const whenLabel = (r) => r.month ? monthLabel(r.month) : r.period;
+const exportDate = () => status?.roadmapCollectedAt ? new Date(status.roadmapCollectedAt).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : 'unknown date';
+const AV = { app: ['ok', 'smartphone', 'In a product month'], lab: ['lab', 'science', 'Lab experiment only'], none: ['', 'hourglass_empty', 'Not prototyped yet'] };
+const avail = (r) => (r.design?.feature && r.design.prototype === 'ready') ? 'app' : (r.prototype?.availability || 'none');
+const FIG = { confirmed: ['ok', 'Figma found'], probable: ['warn', 'Figma · needs review'], related: ['', 'Related Figma, not this feature'], none: ['', 'No design found'], 'access-required': ['warn', 'Access required'] };
+const PROTO = { ready: ['ok', 'Prototype ready'], 'in-progress': ['warn', 'Implementation in progress'], 'needs-review': ['warn', 'Needs review'], none: ['', 'Not prototyped yet'] };
+function targetParams(t, r) {
+  const p = new URLSearchParams();
+  if (t.exp) { p.set('exp', `${t.exp}@${t.variant || 'A'}${t.scenario ? ':' + t.scenario : ''}`); p.set('tab', 'exp'); }
+  else { p.set('screen', t.screen); if (t.estado) p.set('estado', t.estado); if (t.version) p.set('version', t.version); p.set('tab', 'rel'); }
+  if (t.user) p.set('user', t.user);
+  if (t.platform) p.set('platform', t.platform);
+  p.set('from', r.id);
+  return p;
+}
+// kind 'app' opens Holafly App on the product month and screen; kind 'lab' opens the experiment in Holafly App Lab. Each
+// experience switches in place when it owns the destination, and links to the other one otherwise.
+function openTarget(kind, t, r) {
+  const here = kind === 'lab' ? LAB : !LAB;
+  if (!here) { const p = targetParams(t, r); p.set('back', LAB ? 'lab' : 'app'); location.href = D.other + '?' + p.toString(); return; }
+  st.from = r.id; focusId = r.id;
+  if (kind === 'lab') {
+    const e = (catalog?.experiments || []).find((x) => x.id === t.exp);
+    Object.assign(st, { exp: t.exp, variant: t.variant || e?.variants.find((v) => v.id !== 'control')?.id || 'A', scenario: t.scenario || e?.defaultScenario || null, ola: false, connectivity: 'online', opstep: true, screen: 'home', estado: null });
+  } else Object.assign(st, { exp: LAB ? st.exp : null, screen: t.screen, estado: t.estado || null, version: t.version || null });
+  if (t.user) st.user = t.user;
+  if (t.platform) st.platform = t.platform;
+  go();
+}
+// Roadmap feature built from a Figma source: switch it in its month, compare before/after on its screen, open the source.
+function designActions(r) {
+  const pf = PF.find((x) => x.id === r.design.feature); if (!pf) return null;
+  const on = featureOn(pf.id);
+  const shotScreen = pf.id === 'M02-health-covered' ? 'purchases' : (pf.screen || 'home');
+  const view = () => { if (LAB) { const p = new URLSearchParams({ screen: shotScreen, version: pf.versionId, ff: '+' + pf.id, from: r.id, back: 'lab', tab: 'rel', user: pf.id === 'M02-health-covered' ? 'pending' : 'active' }); location.href = D.other + '?' + p; return; }
+    st.from = r.id; focusId = r.id; Object.assign(st, { screen: shotScreen, estado: null, version: pf.versionId, user: pf.id === 'M02-health-covered' ? 'pending' : st.user }); if (!on) { setFeature(pf.id, true); return; } go(); };
+  const compareOn = st.from === r.id && !LAB;
+  return h('div', { class: 'acts', 'data-testid': 'design-actions' },
+    h('button', { type: 'button', class: 'go', 'data-testid': 'design-view', onclick: view }, 'View in App', icon('arrow_forward')),
+    LAB ? null : h('button', { type: 'button', class: 'go ghost', role: 'switch', 'aria-checked': String(on), 'data-testid': 'design-toggle', onclick: () => setFeature(pf.id, !on) }, on ? 'Disable' : 'Enable', icon(on ? 'toggle_on' : 'toggle_off')),
+    LAB ? null : h('div', { class: 'seg cmp', role: 'group', 'aria-label': 'Compare before and after' },
+      h('button', { type: 'button', class: !on ? 'on' : '', 'aria-pressed': String(!on), 'data-testid': 'compare-before', onclick: () => { if (!compareOn) view(); setFeature(pf.id, false); } }, 'Before'),
+      h('button', { type: 'button', class: on ? 'on' : '', 'aria-pressed': String(on), 'data-testid': 'compare-after', onclick: () => { if (!compareOn) view(); setFeature(pf.id, true); } }, 'After')),
+    ...(r.design.sources || []).slice(0, 1).map((src) => h('a', { class: 'go ghost', href: src.url, target: '_blank', rel: 'noopener', 'data-testid': 'design-figma' }, 'View Figma', icon('north_east'))));
+}
+function initiativeCard(r, i) {
+  const p = r.prototype || { availability: 'none', app: [], appRelated: [], lab: [] };
+  const [cls, ic, lbl] = AV[avail(r)] || AV.none;
+  const btn = (kind, t, testid, primary, text) => h('button', { type: 'button', class: primary ? 'go' : 'go ghost', 'data-testid': testid, onclick: () => openTarget(kind, t, r) }, text, icon(primary ? 'arrow_forward' : kind === 'lab' ? 'science' : 'north_east'));
+  return h('article', { class: 'rm enter' + (focusId === r.id ? ' focus' : ''), 'data-a': avail(r), 'data-initiative': r.id, style: '--i:' + Math.min(i || 0, 12) },
+    h('div', { class: 'hd' }, h('div', { class: 'tt' }, r.title), h('span', { class: 'chip' }, icon('event'), whenLabel(r))),
+    h('div', { class: 'mt' }, h('span', { class: 'chip' }, r.status), h('span', { class: 'chip ' + cls, 'data-testid': 'prototype-availability' }, icon(ic), lbl),
+      r.design ? h('span', { class: 'chip ' + (FIG[r.design.figma] || FIG.none)[0], 'data-testid': 'figma-status', title: r.design.evidence }, icon('draw'), (FIG[r.design.figma] || FIG.none)[1]) : null,
+      r.design?.feature ? h('span', { class: 'chip ' + (PROTO[r.design.prototype] || PROTO.none)[0], 'data-testid': 'prototype-status' }, (PROTO[r.design.prototype] || PROTO.none)[1]) : null),
+    p.note ? h('div', { class: 'nt' }, p.note) : null,
+    r.design?.gap ? h('div', { class: 'nt' }, r.design.gap) : null,
+    r.design?.feature ? designActions(r) : null,
+    p.app.length || p.appRelated.length || p.lab.length ? h('div', { class: 'acts' },
+      ...(r.design?.feature ? [] : p.app.map((t) => btn('app', t, 'view-in-app', true, p.app.length > 1 ? 'View in App · ' + t.label : 'View in App'))),
+      ...p.appRelated.map((t) => btn('app', t, 'view-related', false, t.label)),
+      ...p.lab.map((t) => btn('lab', t, 'view-lab', false, 'Lab experiment · ' + t.label))) : null,
+    h('div', { class: 'nt', style: 'font-size:11.5px' }, [r.team, p.availability !== 'none' && !p.confirmed ? 'link proposed, not yet confirmed by the owner' : null].filter(Boolean).join(' · '),
+      r.link ? h('span', {}, ' · ', h('a', { href: r.link, target: '_blank', rel: 'noopener', style: 'color:inherit' }, 'Jira')) : null));
+}
+let nextFilter = 'all', nextMonth = null;
+// Figma discovery: what was searched, what was found, and the scan action (local studio only; elsewhere, the command).
+let scanMsg = null;
+const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+function figmaBlock() {
+  const fi = status?.figmaInventory; if (!fi) return null;
+  const c = fi.counts || {};
+  const scan = async () => {
+    scanMsg = 'Scanning…'; renderRel();
+    try { const r = await fetch('/api/figma/scan', { method: 'POST' }); const j = await r.json(); if (!r.ok || !j.ok) throw new Error(j.error || 'HTTP ' + r.status);
+      scanMsg = `Scan done: ${j.report.roadmapRows} initiatives, ${j.report.knownSources.length} known sources (${j.report.knownSources.map((k) => k.status).join(', ')}), ${j.report.changes.length} change(s) to review. Report in reports/figma-scan-*.md`; }
+    catch (e) { scanMsg = 'Scan failed: ' + e.message; }
+    renderRel();
+  };
+  return h('details', { class: 'card fig', 'data-testid': 'figma-inventory' },
+    h('summary', {}, h('b', {}, 'Figma discovery'), ` · ${fi.total} initiatives · ${c.confirmed || 0} confirmed · ${c.probable || 0} need review · ${c['access-required'] || 0} access required`),
+    h('div', { class: 'm' }, 'Searched: ' + fi.searched.join('; ') + '.'),
+    h('div', { class: 'm' }, 'Limits: ' + fi.limits.join(' ')),
+    h('ul', { class: 'flist' }, ...fi.found.map((x) => h('li', {}, h('div', { class: 'frow' }, h('span', { class: 'fname' }, x.title, h('span', { class: 'sub' }, (FIG[x.figma] || FIG.none)[1] + ' · ' + (PROTO[x.prototype] || PROTO.none)[1])),
+      x.sources[0] ? h('a', { class: 'flink', href: x.sources[0].url, target: '_blank', rel: 'noopener' }, x.sources[0].name + ' ↗') : null)))),
+    LOCAL ? h('button', { type: 'button', class: 'go', 'data-testid': 'figma-scan', onclick: scan }, 'Scan Figma for roadmap updates', icon('sync'))
+      : h('div', { class: 'm', 'data-testid': 'figma-scan-howto' }, 'Scan Figma for roadmap updates runs in the project: npm run figma:scan (incremental, read-only, writes a change list for review).'),
+    scanMsg ? h('div', { class: 'm', role: 'status' }, scanMsg) : null);
+}
+function roadmapExplorer() {
+  if (!upcoming.length) return h('div', { class: 'card' }, h('div', { class: 't' }, 'Product roadmap'), h('div', { class: 'm' }, 'No internal roadmap data in this build.'));
+  const key = (r) => r.horizon === 'next' ? r.month : r.horizon;
+  const keys = [...new Set(upcoming.map(key))].sort((a, b) => (a === 'earlier' ? -1 : b === 'earlier' ? 1 : 0));
+  const has = (r) => avail(r) === 'app';
+  const shown = upcoming.filter((r) => (nextFilter === 'all' || has(r)) && (!nextMonth || key(r) === nextMonth));
+  const groups = keys.filter((k) => shown.some((r) => key(r) === k));
+  let n = 0;
+  return h('div', { class: 'block', 'data-testid': 'release-upcoming' },
+    h('h3', {}, 'Product roadmap · app-facing'),
+    h('div', { class: 'note' }, `Internal roadmap export of ${exportDate()}. Planned work, not released product. "View in App" opens the product month that implements it; a Lab experiment is a separate concept.`),
+    figmaBlock(),
+    h('div', { class: 'seg', role: 'group', 'aria-label': 'Filter' }, ...[['all', 'All initiatives'], ['app', 'In a product month']].map(([id, l]) => h('button', { type: 'button', class: nextFilter === id ? 'on' : '', 'aria-pressed': String(nextFilter === id), onclick: () => { nextFilter = id; renderRel(); } }, l))),
+    h('div', { class: 'months', role: 'group', 'aria-label': 'Month' }, h('button', { type: 'button', class: !nextMonth ? 'on' : '', 'aria-pressed': String(!nextMonth), onclick: () => { nextMonth = null; renderRel(); } }, h('b', {}, 'All'), h('small', {}, upcoming.length + ' items')),
+      ...keys.map((k) => { const items = upcoming.filter((r) => key(r) === k); return h('button', { type: 'button', class: nextMonth === k ? 'on' : '', 'aria-pressed': String(nextMonth === k), 'data-month': k, onclick: () => { nextMonth = nextMonth === k ? null : k; renderRel(); } }, h('b', {}, k === 'later' ? 'Later' : k === 'earlier' ? 'Earlier' : monthLabel(k)), h('small', {}, items.filter(has).length + ' of ' + items.length + ' in the app')); })),
+    ...groups.map((k) => h('section', { class: 'mgroup' }, h('h4', {}, k === 'later' ? 'Later' : k === 'earlier' ? 'Earlier months' : monthLabel(k), h('small', {}, k === 'later' ? 'further months, quarters and halves' : k === 'earlier' ? 'month passed, not released' : (k === S()?.calendarMonth?.id ? 'this month' : ''))),
+      ...shown.filter((r) => key(r) === k).map((r) => initiativeCard(r, n++)))),
+    !shown.length ? h('div', { class: 'note' }, 'Nothing matches this filter.') : null,
+    (status?.conceptBacklog || []).length ? h('div', { class: 'block' }, h('h3', {}, 'Suggested next product prototypes'),
+      h('div', { class: 'backlog' }, ...status.conceptBacklog.map((b) => h('div', { class: 'bi' }, h('span', { class: 'n' }, b.priority), h('div', {}, h('b', {}, b.title), h('div', { class: 'm' }, b.why), h('div', { class: 'm' }, 'Start: ' + b.start)))))) : null);
+}
+// Context pill over the stage: which initiative this view shows, and the way back to it.
+function renderCtx() {
+  const c = $('ctx'); const r = st.from && upcoming.find((x) => x.id === st.from);
+  if (!r) { c.hidden = true; c.replaceChildren(); return; }
+  const back = () => { if (st.backTo) { location.href = D.other + '?tab=rel&focus=' + encodeURIComponent(r.id); return; } focusId = r.id; st.tab = 'rel'; renderTabs(); renderRel(); };
+  const p = r.prototype || { app: [], lab: [] };
+  const onApp = (t) => !t.exp && t.screen === st.screen && (t.version || null) === (st.version || null);
+  const onLab = (t) => t.exp && t.exp === st.exp && (t.scenario || null) === st.scenario;
+  const others = [...p.app.filter((t) => !LAB && !onApp(t)).map((t) => ['app', t]), ...p.lab.filter((t) => LAB && !onLab(t)).map((t) => ['lab', t])];
+  c.replaceChildren(h('span', { class: 'msr', 'aria-hidden': 'true', style: 'color:var(--accent);font-size:18px' }, LAB ? 'science' : 'event_upcoming'),
+    h('span', { class: 'lbl' }, h('b', {}, LAB ? 'Lab experiment for · ' : 'Roadmap · '), r.title, ' · ' + whenLabel(r)),
+    ...others.map(([k, t]) => h('button', { type: 'button', onclick: () => openTarget(k, t, r) }, t.label)),
+    h('button', { type: 'button', 'data-testid': 'back-to-roadmap', onclick: back }, icon('arrow_back'), 'Back to the roadmap'),
+    h('button', { type: 'button', class: 'x', 'aria-label': 'Leave roadmap view', onclick: () => { st.from = null; st.backTo = null; renderCtx(); } }, icon('close')));
+  c.hidden = false;
+}
+
+// ---------- stage ----------
+const frame = $('frame'), device = $('device'), fit = $('fit');
+function scale() { const r = fit.getBoundingClientRect(); const k = Math.min(document.documentElement.classList.contains('fill') ? 3 : 1, (r.height - 24) / 868, (r.width - 24) / 414); device.style.transform = `scale(${Math.max(0.35, k)})`; device.style.margin = `${-(1 - k) * 434}px ${-(1 - k) * 207}px`; }
+new ResizeObserver(scale).observe(fit);
+
+// ---------- FA-01 · Experience Simulator (13-nov) ----------
+// External controls for the phone. The phone shows only the product; who holds it, deliveries, system results, arrival and
+// network are forced from here. Bridge: postMessage, namespace 'FA01', only with the framed prototype, same origin when
+// origins exist. The runtime validates every command (guardrails) and answers with a result; state arrives as snapshots.
+const SIM = { state: null, last: null, seq: 0, pending: {} };
+function simSend(cmd, esim, arg) { const w = frame.contentWindow; if (!w) return; const id = 's' + (++SIM.seq); SIM.pending[id] = cmd; w.postMessage({ ns: 'FA01', type: 'FA01_SIMULATION_ACTION', id, cmd, esim: esim || '', arg: arg || '' }, '*'); }
+window.addEventListener('message', (ev) => {
+  const d = ev.data; if (!d || d.ns !== 'FA01' || ev.source !== frame.contentWindow) return;
+  if (ev.origin && ev.origin !== 'null' && location.origin !== 'null' && ev.origin !== location.origin) return;
+  if (d.type === 'FA01_STATE_CHANGED' && d.state && d.state.v === 3) { SIM.state = d.state; renderSim(); }
+  else if (d.type === 'FA01_SIMULATION_RESULT' && SIM.pending[d.id]) { delete SIM.pending[d.id]; SIM.last = { ok: !!d.ok, message: String(d.message || '').slice(0, 200) }; renderSim(); }
+});
+frame.addEventListener('load', () => { SIM.state = null; SIM.last = null; renderSim(); setTimeout(() => { try { frame.contentWindow.postMessage({ ns: 'FA01', type: 'FA01_HELLO' }, '*'); } catch (e) {} }, 1500); });
+const SIM_STEPS = ['Purchase', 'Share', 'Receive', 'Install', 'Activate', 'Manage'];
+function renderSim() {
+  const box = $('fa-sim'); if (!box) return;
+  const S = SIM.state;
+  const head = h('div', { class: 'sim-h' }, h('b', {}, 'Experience Simulator'), h('span', { class: 'chip' }, 'Outside the phone'));
+  if (!S) { box.replaceChildren(head, h('p', { class: 'sim-p' }, 'Waiting for the prototype…')); return; }
+  const kids = [head];
+  kids.push(h('ol', { class: 'sim-steps', 'aria-label': 'Journey progress' }, ...SIM_STEPS.map((n, i) => h('li', { class: i < S.stage ? 'done' : i === S.stage ? 'on' : '', 'aria-current': i === S.stage ? 'step' : null }, n))));
+  kids.push(h('div', { class: 'sim-now', 'data-testid': 'sim-moment' }, h('span', { class: 'sub' }, 'Current moment'), h('b', {}, S.moment.title), S.moment.text ? h('small', {}, S.moment.text) : null,
+    h('small', { class: 'sim-order' }, S.order ? 'Order ' + S.order.id + ' · ' + S.order.dest + ' · ' + S.order.n + ' eSIMs' : 'Cart: ' + S.cart)));
+  if (S.order) kids.push(h('div', { class: 'sim-row' }, h('span', { class: 'sub' }, 'Who holds the phone'), h('div', { class: 'seg' }, ...S.participants.map((p) => h('button', { type: 'button', class: p.on ? 'on' : '', title: p.role, 'data-testid': 'sim-as-' + p.id, onclick: () => simSend('participant', '', p.id) }, p.name)))));
+  if (SIM.last) kids.push(h('div', { class: 'sim-msg ' + (SIM.last.ok ? 'ok' : 'no'), role: 'status', 'data-testid': 'sim-result' }, icon(SIM.last.ok ? 'check_circle' : 'block'), h('span', {}, SIM.last.message)));
+  if (S.code) kids.push(h('div', { class: 'sim-msg', 'data-testid': 'sim-code' }, icon('mail'), h('span', {}, 'Email to the recipient: verification code ', h('b', {}, S.code))));
+  const groups = []; for (const a of S.actions) { let g = groups.find((x) => x.name === (a.group || 'Next')); if (!g) groups.push(g = { name: a.group || 'Next', items: [] }); g.items.push(a); }
+  if (groups.length) kids.push(h('div', { class: 'sim-acts' }, h('span', { class: 'sub' }, 'Simulate an outside event'), ...groups.map((g) => h('div', { class: 'sim-g' }, h('span', { class: 'sim-gl' }, g.name), h('div', { class: 'sim-btns' }, ...g.items.map((a) => h('button', { type: 'button', class: 'sim-b' + (a.primary ? ' p' : ''), 'data-testid': 'sim-' + a.cmd + (a.esim ? '-' + a.esim : '') + (a.arg ? '-' + a.arg : ''), onclick: () => simSend(a.cmd, a.esim, a.arg) }, a.label)))))));
+  if (S.esims.length) kids.push(h('div', { class: 'sim-es' }, h('span', { class: 'sub' }, 'eSIMs in this order'), ...S.esims.map((e) => h('div', { class: 'sim-e' }, h('b', {}, e.idx + ' · ' + e.name), h('span', {}, e.label + (e.state === 'sent' ? (e.delivered ? ' · delivered' : ' · not delivered yet') : '') + (e.link !== 'ok' ? ' · link ' + e.link : '') + (e.line ? ' · data line' : '') + (e.roam ? ' · roaming' : '') + (e.issue ? ' · ' + e.issue : '') + (e.usage === 'requested' || e.manage === 'requested' ? ' · permission asked' : ''))))));
+  kids.push(h('div', { class: 'sim-cond' }, h('span', {}, S.conditions.arrived ? 'At the destination' : 'Before the trip'), h('span', {}, 'Internet ' + S.conditions.conn), h('span', {}, S.conditions.install === 'fail' ? 'Next install fails' : 'Installs succeed'), S.conditions.pay === 'fail' ? h('span', {}, 'Next payment fails') : null));
+  if (S.feed.length) kids.push(h('div', { class: 'sim-feed', 'data-testid': 'sim-feed' }, h('span', { class: 'sub' }, 'What just happened'), ...S.feed.slice(0, 6).map((f) => h('div', {}, h('time', {}, f.t), h('span', {}, f.text)))));
+  kids.push(h('div', { class: 'sim-btns' },
+    h('button', { type: 'button', class: 'sim-b', 'data-testid': 'sim-replay', onclick: () => simSend('replay') }, 'Replay this step'),
+    h('button', { type: 'button', class: 'sim-b', 'data-testid': 'sim-reset-cond', onclick: () => simSend('reset_conditions') }, 'Reset outside conditions'),
+    h('button', { type: 'button', class: 'sim-b', 'data-testid': 'sim-restart-scn', onclick: () => go({ force: true }) }, 'Restart this scenario'),
+    h('button', { type: 'button', class: 'sim-b', 'data-testid': 'sim-restart-all', onclick: () => { st.scenario = FRESH[st.exp] || 'fa-home-start'; go({ force: true }); renderExp(); } }, 'Restart full journey')));
+  kids.push(h('p', { class: 'sim-p' }, icon('science'), ' Nothing here is real: payments, messages, accounts and device changes are simulated. Multi-eSIM prices are an experimental assumption, not approved.'));
+  box.replaceChildren(...kids);
+}
+
+let lastUrl = '';
+function go({ force = false } = {}) {
+  store.set(EXP, { ff: st.ff, platform: st.platform, user: st.user, screen: st.screen, version: st.version, exp: st.exp, variant: st.variant, scenario: st.scenario, ola: st.ola, opstep: st.opstep, connectivity: st.connectivity });
+  device.classList.toggle('android', st.platform === 'android');
+  const url = appUrl();
+  if (force || url !== lastUrl) { showLoading(); frame.src = url; lastUrl = url; }
+  $('full').href = url;
+  const sc0 = [...(catalog?.screenGroups || []).flatMap((g) => g.screens), ...(catalog?.featureScreens || [])].find((x) => x.id === st.screen);
+  const sc = sc0 && { label: sc0.label + (st.estado ? ' · ' + (sc0.states.find((x) => x.id === st.estado)?.label || st.estado) : '') };
+  const e = (catalog?.experiments || []).find((x) => x.id === st.exp);
+  $('where').textContent = [LAB && e ? `${e.id} ${st.variant}${st.scenario ? ' · ' + (e.scenarioGroups.flatMap((g) => g.scenarios).find((x) => x.id === st.scenario)?.label || st.scenario) : ''}` : (sc?.label || st.screen), (catalog?.users || []).find((u) => u.id === st.user)?.label, (st.version || prodVersion()) === 'prod' ? 'Production baseline' : (st.version || prodVersion())].filter(Boolean).join(' · ');
+  renderHeader(); renderNav(); renderExp(); renderRel(); renderCtx();
+}
+function showLoading() { const l = $('loading'); l.hidden = false; l.classList.remove('out'); }
+frame.addEventListener('load', () => {
+  const t0 = Date.now();
+  // The dc-runtime compiles after 'load'; reveal the phone the moment its first frame exists, so entrances are seen.
+  (function wait() {
+    let ready = false; try { ready = !!frame.contentDocument?.querySelector('[data-phone]'); } catch { ready = true; }
+    if (!ready && Date.now() - t0 < 8000) return setTimeout(wait, 40);
+    const l = $('loading'); l.classList.add('out'); setTimeout(() => { if (l.classList.contains('out')) l.hidden = true; }, 260);
+  })();
+});
+$('restart').addEventListener('click', () => go({ force: true }));
+{ // 25-nov · Fill: hides the studio and enlarges the phone to the window; Esc exits
+  const root = document.documentElement, btn = $('fillBtn'), ex = $('fillExit');
+  const setFill = (on) => { root.classList.toggle('fill', on); btn.setAttribute('aria-pressed', on ? 'true' : 'false'); const stg = document.querySelector('.stage'); if (stg) stg.scrollTop = 0; requestAnimationFrame(scale); (on ? ex : btn).focus({ preventScroll: true }); };
+  btn.addEventListener('click', () => setFill(true));
+  $('fillTop').addEventListener('click', () => setFill(true));
+  addEventListener('keydown', (e) => { if ((e.key === 'f' || e.key === 'F') && !e.metaKey && !e.ctrlKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '') && !(e.target && e.target.isContentEditable)) setFill(!root.classList.contains('fill')); });
+  ex.addEventListener('click', () => setFill(false));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('fill')) setFill(false); });
+}
+{ // theme: follows the viewer, the toggle overrides (shared with the launcher through 'hf-theme')
+  const tb = $('themeBtn'), root = document.documentElement;
+  const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  const paint = () => { tb.firstChild.textContent = dark() ? 'light_mode' : 'dark_mode'; tb.setAttribute('aria-label', dark() ? 'Switch to light theme' : 'Switch to dark theme'); };
+  tb.addEventListener('click', () => { const n = dark() ? 'light' : 'dark'; root.dataset.theme = n; try { sessionStorage.setItem('hf-theme', n); } catch {} paint(); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
+  paint();
+}
+$('platform').addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (!b) return; st.platform = b.dataset.p; go(); });
+// language of the prototype inside the phone; shared with the launcher and the Review Hub
+$('langSwitch').addEventListener('click', (ev) => { const b = ev.target.closest('button[data-l]'); if (!b || b.dataset.l === st.lang) return; st.lang = b.dataset.l; try { localStorage.setItem('hf-review-lang', st.lang); } catch {} if (window.HF_SHELL_I18N) window.HF_SHELL_I18N.set(st.lang); go(); });
+frame.title = LAB ? 'Holafly App Lab prototype' : 'Holafly App prototype';
+renderTabs(); go(); scale();
+window.__studio = { st, appUrl, freshStart: (id) => { const e = (catalog?.experiments || []).find((x) => x.id === id); if (e) freshStart(e); }, openTarget: (id, kind = 'app', k = 0) => { const r = upcoming.find((x) => x.id === id); const t = r && (kind === 'lab' ? r.prototype.lab : kind === 'related' ? r.prototype.appRelated : r.prototype.app)[k]; if (t) openTarget(kind === 'lab' ? 'lab' : 'app', t, r); } };
+</script>
+</body>
+</html>

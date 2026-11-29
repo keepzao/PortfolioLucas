@@ -1,0 +1,31 @@
+<svg width="32" height="24" viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_1_163)">
+<g clip-path="url(#clip1_1_163)">
+<mask id="mask0_1_163" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="24">
+<rect width="32" height="24" fill="white"></rect>
+</mask>
+<g mask="url(#mask0_1_163)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M0 0V24H32V0H0Z" fill="#F7FCFF"></path>
+<mask id="mask1_1_163" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="24">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M0 0V24H32V0H0Z" fill="white"></path>
+</mask>
+<g mask="url(#mask1_1_163)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M0 0V8H32V0H0Z" fill="#F03F34"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M0 16V24H32V16H0Z" fill="#3D58DB"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M12.8252 12C12.8252 10.2465 14.2467 8.82501 16.0002 8.82501C17.7537 8.82501 19.1752 10.2465 19.1752 12C19.1752 13.7535 17.7537 15.175 16.0002 15.175C14.2467 15.175 12.8252 13.7535 12.8252 12ZM16.0002 9.17501C14.44 9.17501 13.1752 10.4398 13.1752 12C13.1752 13.5602 14.44 14.825 16.0002 14.825C17.5604 14.825 18.8252 13.5602 18.8252 12C18.8252 10.4398 17.5604 9.17501 16.0002 9.17501Z" fill="#292B2E"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M13.8252 12C13.8252 10.7988 14.799 9.82501 16.0002 9.82501C17.2014 9.82501 18.1752 10.7988 18.1752 12C18.1752 13.2012 17.2014 14.175 16.0002 14.175C14.799 14.175 13.8252 13.2012 13.8252 12ZM16.0002 10.175C14.9923 10.175 14.1752 10.9921 14.1752 12C14.1752 13.0079 14.9923 13.825 16.0002 13.825C17.0081 13.825 17.8252 13.0079 17.8252 12C17.8252 10.9921 17.0081 10.175 16.0002 10.175Z" fill="#292B2E"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M16.0648 12.6423C16.039 12.6285 16.0079 12.629 15.9825 12.6435L15.3826 12.9884C15.3151 13.0272 15.2354 12.9622 15.2598 12.8882L15.4511 12.3105C15.4616 12.2789 15.4526 12.2441 15.4282 12.2215L15.0274 11.8514C14.9713 11.7995 15.007 11.7057 15.0834 11.7043L15.6381 11.6942C15.6713 11.6936 15.7011 11.6737 15.7143 11.6433L15.9724 11.0509C16.0025 10.9817 16.1013 10.9834 16.129 11.0537L16.3654 11.6527C16.378 11.6846 16.4086 11.7058 16.4428 11.7064L16.991 11.7159C17.0677 11.7173 17.1033 11.8118 17.0465 11.8634L16.6326 12.24C16.6072 12.2631 16.5982 12.2992 16.6099 12.3315L16.8043 12.8708C16.8307 12.9439 16.753 13.0111 16.6845 12.9743L16.0648 12.6423Z" fill="#FBCD17"></path>
+<path d="M14.564 9.0437L15.0308 9.76192Z" fill="#F7FCFF"></path>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_1_163">
+<rect width="32" height="24" fill="white"></rect>
+</clipPath>
+<clipPath id="clip1_1_163">
+<rect width="32" height="24" fill="white"></rect>
+</clipPath>
+</defs>
+</svg>

@@ -87,3 +87,4 @@ em{font-weight:inherit}
 .bar .lang button.on{color:inherit}
 .bar .lang button.on{-webkit-text-fill-color:#000;mix-blend-mode:normal}
 @media (max-width:760px){ .bar nav .lang{display:inline-flex} }
+@media (max-width:760px){ .bar .logo{white-space:nowrap} .bar nav{gap:14px} .bar nav a.keep{white-space:nowrap} }

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>GR-02 Engineering Handoff</title>
+<style>
+:root{--bg:#FFFDFB;--card:#FFFFFF;--fg:#1F1B1E;--mut:#6A6168;--line:#ECE4E6;--brand:#D61F55;--brand-soft:#FDE8EE;--ok:#1A9C66;--ok-soft:#E2F6EC;--warn:#9A6A00;--warn-soft:#FFF3C4;--code:#F6F0F1;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#151215;--card:#1D191C;--fg:#F3EEF0;--mut:#B3A9AF;--line:#2E282C;--brand:#FF6B92;--brand-soft:#3A1E27;--ok:#4CC890;--ok-soft:#173226;--warn:#E8C25A;--warn-soft:#3A3016;--code:#241F22;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151215;--card:#1D191C;--fg:#F3EEF0;--mut:#B3A9AF;--line:#2E282C;--brand:#FF6B92;--brand-soft:#3A1E27;--ok:#4CC890;--ok-soft:#173226;--warn:#E8C25A;--warn-soft:#3A3016;--code:#241F22;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 "Modern Era",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:grid;gap:10px;margin-bottom:28px}
+.k{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brand)}
+h1{margin:0;font-size:clamp(28px,5vw,40px);line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+h2{margin:44px 0 12px;font-size:22px;letter-spacing:-.01em;text-wrap:balance}
+h3{margin:22px 0 8px;font-size:16px}
+p{margin:0 0 12px;max-width:68ch}
+ul,ol{margin:0 0 12px;padding-left:20px}li{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;background:var(--code);font-size:12px;font-weight:600}
+.chip.b{background:var(--brand-soft);color:var(--brand)}.chip.w{background:var(--warn-soft);color:var(--warn)}.chip.o{background:var(--ok-soft);color:var(--ok)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:12px 0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px;margin:12px 0;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:700;background:var(--code)}
+tr:last-child td{border-bottom:none}
+code{font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:1px 6px;border-radius:6px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.flow span{padding:8px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14px}
+.flow i{font-style:normal;color:var(--mut)}
+.mut{color:var(--mut)}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-top:6px}
+nav.toc a{color:var(--brand);text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <span class="k">Holafly App Lab · GR-02 · Engineering handoff</span>
+  <h1>Get Ready · First Look</h1>
+  <div class="chips"><span class="chip b">Fake door · interest validation</span><span class="chip">Get Ready · Trip Checks</span><span class="chip w">Internal prototype · pending production approval</span><span class="chip">Updated 18 Nov 2026 · V2 sheet</span></div>
+  <nav class="toc" aria-label="Contents"><a href="#objective">Objective</a><a href="#flow">Flow</a><a href="#states">States and acceptance</a><a href="#events">Events</a><a href="#metrics">Metrics</a><a href="#motion">Motion</a><a href="#components">Components</a><a href="#a11y">Accessibility</a><a href="#scope">Not implemented</a><a href="#deps">Dependencies</a></nav>
+</header>
+
+<section id="objective">
+<h2>Objective and hypothesis</h2>
+<p><b>Objective.</b> Measure demand for Trip Checks (entry requirements, flight updates, travel health, security and power &amp; charging; travel insurance stays out because it is an upsell) before building it, with the least possible engineering: two entry points and one screen, with no partner integrations.</p>
+<p><b>Hypothesis.</b> Travelers who just bought an eSIM want help preparing the rest of their trip. A short, honest preview of Trip Checks makes enough of them ask to be notified to justify building it.</p>
+<p><b>Intended user and eligibility (assumptions for Product to confirm).</b></p>
+<ul>
+  <li>Signed-in customer with at least one purchased eSIM whose trip has not started yet. The prototype shows a Brazil eSIM, pending installation.</li>
+  <li>Not shown to a customer who has already confirmed interest: once confirmed, both the card and the invitation leave Home. The invitation is shown at most once per customer.</li>
+  <li>iOS and Android app, Home tab. No web surface.</li>
+</ul>
+</section>
+
+<section id="flow">
+<h2>Interaction flow</h2>
+<div class="flow"><span>Home</span><i>→</i><span>Get Ready card</span><i>or</i><span>Invitation (once)</span><i>→</i><span>First Look</span><i>→</i><span>I’m interested</span><i>→</i><span>You’re on the list!</span><i>→</i><span>Home</span></div>
+<ol>
+  <li><b>Home.</b> The real Home, unchanged. Below the purchased eSIM card there is a compact card: <i>Get Ready</i> / <b>Get ready for Brazil</b> / “Visa, flights and safety, answered before you fly.” / <b>Take a look</b>.</li>
+  <li><b>Invitation.</b> A compact sheet, shown about 1.8 s after Home settles on the first eligible visit. It is never shown again once answered.
+    <ul>
+      <li>Rounded photo band and title: “Your next trip, with fewer surprises.”</li>
+      <li>Body: “See how Get Ready helps you prepare.”</li>
+      <li><b>Discover Get Ready</b> opens First Look. <b>Not now</b>, the close button and the scrim dismiss it.</li>
+    </ul>
+  </li>
+  <li><b>First Look.</b> A full-screen bottom sheet over the whole app. Both entry points open the same one. The app steps back behind it, iOS-style: it scales down, darkens and rounds its corners. The sheet has a grabber, a close button and drag-down to dismiss. Its content scrolls, and the action area stays fixed at the bottom.
+    <ul>
+      <li>A rounded photo card (32 px radius) with the headline “Know what you need before you fly.”</li>
+      <li>One line of supporting copy: “Your trip’s big questions, in one place.”</li>
+      <li>The animated <b>Trip Checks</b> card, labelled “For your next trip” (generic, not tied to a country). It carries every Trip Check from Get Ready (ER-01), each written as the traveler’s own question: “Do I need a visa?” (Entry requirements), “Is my flight on time?” (Flight updates), “Do I need vaccines?” (Travel health), “Is it safe to go?” (Travel security), and “Will my charger work?” (Power &amp; charging). There are no “Soon” tags and no “Coming soon” label: the Daily Lab Sync (18 Nov) found them confusing. Travel insurance is left out because it is an upsell.</li>
+      <li>Fixed actions, both Holafly DS <code>Button</code>s: <b>I’m interested</b> (brand) and <b>Maybe later</b> (ghost). There is no extra note, to keep the screen short.</li>
+    </ul>
+  </li>
+  <li><b>Interest.</b> I’m interested goes through a short pending state, then a small sheet in the same screen: “You’re on the list!” / “We’ll let you know when Trip Checks is available.” / <b>Back to Home</b>. The close button and the scrim also return Home. Afterwards the Get Ready card leaves Home: it has done its job, and the invitation never returns.</li>
+  <li><b>Leaving.</b> Close (top right), the scrim, drag-down, Maybe later and the confirmation's close all slide the sheet away and bring Home forward, in the state it was left in.</li>
+</ol>
+</section>
+
+<section id="states">
+<h2>UI states and acceptance criteria</h2>
+<div class="tbl"><table>
+<thead><tr><th>State</th><th>Given / When</th><th>Then</th></tr></thead>
+<tbody>
+<tr><td>Home · first visit</td><td>Eligible customer opens Home</td><td>The Get Ready card sits directly below the purchased eSIM card and the rest of Home is unchanged. One <code>entry_impression</code> is logged per Home view.</td></tr>
+<tr><td>Invitation</td><td>Home has been visible for about 1.8 s, no sheet or overlay is open, and the invitation has never been answered</td><td>The sheet slides in once, with focus on its dialog. <code>invitation_viewed</code> is logged.</td></tr>
+<tr><td>Invitation dismissed</td><td>Not now, the close button or the scrim</td><td>The sheet closes, Home stays put and the card stays available. The invitation never appears again. <code>invitation_dismissed</code> is logged with <code>via</code>.</td></tr>
+<tr><td>First Look</td><td>Take a look, or Discover Get Ready</td><td>The same screen opens. The first view shows the headline and supporting copy. The preview plays when it scrolls into view. <code>entry_clicked</code> and <code>landing_viewed</code> are logged with <code>source</code>.</td></tr>
+<tr><td>Preview</td><td>Preview on screen</td><td>The destination card, then the three capabilities, enter over about 1.2 s. There are no statuses, results or progress, and no replay control. With reduced motion, the final state appears immediately.</td></tr>
+<tr><td>Pending</td><td>I’m interested</td><td>The button shows a spinner and “Adding you to the list…”. Double taps are ignored. <code>notify_clicked</code> is logged.</td></tr>
+<tr><td>Confirmed</td><td>The interest request succeeds</td><td>The confirmation sheet appears and the interest is stored. <code>interest_confirmed</code> is logged. No passport, nationality, flight or payment data is ever requested.</td></tr>
+<tr><td>Error (production only)</td><td>The interest request fails</td><td>The pending state ends, an inline message reads “Couldn’t add you right now. Try again.”, and the button can be pressed again. This state is not in the prototype, which has no backend.</td></tr>
+<tr><td>Exit</td><td>Close, the scrim, drag-down, Maybe later, the confirmation's close, or Back to Home</td><td>Home appears. <code>exited</code> is logged with <code>from</code> and <code>via</code>.</td></tr>
+<tr><td>Already interested</td><td>Customer returns</td><td>Neither the card nor the invitation appears on Home. If First Look is opened again, the button reads “You’re on the list” and cannot register twice.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="events">
+<h2>Analytics events</h2>
+<p>In the prototype, events go only to the Lab event log, through <code>HOLAFLY_LAB.log</code>. Nothing leaves the browser and no production analytics integration exists. Every event carries <code>experiment: "GR-02"</code>, <code>variant</code>, <code>scenario</code>, <code>n</code> (occurrence in this session) and <code>first</code>. Production should send the same names, plus an anonymous user id and a timestamp. Uniqueness is computed server-side, per user id.</p>
+<div class="tbl"><table>
+<thead><tr><th>Event</th><th>Signal</th><th>When</th><th>Extra properties</th></tr></thead>
+<tbody>
+<tr><td><code>gr_firstlook_entry_impression</code></td><td><span class="chip">Impression</span></td><td>Each time Home shows the card (not repeated while Home stays open)</td><td><code>source: home_card</code></td></tr>
+<tr><td><code>gr_firstlook_invitation_viewed</code></td><td><span class="chip">Impression</span></td><td>The invitation appears</td><td></td></tr>
+<tr><td><code>gr_firstlook_invitation_dismissed</code></td><td><span class="chip w">Dismissal</span></td><td>Not now, close or scrim</td><td><code>via: not_now | close | scrim</code></td></tr>
+<tr><td><code>gr_firstlook_entry_clicked</code></td><td><span class="chip b">Curiosity</span></td><td>Take a look or Discover Get Ready</td><td><code>source: home_card | invitation</code></td></tr>
+<tr><td><code>gr_firstlook_landing_viewed</code></td><td><span class="chip b">Curiosity</span></td><td>First Look is shown</td><td><code>source</code></td></tr>
+<tr><td><code>gr_firstlook_notify_clicked</code></td><td><span class="chip o">Intent</span></td><td>I’m interested pressed</td><td><code>source</code></td></tr>
+<tr><td><code>gr_firstlook_interest_confirmed</code></td><td><span class="chip o">Strong intent</span></td><td>The interest is stored (in production: after the request succeeds)</td><td><code>source</code></td></tr>
+<tr><td><code>gr_firstlook_exited</code></td><td><span class="chip">Exit</span></td><td>Leaving First Look or its confirmation</td><td><code>from: landing | confirmation</code>, <code>via: back | maybe_later | close | drag | back_to_home</code>, <code>interest</code></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="metrics">
+<h2>Success metrics</h2>
+<div class="tbl"><table>
+<thead><tr><th>Metric</th><th>Definition (unique users)</th></tr></thead>
+<tbody>
+<tr><td>Entry CTR</td><td>Users with <code>entry_clicked</code> ÷ eligible users with <code>entry_impression</code> or <code>invitation_viewed</code></td></tr>
+<tr><td>Interest conversion</td><td>Users with <code>interest_confirmed</code> ÷ users with <code>landing_viewed</code></td></tr>
+<tr><td>Overall conversion</td><td>Users with <code>interest_confirmed</code> ÷ eligible exposed users</td></tr>
+<tr><td>Invitation dismissal rate (separate)</td><td>Users with <code>invitation_dismissed</code> ÷ users with <code>invitation_viewed</code>, split by <code>via</code></td></tr>
+<tr><td>Entry mix (diagnostic)</td><td><code>entry_clicked</code> by <code>source</code></td></tr>
+</tbody></table></div>
+<p class="mut">Repeat interactions (a second impression, a second visit) are counted in <code>n</code>. Report unique users and total events separately.</p>
+</section>
+
+<section id="motion">
+<h2>Interaction and motion</h2>
+<ul>
+  <li><b>Easing.</b> Standard is <code>cubic-bezier(.16,1,.3,1)</code>. The sheet uses a soft spring, <code>cubic-bezier(.22,1.18,.36,1)</code>. Icon pops use <code>cubic-bezier(.34,1.56,.64,1)</code>.</li>
+  <li><b>Home card.</b> Fades in and rises 10 px over 700 ms. Pressing it scales it to 0.985.</li>
+  <li><b>Invitation.</b> The scrim fades in over 300 ms. The sheet rises 60 px and scales from 0.94 over 700 ms (spring). The photo drifts slowly (Ken Burns).</li>
+  <li><b>Opening the sheet</b> (the signature moment, about 1.4 s):
+    <ol>
+      <li>The scrim darkens (400 ms) while the app steps back: it moves down 12 px, scales to 0.92, rounds its corners and dims (780 ms, spring).</li>
+      <li>The sheet rises from the bottom with the same spring.</li>
+      <li>The photo card opens from a smaller rounded window to full size, and the photo settles from a 1.28 scale (1 s and 1.6 s, starting at 120 ms). It then keeps a slow 14 s drift.</li>
+      <li>The eyebrow and the headline rise with a light blur (500 and 600 ms), then the supporting line (720 ms), the close button and the actions.</li>
+      <li>The Trip Checks card starts at 800 ms, once the headline has landed: the header first, then the five rows 160 ms apart, then their icons pop.</li>
+    </ol>
+  </li>
+  <li><b>Explaining each capability</b> (gentle loops; nothing in them is a result):
+    <ul>
+      <li>Entry requirements: a light sweeps across the document icon, meaning “read for you”.</li>
+      <li>Flight updates: a plane travels along a dotted route.</li>
+      <li>Travel health: a ring pulses around the icon.</li>
+      <li>Travel security: a light sweeps across the shield.</li>
+      <li>Power &amp; charging: the plug charges (dims, then brightens).</li>
+    </ul>
+  </li>
+  <li><b>Scrolling.</b> As soon as the content scrolls, the sheet grows into a full-screen page over 550 ms: it rises to the top, loses its rounded corners and the grabber, and the photo becomes edge to edge with rounded bottom corners. Back at the top, it returns to a sheet. There is no visible scrollbar.</li>
+  <li><b>Closing.</b> The sheet slides down (340 ms, ease-in) while the app comes forward. Dragging the grabber more than 110 px down closes it; a shorter drag springs back.</li>
+  <li><b>Confirmation.</b> A small sheet rises inside the sheet. The check pops in, and a ring spreads once.</li>
+  <li><b>Reduced motion and screenshots.</b> No animation and no loops: everything appears in its final state, and the invitation appears after 300 ms.</li>
+</ul>
+</section>
+
+<section id="components">
+<h2>Components</h2>
+<h3>Reused, unchanged</h3>
+<ul>
+  <li>The Home screen and the purchased eSIM card (production Home bundle card).</li>
+  <li>Tab bar, Volare tokens (Modern Era, colours, <code>--gradient-holafly</code>, radii) and Material Symbols icons.</li>
+  <li>The Volare <code>Flag</code> component.</li>
+  <li>The visual language of the Get Ready (ER-01) cards: “Next for your trip” and the Trip checks rows (icon tile and two-line label).</li>
+</ul>
+<h3>New (small, local to this experiment)</h3>
+<ul>
+  <li><b>Get Ready entry card</b>: photo thumbnail with flag, eyebrow, title, one line, pill CTA.</li>
+  <li><b>Invitation sheet</b>: an inset bottom sheet with a rounded photo band, title and body, plus two DS <code>Button</code>s (brand and ghost).</li>
+  <li><b>First Look sheet</b>: a full-screen bottom sheet with a grabber and close button, the app stepping back behind it, a rounded photo card with the headline, the animated Trip Checks card and a fixed action area. It is built on the DS <code>Button</code>; the sheet itself is new.</li>
+  <li><b>Confirmation sheet</b>: success icon, title, body, one DS <code>Button</code> (brand).</li>
+</ul>
+<h3>Hero photograph</h3>
+<p>The photo is configured in one place: <code>flow.HERO</code> in <code>lab/experiments/GR-02/flow.js</code>, which holds <code>src</code>, <code>position</code> (sheet crop), <code>band</code> (invitation crop), <code>thumb</code> (Home card) and <code>alt</code>. Replacing it changes no structure. The current image was chosen in the 18 Nov design review: a traveler with a lantern under a desert rock arch at dawn. Its crops keep the traveler in frame above the headline. The preferred final art is a candid, real photo of happy travelers at their destination. The crops are tested at 320 and 390 px wide and on 568 px and 844 px tall screens. The photo card takes 34% of the screen height, up to 286 px, with a 32 px radius.</p>
+</section>
+
+<section id="a11y">
+<h2>Accessibility and responsive behavior</h2>
+<ul>
+  <li><b>Dialogs.</b> The invitation, the First Look sheet and the confirmation are <code>role="dialog"</code> with <code>aria-modal</code> and a labelled title.</li>
+  <li><b>Close controls.</b> Each has an accessible name (Close, Back to Home). The scrims are not in the tab order.</li>
+  <li><b>Hero.</b> The photo has a text alternative. The headline sits on a dark gradient for legibility. Check its contrast again whenever the photo changes.</li>
+  <li><b>Preview.</b> It is announced as a preview, with nothing checked yet.</li>
+  <li><b>Notify button.</b> It exposes <code>aria-busy</code> while pending and <code>aria-disabled</code> once confirmed.</li>
+  <li><b>Touch targets and focus.</b> Targets are at least 40 × 40 px, and focus outlines are visible.</li>
+  <li><b>Layout.</b> Mobile-first, iOS and Android. The action area stays reachable on short phones because the content scrolls above it. RTL mirrors the arrows.</li>
+</ul>
+</section>
+
+<section id="scope">
+<h2>Intentionally not implemented</h2>
+<ul>
+  <li>Visa or entry checks, flight tracking, and health or safety services. No partner API is called.</li>
+  <li>Any result, status or progress: nothing in the preview is a real check.</li>
+  <li>Data collection: no passport, nationality, flight number or payment details.</li>
+  <li>A real notification subscription or backend. In the prototype, interest stays in local state.</li>
+  <li>eSIM installation or activation changes, Offline Pack, partner offers or checkout.</li>
+  <li>Multi-screen onboarding or questionnaires.</li>
+  <li>Any change to the full Get Ready experience (ER-01) or to production behavior. Everything is gated by <code>p.lab.GR_02</code>.</li>
+</ul>
+</section>
+
+<section id="deps">
+<h2>Dependencies and assumptions for Product approval</h2>
+<ul>
+  <li>Eligibility rule (which eSIMs and trips qualify) and the invitation cap (once per customer).</li>
+  <li>Where interest is stored, and the consent and wording for the launch notification (push or email). This includes how a user can withdraw.</li>
+  <li>The copy, including “We’ll let you know”, must stay true once launch timing is decided.</li>
+  <li>Final hero photography, with rights cleared.</li>
+  <li>The analytics destination and user-id strategy, so unique-user metrics can be computed.</li>
+  <li>Experiment design: a control group without the entry, the exposure share, and run time and sample size. In the Lab, <i>Control</i> follows the Lab convention and shows the production Home exactly as it is today. In a live test, the control group would see their own Home without the card or the invitation.</li>
+</ul>
+</section>
+</main>
+</body>
+</html>

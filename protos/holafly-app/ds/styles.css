@@ -1,0 +1,24 @@
+/* ============================================================
+   Holafly Design System — root stylesheet
+   ------------------------------------------------------------
+   Single entry point for consumers. Link this one file and
+   nothing else:
+
+     <link rel="stylesheet" href="styles.css">
+
+   It imports:
+     1. colors_and_type.css — type scale (web + iOS mobile roles),
+        spacing, radii, shadows, motion, legacy color aliases, and
+        @font-face for Modern Era.
+        (which in turn imports tokens/colors.css — the color source
+        of truth: primitives, gradients, semantic aliases.)
+     2. tokens/fig-tokens.css — the 229 Figma Variables, all modes.
+
+   Everything lives under tokens/ on purpose: a consuming project
+   that copies styles.css + tokens/ has a complete, working system.
+   Nothing here may point into components/ — a component folder is
+   not guaranteed to travel with the stylesheet.
+   ============================================================ */
+
+@import url("colors_and_type.css");
+@import url("tokens/fig-tokens.css");

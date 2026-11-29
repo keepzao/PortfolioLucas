@@ -13,3 +13,25 @@
   SITE.counters();
   SITE.reveal('.c-sec .body > *, .media, .stat-row, .pill-list');
 })();
+
+/* iPhone mockups: scale the 390 × 844 screen to the frame, load the prototype only when it gets close */
+(() => {
+  const lang = (window.I18N && window.I18N.lang) || 'en';
+  const fit = el => { const scr = el.querySelector('.scr'); el.style.setProperty('--s', (scr.clientWidth / 390).toFixed(4)); };
+  const phones = [...document.querySelectorAll('.iph')];
+  const load = (el, src) => {
+    const f = el.querySelector('iframe'); if (!f) return;
+    el.classList.remove('is-live');
+    src = src || el.dataset.src; if (!src) return;
+    f.src = src + (src.includes('?') ? '&' : '?') + 'lang=' + lang;
+    f.onload = () => setTimeout(() => el.classList.add('is-live'), 350);
+  };
+  phones.forEach(el => {
+    fit(el);
+    el.load = src => load(el, src);
+    el.send = msg => { const f = el.querySelector('iframe'); f && f.contentWindow && f.contentWindow.postMessage(msg, location.origin); };
+  });
+  addEventListener('resize', () => phones.forEach(fit));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); load(e.target); } }), { rootMargin: '600px 0px' });
+  phones.filter(el => el.dataset.src).forEach(el => io.observe(el));
+})();

@@ -1,0 +1,460 @@
+/* ============================================================
+   Holafly Design System — Type, layout & legacy color aliases
+   ------------------------------------------------------------
+   COLORS live in tokens/colors.css (single source of truth).
+   This file:
+     1. Imports the new color tokens.
+     2. Loads the Modern Era font family.
+     3. Defines type scale, spacing, radii, shadows, motion.
+     4. Provides legacy color aliases (--fg-*, --bg-page, --color-coral-*,
+        --color-mint-*, etc.) so existing components keep working until
+        they're migrated to the new semantic tokens.
+   ============================================================ */
+
+@import url("tokens/colors.css");
+
+/* ---- Web fonts ---- */
+@font-face {
+  font-family: "Modern Era";
+  src: url("fonts/ModernEra-Light.ttf") format("truetype");
+  font-weight: 300; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Modern Era";
+  src: url("fonts/ModernEra-Regular.ttf") format("truetype");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Modern Era";
+  src: url("fonts/ModernEra-Medium.ttf") format("truetype");
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Modern Era";
+  src: url("fonts/ModernEra-Bold.ttf") format("truetype");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Modern Era";
+  src: url("fonts/ModernEra-ExtraBold.ttf") format("truetype");
+  font-weight: 800; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Modern Era";
+  src: url("fonts/ModernEra-Black.ttf") format("truetype");
+  font-weight: 900; font-style: normal; font-display: swap;
+}
+:root {
+  /* ============================================================
+     LEGACY COLOR ALIASES → new tokens
+     Existing components reference these names. New code should
+     consume tokens/colors.css directly (--text-*, --bg-*, etc.).
+     ============================================================ */
+
+  /* Brand — coral was the legacy name; magenta is canonical */
+  --color-coral-100: var(--color-magenta-100);
+  --color-coral-200: var(--color-magenta-200);
+  --color-coral-300: var(--color-magenta-300);
+  --color-coral-400: var(--color-magenta-400);
+  --color-coral-500: var(--color-magenta-500);
+  --color-coral-600: var(--color-magenta-600);
+
+  /* Neutrals — old scale (0/50/100/200/300/400/500/600/900) → REMOVED.
+     The primitive scale was renamed neutrals/* → neutral/*, so these aliases
+     would have collided with the real primitives (--color-neutral-100 legacy
+     #F8F8FB vs. primitive #FFFFFF). No component referenced them. */
+
+  /* Tonal aliases */
+  --color-babyblue-100: var(--color-baby-blue-100);
+  --color-babyblue-200: var(--color-baby-blue-200);
+  --color-babyblue-300: var(--color-baby-blue-300);
+  --color-babyblue-400: var(--color-baby-blue-400);
+  --color-babyblue-500: var(--color-baby-blue-500);
+  --color-babyblue-600: var(--color-baby-blue-600);
+
+  /* Mint is NOT an alias for green — they are different colours in the kit
+     (mint/400 #36B37E vs green/400 #48EC86). The old alias block that mapped
+     --color-mint-* onto --color-green-* shadowed the real mint scale from
+     tokens/colors.css and made Toggle/Checkbox `default` render identical to
+     `conversion`, and the whole --bg-accent-mint-* ramp render green.
+     Removed. Mint now resolves to its own primitives. */
+
+  /* Backgrounds (legacy → new)
+     The background family was restructured in the token migration:
+       surface + primary → neutral-primary   ·  secondary → neutral-secondary
+       inverse           → inverse-secondary  ·  brand-*   → accent-*-medium
+     Every old name keeps its ORIGINAL value.
+     DEPRECATED — migrate to --bg-neutral-* / --bg-accent-* and remove next version. */
+  --bg-surface:         var(--bg-neutral-primary);
+  --bg-primary:         var(--bg-neutral-primary);
+  --bg-secondary:       var(--bg-neutral-secondary);
+  --bg-inverse:         var(--bg-inverse-secondary);
+  --bg-brand-blue:      var(--bg-accent-baby-blue-medium);
+  --bg-brand-yellow:    var(--bg-accent-yellow-medium);
+  --bg-page:            var(--bg-neutral-secondary);
+  --bg-surface-alt:     var(--bg-neutral-secondary);
+  --bg-surface-inverse: var(--bg-inverse-secondary);
+  --bg-subtle:          var(--bg-neutral-secondary);
+  --bg-brand:           var(--color-magenta-400);
+  --bg-brand-subtle:    var(--color-magenta-100);
+  /* DEPRECATED — superseded by the background.accent-* ramp. Both keep their
+     original value (step 400 = the ramp's "deep" step). Remove next version. */
+  --bg-accent-yellow:   var(--bg-accent-yellow-deep);
+  --bg-accent-babyblue: var(--bg-accent-baby-blue-deep);
+
+  /* Text (legacy → new) */
+  --fg-primary:   var(--text-primary);
+  --fg-secondary: var(--text-secondary);
+  --fg-muted:     var(--text-secondary);
+  --fg-disabled:  var(--text-disabled-subtle);
+  --fg-inverse:   var(--text-onaction);
+  --fg-brand:     var(--text-brand);
+  --fg-link:      var(--text-link-pressed);
+  --fg-success:   var(--text-success);
+  --fg-warning:   var(--text-warning);
+  --fg-danger:    var(--text-error);
+
+  /* Text (legacy → new)
+     text.* was restructured: primary/secondary/disabled moved under neutral-*,
+     onaction → inverse, brand → brand-primary, status roles → feedback-*.
+     THREE approved behaviour changes are baked in below:
+       · link-hover      #327DF0 → #E6485C  (blue → brand magenta)
+       · link-pressed    #2065CE → #D22C49  (blue → deep brand magenta)
+       · disabled-subtle #CCD0D7 → #56575A  (folded into neutral-disabled)
+     DEPRECATED — migrate to --text-neutral-* / --text-feedback-* and remove next version. */
+  --text-primary:         var(--text-neutral-primary);
+  --text-secondary:       var(--text-neutral-secondary);
+  --text-disabled:        var(--text-neutral-disabled);
+  --text-disabled-subtle: var(--text-neutral-disabled);
+  --text-onaction:        var(--text-inverse);
+  --text-brand:           var(--text-brand-primary);
+  --text-link-default:    var(--text-neutral-primary);
+  --text-link-hover:      var(--text-brand-primary);
+  --text-link-pressed:    var(--text-brand-secondary);
+  --text-success:         var(--text-feedback-success);
+  --text-warning:         var(--text-feedback-warning);
+  --text-error:           var(--text-feedback-error);
+  --text-information:     var(--text-feedback-information);
+
+  /* Icons (legacy → new) — same restructure; disabled-subtle → neutral-tertiary. */
+  --icon-primary:         var(--icon-neutral-primary);
+  --icon-secondary:       var(--icon-neutral-secondary);
+  --icon-disabled:        var(--icon-neutral-disabled);
+  --icon-disabled-subtle: var(--icon-neutral-tertiary);
+  --icon-onaction:        var(--icon-inverse);
+  --icon-brand:           var(--icon-brand-primary);
+  --icon-success:         var(--icon-feedback-success);
+  --icon-warning:         var(--icon-feedback-warning);
+  --icon-error:           var(--icon-feedback-error);
+  --icon-information:     var(--icon-feedback-information);
+
+  /* Feedback (legacy → new)
+     The feedback.* family was dissolved: subtle fills became background.feedback-*,
+     strong fills became border/text/icon.feedback-*, and `alert` was retired in
+     favour of `error`. Values unchanged. DEPRECATED — remove next version. */
+  --feedback-success:            var(--border-feedback-success);
+  --feedback-success-subtle:     var(--bg-feedback-success);
+  --feedback-warning:            var(--border-feedback-warning);
+  --feedback-warning-subtle:     var(--bg-feedback-warning);
+  --feedback-alert:              var(--border-feedback-error);
+  --feedback-alert-subtle:       var(--bg-feedback-error);
+  --feedback-information:        var(--border-feedback-information);
+  --feedback-information-subtle: var(--bg-feedback-information);
+
+  /* Borders (legacy → new)
+     The neutral ramp was renamed in the token migration:
+       subtle → neutral-subtle · neutral → neutral-medium
+       medium → neutral-strong · strong  → neutral-deep
+     Every old name is kept here at its ORIGINAL value, so nothing shifts a
+     step. DEPRECATED — migrate to --border-neutral-* and remove next version. */
+  --border-subtle:  var(--border-neutral-subtle);
+  --border-neutral: var(--border-neutral-medium);
+  --border-medium:  var(--border-neutral-strong);
+  --border-strong:  var(--border-neutral-deep);
+  --border-default: var(--border-neutral-medium);
+  --border-interactive:            var(--border-brand);
+  --border-interactive-conversion: var(--border-conversion);
+  --border-focus-contrast:         var(--border-inverse);
+  --border-error:                  var(--border-feedback-error);
+  /* border.focus was retired by the migration guide — it now resolves to the
+     same hairline as every other default stroke. NOTE: this is a real value
+     change, neutral-400 #CCD0D7 → neutral-300 #E4E6EA. */
+  --border-focus:   var(--border-neutral-subtle);
+
+  /* Feedback surfaces (legacy → new) */
+  --surface-success: var(--bg-feedback-success);
+  --surface-warning: var(--bg-feedback-warning);
+  --surface-danger:  var(--bg-feedback-error);
+  --surface-info:    var(--bg-feedback-information);
+
+  /* Interaction (legacy → new)
+     The whole interaction.* family was dissolved into background.* by the token
+     migration. All eleven names below keep their EXACT original value — this is
+     a pure rename, nothing shifts visually.
+     DEPRECATED — migrate to --bg-* and remove next version. */
+  --interaction-bg-primary-default:   var(--bg-conversion-primary);
+  --interaction-bg-primary-hover:     var(--bg-conversion-secondary);
+  --interaction-bg-primary-pressed:   var(--bg-conversion-tertiary);
+  --interaction-bg-secondary-default: var(--bg-neutral-primary);
+  --interaction-bg-secondary-hover:   var(--bg-neutral-secondary);
+  --interaction-bg-secondary-pressed: var(--bg-neutral-disabled);
+  --interaction-bg-contrast-default:  var(--bg-inverse-secondary);
+  --interaction-bg-contrast-hover:    var(--bg-inverse-primary);
+  --interaction-bg-contrast-pressed:  var(--bg-inverse-secondary);
+  --interaction-bg-disabled:          var(--bg-neutral-disabled);
+  --interaction-bg-disabled-subtle:   var(--bg-neutral-secondary);
+
+  --interaction-brand-default: var(--color-magenta-400);
+  --interaction-brand-hover:   var(--color-magenta-500);
+  --interaction-brand-press:   var(--color-magenta-600);
+  /* CODE-OWNED, EN RETIRADA. neutral-600 al 4% / 8%. Nueve de los diez componentes
+     que dependían de ellos migraron a background/neutral/secondary (hover) y
+     background/neutral/disabled (press): Button, IconButton, Navbar, Calendar,
+     ListRow, LedgerRow, NotificationRow, HolaCoins, CodeField.
+     Consumidores restantes: FAQ.jsx (pendiente de decisión) y los prototipos de
+     preview/ + ui_kits/marketing-web. Retirar cuando esos queden migrados. */
+  --interaction-neutral-hover: rgba(41, 43, 46, 0.04);
+  --interaction-neutral-press: rgba(41, 43, 46, 0.08);
+
+  /* Overlay — Figma `overlay/primary` = effect/200 (#292B2E at 20%) */
+  --overlay-scrim: rgba(41, 43, 46, 0.20);
+  --overlay-blur:  rgba(248, 248, 251, 0.72);
+
+  /* Status (form fields / inline) */
+  --status-error:        var(--color-red-600);
+  --status-error-icon:   var(--color-red-500);
+  --status-warning:      var(--color-amber-600);
+  --status-warning-icon: var(--color-yellow-600);
+  --status-success:      var(--color-green-600);
+  --status-info:         var(--color-blue-500);
+
+  /* ============================================================
+     TYPE — family, scale & styles
+     ============================================================ */
+  /* Modern Era has no Arabic/Hebrew/Cyrillic/CJK glyphs. Noto Sans sits directly
+     after it in every stack, so the browser falls back per-glyph, not per-element. */
+  --font-sans: "Modern Era", "Noto Sans", "Noto Sans Arabic", "Noto Sans Hebrew", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-display: "Modern Era", "Noto Sans", "Noto Sans Arabic", "Noto Sans Hebrew", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Type scale (px) — web roles */
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-md: 18px;
+  --text-lg: 20px;
+  --text-xl: 22px;
+  --text-2xl: 24px;
+  --text-3xl: 28px;
+  --text-4xl: 34px;
+  --text-5xl: 40px;   /* display mobile */
+  --text-6xl: 48px;
+  --text-7xl: 60px;   /* display desktop */
+
+  /* ------------------------------------------------------------
+     Type scale — NATIVE MOBILE roles (iOS text styles)
+     ------------------------------------------------------------
+     The scale above is a web scale. It covers 6 of the 10 iOS text
+     styles (12, 16, 20, 22, 28, 34) and misses 11, 13, 15 and 17 —
+     which is most of the range an app actually sets body copy in.
+     These four close that gap. They are named after the platform
+     role, not a t-shirt size, so it stays obvious that a screen
+     built on them is following iOS and not inventing steps.
+
+     Use these in app surfaces; use the web scale on the site.
+     --text-body-mobile (17) is the app's default body size, the
+     way --text-base (16) is the web's.
+     ------------------------------------------------------------ */
+  --text-caption2-mobile:  11px;
+  --text-caption-mobile:   12px;  /* = --text-xs */
+  --text-footnote-mobile:  13px;
+  --text-subhead-mobile:   15px;  /* list rows, secondary lines — the app's workhorse */
+  --text-callout-mobile:   16px;  /* = --text-base */
+  --text-body-mobile:      17px;  /* app default body */
+  --text-title3-mobile:    20px;  /* = --text-lg */
+  --text-title2-mobile:    22px;  /* = --text-xl */
+  --text-title1-mobile:    28px;  /* = --text-3xl */
+  --text-largetitle-mobile: 34px; /* = --text-4xl */
+
+  /* Weights */
+  --fw-light: 300;   /* @kind font */
+  --fw-regular: 400; /* @kind font */
+  --fw-medium: 500;  /* @kind font */
+  --fw-bold: 700;    /* @kind font */
+  --fw-black: 900;   /* @kind font */
+
+  /* Line heights */
+  --lh-tight: 1.1;    /* @kind font */
+  --lh-snug: 1.25;    /* @kind font */
+  --lh-normal: 1.4;   /* @kind font */
+  --lh-relaxed: 1.55; /* @kind font */
+
+  /* ============================================================
+     SPACING — t-shirt scale, Figma is the source of truth
+     ------------------------------------------------------------
+     Adopted from the Figma "space" collection (space/none…7xl).
+     Same 12 numbers the code already had; one vocabulary now
+     instead of two. Mapped BY VALUE, never by name.
+     ============================================================ */
+  --space-none: 0;
+  --space-xs:  4px;
+  --space-s:   8px;
+  --space-m:   12px;
+  --space-l:   16px;
+  --space-xl:  20px;
+  --space-2xl: 24px;
+  --space-3xl: 32px;
+  --space-4xl: 40px;
+  --space-5xl: 48px;
+  --space-6xl: 64px;
+  --space-7xl: 80px;
+
+  /* ============================================================
+     BORDER RADIUS — t-shirt scale, Figma is the source of truth
+     ------------------------------------------------------------
+     Adopted from the Figma "radius" collection (radius/none…full).
+     Mapped BY VALUE: every number the code had survives, only the
+     name changed. One genuine collision was resolved by hand —
+     the old --radius-xl was 32px and Figma's xl is 20px, so 32
+     moved to --radius-3xl and xl now holds the new 20 step.
+     Nothing consumed these through var(), so no surface moved.
+
+     --radius-full is 999px, not Figma's 2000. Both mean "pill";
+     999 is the CSS idiom and 2000 is a Figma artefact of needing
+     a finite number. Same rendered result.
+     ============================================================ */
+  --radius-none: 0;
+  --radius-xs:  4px;
+  --radius-s:   8px;
+  --radius-m:   12px;
+  --radius-l:   16px;
+  --radius-xl:  20px;
+  --radius-2xl: 24px;
+  --radius-3xl: 32px;
+  --radius-full: 999px;
+
+  /* ------------------------------------------------------------
+     DEPRECATED — previous radius & spacing names.
+     They resolve onto the scale above so existing code keeps
+     rendering. Do not use in new code; they are removed once
+     preview/ and ui_kits/ are migrated.
+     Note --radius-xl is NOT in this list: it still exists, with
+     a new value (20). Anything that meant 32 wants --radius-3xl.
+     ------------------------------------------------------------ */
+  --radius-sm-2: var(--radius-s);   /* 8  */
+  --radius-sm:   var(--radius-m);   /* 12 */
+  --radius-md:   var(--radius-l);   /* 16 */
+  --radius-lg:   var(--radius-2xl); /* 24 */
+  --space-1:   var(--space-xs);   /* 4  */
+  --space-2:   var(--space-s);    /* 8  */
+  --space-3:   var(--space-m);    /* 12 */
+  --space-4:   var(--space-l);    /* 16 */
+  --space-4-5: var(--space-xl);   /* 20 */
+  --space-5:   var(--space-2xl);  /* 24 */
+  --space-6:   var(--space-3xl);  /* 32 */
+  --space-7:   var(--space-4xl);  /* 40 */
+  --space-8:   var(--space-5xl);  /* 48 */
+  --space-9:   var(--space-6xl);  /* 64 */
+  --space-10:  var(--space-7xl);  /* 80 */
+
+  /* ------------------------------------------------------------
+     Elevations — Figma `elevation/*` (Volare - Foundations)
+     ------------------------------------------------------------
+     Colour is `effect/100` = #292B2E at 12%. (`effect/200` is the
+     same hex at 20%, used by the scrim.) Mapped BY VALUE from the
+     Figma collection; the previous --shadow-2/3 names resolve onto
+     this scale below.
+     ------------------------------------------------------------ */
+  --elevation-low:    0 4px 8px rgba(41, 43, 46, 0.12);
+  --elevation-medium: 0 8px 24px rgba(41, 43, 46, 0.12);
+  --elevation-high:   0 4px 40px rgba(41, 43, 46, 0.12);
+
+  /* Deprecated — resolve onto the scale above. Do not use in new code. */
+  --shadow-2: var(--elevation-low);
+  --shadow-3: var(--elevation-medium);
+
+  /* Code-owned, pending review with the team (see PENDIENTES.md).
+     --shadow-1 is a step below --elevation-low: a surface at rest that
+     already carries a border. Figma has no equivalent. */
+  --shadow-1: 0 1px 2px rgba(41, 43, 46, 0.06), 0 1px 1px rgba(41, 43, 46, 0.04);
+
+  /* ------------------------------------------------------------
+     Elevations — MOBILE SURFACES
+     ------------------------------------------------------------
+     --shadow-overlay is gone: the Figma Modal uses elevation/medium,
+     and "overlay" in Figma is the scrim colour, not a shadow. The
+     name still resolves so existing code keeps rendering.
+
+     --shadow-sheet is anchored to the BOTTOM edge, so the shadow
+     casts UPWARD. Using a downward step here would light it from
+     above and make the bar look like it is peeling off the screen
+     edge. BottomNav, DockedBar, an unscrimmed sheet. Figma has no
+     upward elevation; code-owned, pending review (PENDIENTES.md).
+     ------------------------------------------------------------ */
+  --shadow-overlay: var(--elevation-medium); /* deprecated */
+  --shadow-sheet: 0 -4px 16px rgba(41, 43, 46, 0.08);
+
+  --shadow-focus: 0 0 0 3px rgba(50, 125, 240, 0.28);
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);      /* @kind other */
+  --ease-emphasize: cubic-bezier(0.3, 0, 0.2, 1.2); /* @kind other */
+  --dur-fast: 120ms;  /* @kind other */
+  --dur-base: 200ms;  /* @kind other */
+  --dur-slow: 320ms;  /* @kind other */
+
+  /* ============================================================
+     ELEMENT-LEVEL VARS
+     ============================================================ */
+  --h1-size: var(--text-6xl);   --h1-lh: 56px; --h1-weight: 500;
+  --h2-size: var(--text-5xl);   --h2-lh: 48px; --h2-weight: 500;
+  --h3-size: var(--text-4xl);   --h3-lh: 42px; --h3-weight: 500;
+  --h4-size: var(--text-3xl);   --h4-lh: 34px; --h4-weight: 500;
+  --h5-size: var(--text-xl);    --h5-lh: 28px; --h5-weight: 500;
+  --body-size: var(--text-base); --body-lh: 22px;
+  --caption-size: var(--text-xs); --caption-lh: 16px;
+}
+
+/* ============================================================
+   Element defaults
+   ============================================================ */
+html, body {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, .hds-h1 { font-size: var(--h1-size); line-height: var(--h1-lh); font-weight: var(--h1-weight); letter-spacing: -0.01em; }
+h2, .hds-h2 { font-size: var(--h2-size); line-height: var(--h2-lh); font-weight: var(--h2-weight); letter-spacing: -0.005em; }
+h3, .hds-h3 { font-size: var(--h3-size); line-height: var(--h3-lh); font-weight: var(--h3-weight); }
+h4, .hds-h4 { font-size: var(--h4-size); line-height: var(--h4-lh); font-weight: var(--h4-weight); }
+h5, .hds-h5 { font-size: var(--h5-size); line-height: var(--h5-lh); font-weight: var(--h5-weight); }
+p,  .hds-body   { font-size: var(--body-size); line-height: var(--body-lh); }
+small, .hds-caption { font-size: var(--caption-size); line-height: var(--caption-lh); color: var(--text-secondary); }
+code, .hds-mono { font-family: var(--font-mono); }
+
+/* ============================================================
+   BIDIRECTIONALITY (RTL) & NON-LATIN SCRIPTS
+   Mirroring is driven ONLY by dir="rtl" on an ancestor — never by a
+   per-component prop. Components must use logical properties
+   (padding-inline-start, inset-inline-end, text-align:start…) so they
+   follow dir with no RTL-specific rules of their own.
+   ============================================================ */
+
+/* Directional glyphs must mirror; brand marks, flags and media must not. */
+[dir="rtl"] .hds-mirror,
+[dir="rtl"] [data-hf-mirror] { transform: scaleX(-1); }
+[dir="rtl"] .hds-no-mirror,
+[dir="rtl"] [data-hf-no-mirror] { transform: none; }
+
+/* Prices, phone numbers, dates, ICCIDs and codes stay LTR inside RTL copy. */
+.hds-ltr-number, [data-hf-ltr] { direction: ltr; unicode-bidi: isolate; }
+
+/* Arabic and Hebrew need more leading than Latin at the same size, and
+   letter-spacing breaks Arabic letter joining — always neutralise it. */
+:where([lang|="ar"], [lang|="he"], [lang|="fa"], [lang|="ur"]) { letter-spacing: normal !important; line-height: 1.7; }
+:where([lang|="ar"], [lang|="he"], [lang|="fa"], [lang|="ur"]) :where(h1,h2,h3,h4,h5,h6) { line-height: 1.35; }
+/* Arabic has no case; uppercasing is a no-op on Arabic but breaks transliterations. */
+:where([lang|="ar"], [lang|="he"], [lang|="fa"], [lang|="ur"]) { text-transform: none !important; }
