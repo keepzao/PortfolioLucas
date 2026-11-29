@@ -31,11 +31,11 @@
   const vids = [];
   const scrubVideo = v => {
     const o = { v, target: 0, shown: 0 };
-    fetch(v.dataset.src).then(r => r.blob()).then(b => { v.src = URL.createObjectURL(b); }).catch(() => { v.src = v.dataset.src; });
+    SITE.loadVideo(v);
     vids.push(o); return o;
   };
   gsap.ticker.add(() => vids.forEach(o => {
-    if (!o.v.duration) return;
+    if (!o.v.duration || o.v.readyState < 1) return;
     o.shown = lerp(o.shown, o.target * (o.v.duration - .05), .2);
     if (Math.abs(o.v.currentTime - o.shown) > .03) o.v.currentTime = o.shown;
   }));
@@ -218,7 +218,7 @@
   });
 
   // 05 · Cartão XP: the real Investback film plays with scroll
-  const xpVid = $('#xpVid'); xpVid.src = 'assets/xp-investback.mp4'; xpVid.loop = true;
+  const xpVid = $('#xpVid'); xpVid.muted = true; xpVid.playsInline = true; xpVid.setAttribute('playsinline', ''); xpVid.src = 'assets/xp-investback.mp4'; xpVid.loop = true;
   ScrollTrigger.create({ trigger: '#s5', start: 'top bottom', end: 'bottom+=230% top', onToggle: st => st.isActive ? xpVid.play().catch(() => {}) : xpVid.pause() });
   scene('s5', 4, (tl, s) => {
     if (!tl) return;

@@ -75,5 +75,18 @@ window.SITE = (() => {
   });
 
   addEventListener('load', () => ScrollTrigger.refresh());
-  return { reduce, fine, $, $$, lerp, M, lenis, reveal, revealWords, counters };
+
+  /* videos that follow the scroll.
+     Online (Netlify serves byte ranges) the file loads directly, which is what iPhones need.
+     Only the local preview server can't seek, so there the video is loaded whole as a blob.
+     iOS Safari draws no frame of a paused video until it has played once: play + pause right away (muted, inline). */
+  const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  const loadVideo = (v, src) => {
+    src = src || v.dataset.src; if (!v || !src) return;
+    v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', ''); v.preload = 'auto';
+    v.addEventListener('loadedmetadata', () => { const p = v.play(); if (p && p.then) p.then(() => v.pause()).catch(() => {}); else v.pause(); }, { once: true });
+    if (LOCAL) fetch(src).then(r => r.blob()).then(b => { v.src = URL.createObjectURL(b); }).catch(() => { v.src = src; });
+    else { v.src = src; v.load(); }
+  };
+  return { reduce, fine, $, $$, lerp, M, lenis, reveal, revealWords, counters, loadVideo };
 })();

@@ -135,7 +135,7 @@
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="js/i18n-dict.js?v=6"></script>
 <script src="js/i18n.js?v=2"></script>
-<script src="js/base.js?v=4"></script>
+<script src="js/base.js?v=6"></script>
 <script src="js/case.js?v=7"></script>
 <script>
 (() => {
@@ -173,7 +173,7 @@
   let dur = 88.8, target = 0, shown = 0, st;
   vid.addEventListener('loadedmetadata', () => { dur = vid.duration || dur; });
   // load as a blob so seeking works on any host (some static servers don't support range requests)
-  fetch(vid.dataset.src).then(r => r.blob()).then(b => { vid.src = URL.createObjectURL(b); }).catch(() => { vid.src = vid.dataset.src; });
+  SITE.loadVideo(vid);
   const chapterAt = t => { let i = 0; CH.forEach((c, k) => { if (t >= c[0]) i = k; }); return i; };
   if (!reduce) {
     st = ScrollTrigger.create({ trigger: '#trip', start: 'top top', end: '+=900%', pin: true, scrub: true,
