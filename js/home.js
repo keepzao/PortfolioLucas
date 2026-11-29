@@ -176,7 +176,9 @@
 
   // 04 · Nu Travel: the real prototype plays with scroll; price line draws; numbers and coins pop
   const nuV = scrubVideo($('#nuVid'));
-  const NU_A = 20 / 88.8, NU_B = 25.5 / 88.8;   // only a thin slice of the film follows the scroll: 0:20 → 0:25.5 (good time to buy)
+  // a 5-second clip of the prototype (cashback on the flight → used at the hotel), spread over the whole scene so it moves slowly
+  const slowScrub = (o, sel) => ScrollTrigger.create({ trigger: sel, start: 'top bottom', end: 'bottom+=230% top', onUpdate: st => o.target = st.progress });
+  slowScrub(nuV, '#s4');
   const pts = []; for (let i = 0; i <= 60; i++) { const t = i / 60; pts.push([t * 1000, 80 + Math.sin(i * .5) * 18 + Math.sin(i * .17) * 26 + t * t * 160]); }
   $('#nuLine').setAttribute('d', pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' '));
   const NL = $('#nuLine').getTotalLength(); gsap.set('#nuLine', { strokeDasharray: NL, strokeDashoffset: NL });
@@ -197,13 +199,12 @@
     if (!tl) { gsap.set(nuPops, { opacity: 1, scale: 1 }); return; }
     const o = { p: 0 }; let burst = 0;
     tl.to(o, { p: 1, duration: 1.6, ease: 'none', onUpdate: () => {
-        nuV.target = NU_A + o.p * (NU_B - NU_A);
-        if (o.p > .72 && burst < 1) { burst = 1; coins(s, nuPops[2]); }
-        if (o.p < .6) burst = 0;
+        if (o.p > .5 && burst < 1) { burst = 1; coins(s, nuPops[1]); }   // the cashback travels to the hotel
+        if (o.p < .4) burst = 0;
       } }, 'mid')
       .to('#nuLine', { strokeDashoffset: 0, duration: 1.6, ease: 'none' }, 'mid')
       .to(nuPops[0], { opacity: 1, scale: 1, duration: .2, ease: 'back.out(3)' }, 'mid+=.05')
-      .to(nuPops[1], { opacity: 1, scale: 1, duration: .2, ease: 'back.out(3)' }, 'mid+=.35')
+      .to(nuPops[1], { opacity: 1, scale: 1, duration: .2, ease: 'back.out(3)' }, 'mid+=.85')
       .to(nuPops[2], { opacity: 1, scale: 1, duration: .2, ease: 'back.out(3)' }, 'mid+=1.15')
       .to(nuPops.slice(0, 3), { opacity: 0, y: -40, duration: .3 }, 'mid+=1.65');
   });
@@ -220,12 +221,12 @@
 
   // 06 · Soma: the semantic-driven film plays with scroll; tokens pop
   const somaV = scrubVideo($('#somaVid'));
+  slowScrub(somaV, '#s6');   // a 4-second clip, over the whole scene
   const toks = $$('#s6 .token'); pop(...toks); gsap.set(toks, { scale: 0 });
   scene('s6', 5, tl => {
     if (!tl) { gsap.set(toks, { scale: 1 }); return; }
     const o = { p: 0 };
-    tl.to(o, { p: 1, duration: 1.4, ease: 'none', onUpdate: () => somaV.target = .34 + o.p * .26 }, 'mid')   // a thin slice: ~4s → ~7.5s
-      .to(toks, { scale: 1, duration: .25, stagger: .25, ease: 'back.out(3)' }, 'mid+=.1')
+    tl.to(toks, { scale: 1, duration: .25, stagger: .25, ease: 'back.out(3)' }, 'mid+=.1')
       .to(toks, { scale: 0, duration: .2 }, 'mid+=1.4');
   });
 
