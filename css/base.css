@@ -91,3 +91,8 @@ em{font-weight:inherit}
 .bar [data-tone=light] .lang button.on{-webkit-text-fill-color:#F6EFEA}
 @media (max-width:760px){ .bar nav .lang{display:inline-flex} }
 @media (max-width:760px){ .bar .logo{white-space:nowrap} .bar nav{gap:14px} .bar nav a.keep{white-space:nowrap} }
+
+/* anchor trip: where you are going, filling up on the way */
+.jump{position:fixed;left:50%;top:74px;z-index:150;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:10px 16px 12px;border-radius:99px;background:var(--pink);color:#0B0A0B;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;pointer-events:none;visibility:hidden;overflow:hidden;box-shadow:0 10px 30px rgba(255,79,154,.35)}
+.jump-arrow{font-size:14px;line-height:1}
+.jump-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:#0B0A0B;transform-origin:0 50%;transform:scaleX(0)}

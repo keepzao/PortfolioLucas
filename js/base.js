@@ -110,5 +110,54 @@ window.SITE = (() => {
     if (LOCAL) fetch(src).then(r => r.blob()).then(b => { v.src = URL.createObjectURL(b); }).catch(() => { v.src = src; });
     else { v.src = src; v.load(); }
   };
-  return { reduce, fine, $, $$, lerp, M, lenis, reveal, revealWords, counters, loadVideo };
+
+  /* anchors (top menu, scene index): a real trip down the page.
+     The scroll eases in and out (longer trips take a little longer), a pink tag at the top says where you are going
+     and fills up on the way, and the section you land on gives a small welcome. The menu underlines where you are. */
+  const expo = t => t === 0 ? 0 : t === 1 ? 1 : t < .5 ? Math.pow(2, 20 * t - 10) / 2 : (2 - Math.pow(2, -20 * t + 10)) / 2;
+  let trip = null;
+  const jumpTag = (() => {
+    const el = document.createElement('div'); el.className = 'jump'; el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = '<span class="jump-arrow">↓</span><span class="jump-name"></span><i class="jump-bar"></i>';
+    document.body.appendChild(el); return el;
+  })();
+  const arrive = target => {
+    target.dispatchEvent(new CustomEvent('section:arrive', { bubbles: true }));
+    const head = target.querySelector('h2, h3, .ab-word, .ab-facts');
+    if (head && !reduce) gsap.fromTo(head, { y: 26, opacity: .35 }, { y: 0, opacity: 1, duration: .9, ease: 'expo.out', clearProps: 'transform,opacity' });
+  };
+  const goTo = (target, label) => {
+    const y = target.getBoundingClientRect().top + scrollY, dist = Math.abs(y - scrollY);
+    if (!lenis || reduce) { scrollTo(0, y); arrive(target); return; }
+    const dur = Math.min(2.6, 1.05 + Math.sqrt(dist / innerHeight) * .32);
+    jumpTag.querySelector('.jump-name').textContent = label;
+    jumpTag.querySelector('.jump-arrow').textContent = y < scrollY ? '↑' : '↓';
+    if (trip) trip.kill();
+    trip = gsap.timeline()
+      .fromTo(jumpTag, { autoAlpha: 0, y: -14, scale: .9 }, { autoAlpha: 1, y: 0, scale: 1, duration: .35, ease: 'back.out(2.2)' })
+      .fromTo(jumpTag.querySelector('.jump-bar'), { scaleX: 0 }, { scaleX: 1, duration: dur, ease: 'expo.inOut' }, 0);
+    lenis.scrollTo(y, { duration: dur, easing: expo, lock: true, force: true, onComplete: () => {
+      gsap.to(jumpTag, { autoAlpha: 0, y: -10, duration: .3, delay: .15, ease: 'power2.in' }); arrive(target); } });
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+    const id = a.getAttribute('href').slice(1); const target = id && document.getElementById(id); if (!target) return;
+    e.preventDefault(); history.replaceState(null, '', '#' + id);
+    goTo(target, (a.querySelector('span') || a).textContent.trim());
+  });
+  // the menu shows where you are
+  const navLinks = $$('.bar nav a[href^="#"]');
+  const spots = navLinks.map(a => document.getElementById(a.getAttribute('href').slice(1)));
+  if (spots.some(Boolean)) {
+    const mark = () => {
+      const mid = scrollY + innerHeight * .4; let on = null;
+      spots.forEach((s, i) => { if (s && s.getBoundingClientRect().top + scrollY <= mid) on = navLinks[i]; });
+      navLinks.forEach(a => a.classList.toggle('on', a === on));
+    };
+    ScrollTrigger.addEventListener('refresh', mark);
+    if (lenis) lenis.on('scroll', mark); else addEventListener('scroll', mark, { passive: true });
+    mark();
+  }
+
+  return { reduce, fine, $, $$, lerp, M, lenis, reveal, revealWords, counters, loadVideo, goTo };
 })();
