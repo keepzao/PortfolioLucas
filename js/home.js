@@ -99,23 +99,25 @@
       const h = K[i + 1][0] - K[i][0], s = Math.max(0, Math.min(1, (u - K[i][0]) / h)), s2 = s * s, s3 = s2 * s;
       return (2 * s3 - 3 * s2 + 1) * K[i][1] + (s3 - 2 * s2 + s) * h * m[i] + (-2 * s3 + 3 * s2) * K[i + 1][1] + (s3 - s2) * h * m[i + 1];
     };
-    // the drawing is one continuous take at 30 fps, so the frame simply follows the clock of the push.
-    // While the page is still loading at the full stop he keeps straining (the full-effort frames, back and forth).
+    // like the reference, the character only moves while the panel moves: when the panel stops, he freezes in his pose
+    // (and stays frozen there if the page is still loading), then picks up again. His frame is a running total of the
+    // panel's speed (capped, so the shoves don't race), scaled so the last frame lands at the end of the push.
     const T = K[n - 1][0], NF = frames.length, PU = { u: 0 };
-    let cur = 0, waiting = false, wt = 0;
+    const STEP = .01, CUM = [0];
+    for (let u = STEP; u <= T + STEP / 2; u += STEP) {
+      const v = Math.abs(at(u) - at(u - STEP)) / STEP;                           // panel speed, % of the screen per second
+      CUM.push(CUM[CUM.length - 1] + Math.min(1.4, v / 40) * STEP);
+    }
+    const frameAt = u => { const i = Math.max(0, Math.min(CUM.length - 1, Math.round(u / STEP))); return Math.min(NF - 1, Math.floor(CUM[i] / CUM[CUM.length - 1] * (NF - 1))); };
+    let cur = 0;
     // a frame that hasn't arrived yet is skipped (the previous one stays), so a slow connection never shows a blank
     const show = i => { if (i === cur || !frames[i].complete) return; frames[cur].classList.remove('on'); frames[i].classList.add('on'); cur = i; };
-    const STUCK = [45, 80];
-    const walk = (_, dtMs) => {
-      if (!waiting) { show(Math.min(NF - 1, Math.floor(PU.u * 30))); return; }
-      wt += Math.min(dtMs, 50) / 1000 * 30; const span = STUCK[1] - STUCK[0], k = Math.floor(wt) % (span * 2);
-      show(STUCK[0] + (k < span ? k : span * 2 - k));
-    };
+    const walk = () => show(frameAt(PU.u));
     gsap.ticker.add(walk);
     const tl = gsap.timeline({ onComplete: () => { gsap.ticker.remove(walk); finishLoader(); } });
     const run = (from, to) => tl.fromTo(PU, { u: from }, { u: to, duration: to - from, ease: 'none', immediateRender: false, onUpdate: () => { L.x = at(PU.u); placeLoader(); } });
     run(0, 2);
-    tl.add(() => { if (!isLoaded) { waiting = true; tl.pause(); loaded.then(() => { waiting = false; tl.play(); }); } });   // the full stop waits for the page
+    tl.add(() => { if (!isLoaded) { tl.pause(); loaded.then(() => tl.play()); } });   // the full stop waits for the page (he stays frozen)
     run(2, T);
   }
 
