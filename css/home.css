@@ -76,7 +76,7 @@ main{position:relative;z-index:1}
 .card-ui.pink small{color:rgba(0,0,0,.6)}
 .card-ui.light{background:#FAFAF7;color:#292B2E;border-color:#ECECEF}
 .card-ui.light small{color:#8a8c90}
-.device{position:relative;aspect-ratio:9/19.3;border-radius:44px;padding:9px;background:#050505;box-shadow:0 0 0 1px #2c262b,0 0 0 8px #141114,0 60px 140px rgba(0,0,0,.6)}
+.device{position:relative;aspect-ratio:9/19.3;border-radius:46px;padding:10px;background:linear-gradient(145deg,#2b292e,#0c0b0d 40%,#1c1b1f);box-shadow:0 0 0 1.5px #3b3840,inset 0 0 0 1px rgba(255,255,255,.06),0 60px 140px rgba(0,0,0,.6)}
 .device .scr{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#fff}
 .device .scr img,.device .scr video{position:absolute;left:0;top:0;width:100%}
 .device .scr video{height:100%;object-fit:cover}
@@ -86,7 +86,13 @@ main{position:relative;z-index:1}
 
 /* scene: holafly next */
 .s-next .device{height:min(76vh,700px)}
-.s-next .scr .before{z-index:2}
+.s-next .device{aspect-ratio:410/864}
+.s-next .scr .before{z-index:4;height:100%;object-fit:cover;object-position:top}
+.s-next .nx-run{position:absolute;inset:0;overflow:hidden;z-index:1}
+.s-next .scr .nx-tall{position:absolute;left:0;top:0;width:100%;will-change:transform}
+.s-next .scr .nx-bar{z-index:2;opacity:0}
+.s-next .scr .nx-dock{top:auto;bottom:0;z-index:3}
+.s-next .nx-wipe{position:absolute;top:0;bottom:0;left:0;width:2px;z-index:5;background:var(--pink);box-shadow:0 0 18px 2px rgba(255,79,154,.7);opacity:0}
 /* scene: get ready */
 .s-ready .map{position:absolute;left:50%;top:46%;width:min(1100px,92vw);transform:translate(-50%,-50%);z-index:1}
 .s-ready .map img{width:100%;opacity:.22;filter:invert(1)}

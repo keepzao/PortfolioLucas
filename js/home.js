@@ -142,9 +142,17 @@
   // 01 · Holafly Next: today wipes into Next, then the new app scrolls inside the phone
   scene('s1', 0, (tl, s) => {
     if (!tl) return;
-    const before = $('.before', s), after = $('.after', s), scr = $('.scr', s);
-    tl.fromTo(before, { clipPath: 'inset(0 0% 0 0)' }, { clipPath: 'inset(0 100% 0 0)', duration: .6, ease: 'power2.inOut' }, 'mid')
-      .to(after, { y: () => -(after.offsetHeight - scr.offsetHeight), duration: 1.2, ease: 'none' }, 'mid+=.5');
+    const before = $('.before', s), tall = $('.nx-tall', s), bar = $('.nx-bar', s), wipe = $('.nx-wipe', s), scr = $('.scr', s);
+    const lang = (window.I18N && I18N.lang) || 'en';
+    $$('img[data-en]', s).forEach(im => { if (im.dataset[lang]) im.src = im.dataset[lang]; });
+    // how far the Next home scrolls: down to the destinations, never past the end
+    const travel = () => -Math.max(0, Math.min(tall.offsetHeight - scr.offsetHeight, tall.offsetHeight * .62));
+    tl.fromTo(before, { clipPath: 'inset(0 0% 0 0)' }, { clipPath: 'inset(0 0 0 100%)', duration: .6, ease: 'power2.inOut' }, 'mid')
+      .fromTo(wipe, { left: '0%', opacity: 1 }, { left: '100%', duration: .6, ease: 'power2.inOut' }, 'mid')
+      .to(wipe, { opacity: 0, duration: .1 }, 'mid+=.55')
+      .fromTo(tall, { scale: 1.06, transformOrigin: '50% 0%' }, { scale: 1, duration: .6, ease: 'power3.out' }, 'mid+=.1')
+      .to(tall, { y: travel, duration: 1.3, ease: 'power1.inOut' }, 'mid+=.7')
+      .to(bar, { opacity: 1, duration: .12, ease: 'none' }, 'mid+=.82');
   });
 
   // 02 · Get Ready: the route draws, the plane flies, the checklist ticks itself

@@ -40,6 +40,14 @@
   if (!['en', 'pt', 'es'].includes(lang)) lang = 'en';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const app = new window.HR.App(document.querySelector('.app-root'), { concept: 'next', state: q.get('state') || 'trip-active', lang, reduced });
+  // ?shot=tall: the whole home in one tall picture (no tab bar), for the portfolio home animation
+  if (q.get('shot') === 'tall') setTimeout(() => {
+    const sc = document.querySelector('.hr-scroll'), H = sc.scrollHeight;
+    const st = document.createElement('style');
+    st.textContent = `html,body,.device,.device .scr{height:${H}px!important}.nx-dock{display:none!important}.hr-scroll{overflow:visible!important}`;
+    document.head.appendChild(st); window.dispatchEvent(new Event('scroll')); sc.dispatchEvent(new Event('scroll'));
+    document.title = 'H=' + H;
+  }, 1200);
   // the case page switches states from outside the phone
   addEventListener('message', e => {
     if (e.origin !== location.origin || !e.data || !e.data.hfState) return;
