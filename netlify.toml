@@ -1,0 +1,17 @@
+# Netlify config for lucasreis.net
+# Publish this folder as is (no build step). Edge functions live in netlify/edge-functions/.
+[build]
+  publish = "."
+  edge_functions = "netlify/edge-functions"
+
+# the password screen is only ever served through the edge function
+[[headers]]
+  for = "/_gate/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+    Cache-Control = "no-store"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"

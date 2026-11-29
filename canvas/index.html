@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Lucas Reis — Canvas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@1,9..144,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E9E8E4; --dot:#C9C7C1; --paper:#FFFFFF; --ink:#141414; --ink-2:#6B6A66; --ink-3:#A3A19B; --line:#DAD8D2;
+  --sel:#2F5BFF; --agent:#FF4F1F; --mint:#3DDC97;
+  --sans:"Inter Tight",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace; --serif:"Fraunces",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.mono{font-family:var(--mono);font-size:11px;color:var(--ink-2)}
+
+#viewport{position:fixed;inset:0;cursor:grab;touch-action:none;background-color:var(--bg);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.3px)}
+#viewport.drag{cursor:grabbing}
+#world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+
+/* frames */
+.frame{position:absolute;background:var(--paper);border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 12px 40px rgba(0,0,0,.06);overflow:visible}
+.frame > .lbl{position:absolute;left:0;bottom:100%;padding-bottom:8px;font-family:var(--mono);font-size:12px;color:var(--ink-2);white-space:nowrap;cursor:pointer;transform-origin:0 100%}
+.frame > .lbl:hover{color:var(--sel)}
+.frame.sel{outline:2px solid var(--sel);outline-offset:0}
+.frame.sel > .lbl{color:var(--sel)}
+.frame .in{position:absolute;inset:0;overflow:hidden;border-radius:4px;padding:56px}
+.frame h1,.frame h2{font-weight:500;letter-spacing:-.04em;line-height:.95}
+.frame h2{font-size:64px}
+.frame h2 em,.frame h1 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em}
+.frame p.lead{font-size:20px;line-height:1.45;color:var(--ink-2);max-width:40ch;margin-top:20px}
+.tagrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.tagrow span{font-family:var(--mono);font-size:11px;padding:5px 10px;border-radius:99px;border:1px solid var(--line);color:var(--ink-2)}
+.stat b{display:block;font-size:56px;font-weight:500;letter-spacing:-.05em;line-height:1}
+.stat span{display:block;margin-top:8px;font-size:14px;color:var(--ink-2);line-height:1.35}
+.img{border-radius:10px;overflow:hidden;background:#eee}
+.img img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* intro */
+#f-intro .in{display:flex;flex-direction:column;justify-content:space-between;background:var(--ink);color:#F3F2EE}
+#f-intro h1{font-size:104px;letter-spacing:-.055em}
+#f-intro h1 em{color:var(--mint)}
+#f-intro .meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:#9a9893}
+#f-intro .hint{font-family:var(--mono);font-size:12px;color:#d7d5cf;display:flex;gap:18px;flex-wrap:wrap}
+#f-intro .hint kbd{font-family:var(--mono);border:1px solid #44433f;border-radius:4px;padding:1px 6px;margin-right:6px;color:#F3F2EE}
+
+/* before/after */
+.ba{position:relative;overflow:hidden;border-radius:12px;background:#f3f3f3;user-select:none}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:top;display:block;pointer-events:none}
+.ba .after{clip-path:inset(0 0 0 50%)}
+.ba .handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--sel);cursor:ew-resize}
+.ba .handle::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:var(--sel);color:#fff;display:grid;place-items:center;font-size:16px}
+.ba .t{position:absolute;top:10px;font-family:var(--mono);font-size:10px;padding:3px 8px;border-radius:99px;background:rgba(255,255,255,.9)}
+
+/* phones strip */
+.strip{display:flex;gap:22px;margin-top:36px}
+.strip figure{flex:1}
+.strip .ph{aspect-ratio:384/816;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.strip .ph img{width:100%;height:100%;object-fit:cover}
+.strip figcaption{margin-top:12px;font-family:var(--mono);font-size:11px;color:var(--ink-2);line-height:1.4}
+.strip figcaption b{display:block;color:var(--ink);font-family:var(--sans);font-size:15px;font-weight:500;margin-bottom:2px}
+
+/* ai lab */
+.agents{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.agents article{border:1px solid var(--line);border-radius:14px;padding:20px;min-height:210px;display:flex;flex-direction:column;gap:10px}
+.agents h3{font-size:22px;font-weight:500;letter-spacing:-.02em}
+.agents p{font-size:14px;line-height:1.45;color:var(--ink-2)}
+.agents .m{margin-top:auto;font-family:var(--mono);font-size:12px;color:var(--ink)}
+.agents .m b{font-family:var(--sans);font-size:30px;font-weight:500;letter-spacing:-.04em;margin-right:6px}
+
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(5,1fr);margin-top:40px;border-top:2px solid var(--ink)}
+.tl div{padding:18px 24px 0 0;position:relative}
+.tl div::before{content:"";position:absolute;left:0;top:-7px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.tl div:last-child::before{background:var(--mint)}
+.tl b{display:block;font-size:40px;font-weight:500;letter-spacing:-.04em;margin:6px 0}
+.tl p{font-size:15px;color:var(--ink-2);line-height:1.45;max-width:30ch}
+
+/* sticky comment */
+.pin{position:absolute;display:flex;gap:10px;align-items:flex-start;pointer-events:none}
+.pin i{flex:none;width:28px;height:28px;border-radius:50% 50% 50% 4px;background:var(--agent);color:#fff;font-style:normal;font-family:var(--mono);font-size:11px;display:grid;place-items:center}
+.pin div{background:var(--paper);border-radius:10px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.12);font-size:13px;line-height:1.4;max-width:240px}
+.pin div small{display:block;font-family:var(--mono);font-size:10px;color:var(--agent);margin-bottom:3px}
+
+/* cursors (screen space) */
+.cur{position:fixed;left:0;top:0;z-index:20;pointer-events:none;display:flex;align-items:flex-start;gap:2px;will-change:transform}
+.cur svg{width:18px;height:18px}
+.cur span{margin-top:14px;font-family:var(--mono);font-size:11px;color:#fff;padding:3px 7px;border-radius:4px;white-space:nowrap}
+
+/* chrome */
+.ui{position:fixed;z-index:30}
+.top{left:12px;right:12px;top:12px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.top > *{pointer-events:auto}
+.pill{display:flex;align-items:center;gap:10px;background:var(--paper);border-radius:12px;padding:8px 12px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 20px rgba(0,0,0,.08)}
+.pill .logo{width:22px;height:22px;border-radius:6px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:600}
+.pill b{font-weight:500;font-size:14px}
+.pill .nav{display:flex;gap:2px;margin-left:10px}
+.pill b,.tools button{white-space:nowrap}
+.pill a{font-family:var(--mono);font-size:11px;color:var(--ink-2);text-decoration:none;padding:4px 6px;border-radius:6px}
+.pill a:hover{background:#f1f0ec;color:var(--ink)}
+.avatars{display:flex}
+.avatars span{width:26px;height:26px;border-radius:50%;border:2px solid var(--paper);margin-left:-6px;display:grid;place-items:center;font-size:10px;color:#fff;font-family:var(--mono)}
+
+.layers{left:12px;top:70px;width:220px;background:var(--paper);border-radius:12px;padding:10px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 20px rgba(0,0,0,.08)}
+.layers h6{font-family:var(--mono);font-size:10px;font-weight:500;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;padding:6px 8px}
+.layers button{display:flex;width:100%;gap:10px;align-items:center;background:none;border:0;text-align:left;padding:7px 8px;border-radius:7px;font-family:var(--sans);font-size:13px;color:var(--ink);cursor:pointer}
+.layers button:hover{background:#f1f0ec}
+.layers button.on{background:#E8EDFF;color:var(--sel)}
+.layers button kbd{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--ink-3)}
+.layers button svg{width:12px;height:12px;flex:none;opacity:.5}
+
+.tools{left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:4px;align-items:center;background:var(--ink);color:#fff;border-radius:12px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.tools button{background:none;border:0;color:#fff;height:34px;min-width:34px;padding:0 10px;border-radius:8px;font-family:var(--mono);font-size:12px;cursor:pointer}
+.tools button:hover{background:#2a2a2a}
+.tools .z{min-width:56px;text-align:center;font-family:var(--mono);font-size:12px;color:#bbb}
+.tools .sep{width:1px;height:20px;background:#333;margin:0 4px}
+
+.mini{right:12px;bottom:16px;width:200px;height:140px;background:var(--paper);border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 20px rgba(0,0,0,.08);overflow:hidden;cursor:pointer}
+.mini canvas{width:100%;height:100%;display:block}
+
+/* list view */
+#list{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;padding:90px 16px 120px;display:none}
+#list.on{display:block}
+#list .wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+#list article{background:var(--paper);border-radius:14px;padding:24px;cursor:pointer}
+#list article h3{font-size:28px;font-weight:500;letter-spacing:-.03em;margin:6px 0}
+#list article p{color:var(--ink-2);line-height:1.5}
+
+@media (max-width:860px){
+  .layers,.mini,.pill .nav,.pill .mono{display:none}
+  .tools{bottom:12px}
+  .tools .z,#zIn,#zOut,.tools .sep:first-of-type{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="viewport"><div id="world">
+
+  <!-- INTRO -->
+  <section class="frame" id="f-intro" data-name="00 · Hello" style="left:0;top:0;width:1100px;height:660px">
+    <span class="lbl">00 · Hello</span>
+    <div class="in">
+      <div class="meta"><span>Lucas Reis</span><span>São Paulo · 2026</span></div>
+      <div>
+        <h1>I design systems,<br>and the <em>agents</em><br>that run them.</h1>
+        <p class="lead" style="color:#a9a7a1">Lead Product Designer &amp; AI Product Engineer. 14+ years across XP, Nubank, Holafly, Santander, Inter and PAN.</p>
+      </div>
+      <div class="hint"><span><kbd>drag</kbd>explore</span><span><kbd>scroll</kbd>zoom</span><span><kbd>1–8</kbd>jump to a frame</span><span><kbd>0</kbd>see everything</span></div>
+    </div>
+  </section>
+
+  <!-- HOLAFLY -->
+  <section class="frame" id="f-holafly" data-name="01 · Holafly" style="left:1260px;top:-260px;width:1300px;height:900px">
+    <span class="lbl">01 · Holafly — Innovation Lab</span>
+    <div class="in" style="display:grid;grid-template-columns:1fr 1fr;gap:48px">
+      <div style="display:flex;flex-direction:column">
+        <span class="mono">2026 · Innovation Lab</span>
+        <h2 style="margin-top:14px">Ship an idea<br>a <em>week.</em></h2>
+        <p class="lead">An in-house product studio: the live app, a lab of testable ideas, a review hub and AI tools that keep the team moving.</p>
+        <div class="tagrow"><span>Research</span><span>Prototyping</span><span>Art direction</span><span>Volare DS</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:auto">
+          <div class="stat"><b>68.5%</b><span>would use Get Ready<br>(n = 1,114)</span></div>
+          <div class="stat"><b>61%</b><span>of eSIM support contacts were install issues</span></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <span class="mono">Holafly Next · drag to compare</span>
+        <div class="ba" id="ba" style="height:300px">
+          <img src="../assets/holafly-before-top.png" alt="Current Holafly home">
+          <img class="after" src="../assets/holafly-next-top.png" alt="Holafly Next home">
+          <span class="t" style="left:10px">Current</span><span class="t" style="right:10px">Next</span>
+          <div class="handle"></div>
+        </div>
+        <div class="img" style="flex:1"><img src="../assets/holafly-always-on.png" alt=""></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUBANK -->
+  <section class="frame" id="f-nubank" data-name="02 · Nubank Travel" style="left:1260px;top:780px;width:1300px;height:920px">
+    <span class="lbl">02 · Nubank — Travel for Ultravioleta</span>
+    <div class="in">
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:40px">
+        <div><span class="mono">Nu Viagens revamp · Affluent BU</span><h2 style="margin-top:14px">A trip that <em>pays you back.</em></h2></div>
+        <p class="lead" style="margin:0;max-width:34ch">From booking tool to trip command centre: one place that watches prices, moves your cashback and protects your plans.</p>
+      </div>
+      <div class="strip">
+        <figure><div class="ph"><img src="../assets/nubank-1.jpg" alt=""></div><figcaption><b>My Trip</b>Your next trip, at the centre</figcaption></figure>
+        <figure><div class="ph"><img src="../assets/nubank-5.jpg" alt=""></div><figcaption><b>Price forecast</b>Likely to drop</figcaption></figure>
+        <figure><div class="ph"><img src="../assets/nubank-37.jpg" alt=""></div><figcaption><b>Cashback → hotel</b>R$ 840 ready to use</figcaption></figure>
+        <figure><div class="ph"><img src="../assets/nubank-61.jpg" alt=""></div><figcaption><b>Price drop</b>Money back, unasked</figcaption></figure>
+        <figure><div class="ph"><img src="../assets/nubank-77.jpg" alt=""></div><figcaption><b>Cancel for free</b>Hold to cancel</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOMA -->
+  <section class="frame" id="f-soma" data-name="03 · Soma" style="left:-1460px;top:-260px;width:1300px;height:820px">
+    <span class="lbl">03 · Soma Design Language — XP Inc.</span>
+    <div class="in" style="display:grid;grid-template-rows:auto 1fr auto;gap:28px">
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:40px">
+        <div><span class="mono">2024 — 2026 · Staff Product Designer</span><h2 style="margin-top:14px">One foundation,<br><em>every brand.</em></h2></div>
+        <p class="lead" style="margin:0;max-width:34ch">A semantic design system that unified 13+ brands and 26 themes. We stopped defining appearance and started defining meaning.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:16px;min-height:0">
+        <div class="img"><img src="../assets/soma-34.png" alt=""></div>
+        <div class="img"><img src="../assets/soma-19.png" alt=""></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px">
+        <div class="stat"><b>−86.3%</b><span>duplicated code</span></div>
+        <div class="stat"><b>−72%</b><span>development time</span></div>
+        <div class="stat"><b>1,000→19</b><span>screens into templates</span></div>
+        <div class="stat"><b>−3.2M</b><span>lines of code</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- XP CARDS -->
+  <section class="frame" id="f-xp" data-name="04 · XP Cards" style="left:-1460px;top:740px;width:1300px;height:700px">
+    <span class="lbl">04 · XP — Cards</span>
+    <div class="in" style="display:grid;grid-template-columns:.9fr 1.1fr;gap:48px">
+      <div style="display:flex;flex-direction:column">
+        <span class="mono">2023 — 2024</span>
+        <h2 style="margin-top:14px">A home for <em>every card.</em></h2>
+        <p class="lead">A new Cards Home, virtual cards, digital wallets and self-service flows, plus a dark &amp; light token sheet for every brand.</p>
+        <div class="stat" style="margin-top:auto"><b>92%</b><span>approval in usability testing</span></div>
+      </div>
+      <div style="display:grid;grid-template-rows:1fr 1fr;gap:16px;min-height:0">
+        <div class="img"><img src="../assets/xp-cards.png" alt=""></div>
+        <div class="img"><img src="../assets/xp-darklight.png" alt=""></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI LAB -->
+  <section class="frame" id="f-ai" data-name="05 · AI Lab" style="left:0;top:820px;width:1100px;height:620px">
+    <span class="lbl">05 · AI Lab</span>
+    <div class="in">
+      <span class="mono">Agents in production, not demos</span>
+      <h2 style="margin-top:14px">Conversation is the interface.<br><em>Agents are the engine.</em></h2>
+      <div class="agents">
+        <article><span class="mono">Holafly · plugin</span><h3>Holafly Design</h3><p>15 capabilities, 7 specialist agents. Research, prototype, animate, publish.</p><div class="m"><b>33/36</b>tests passed</div></article>
+        <article><span class="mono">Holafly · plugin</span><h3>HolaFlow</h3><p>Your meeting decides, Jira updates. Every change waits for a human yes.</p><div class="m"><b>0</b>unapproved writes</div></article>
+        <article><span class="mono">XP Inc. · platform</span><h3>Product Copilot</h3><p>Multi-agent support for discovery, docs, a11y, DS and requirements.</p><div class="m"><b>6+</b>agents orchestrated</div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCHIVE -->
+  <section class="frame" id="f-archive" data-name="06 · Archive" style="left:-1460px;top:1600px;width:1300px;height:520px">
+    <span class="lbl">06 · Archive</span>
+    <div class="in" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
+      <div style="display:flex;flex-direction:column;gap:12px"><div class="img" style="height:240px"><img src="../assets/santander.jpg" alt=""></div><span class="mono">2021</span><h3 style="font-size:26px;font-weight:500;letter-spacing:-.03em">Santander Lab033</h3><p style="color:var(--ink-2);line-height:1.45">12+ innovation projects a year, research on Maze.</p></div>
+      <div style="display:flex;flex-direction:column;gap:12px"><div class="img" style="height:240px"><img src="../assets/pan.png" alt=""></div><span class="mono">2020 — 2021</span><h3 style="font-size:26px;font-weight:500;letter-spacing:-.03em">Banco PAN</h3><p style="color:var(--ink-2);line-height:1.45">Payroll lending for users new to digital.</p></div>
+      <div style="display:flex;flex-direction:column;gap:12px"><div class="img" style="height:240px"><img src="../assets/inter.png" alt=""></div><span class="mono">2021</span><h3 style="font-size:26px;font-weight:500;letter-spacing:-.03em">Inter · Orange DS</h3><p style="color:var(--ink-2);line-height:1.45">The bank's first design system, with Lottie motion.</p></div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="frame" id="f-arc" data-name="07 · Trajectory" style="left:-1460px;top:-860px;width:4020px;height:440px">
+    <span class="lbl">07 · From code, back to code</span>
+    <div class="in">
+      <span class="mono">2010 → 2026 · 14+ years</span>
+      <div class="tl">
+        <div><span class="mono">2010</span><b>Code</b><p>Programmed one of Brazil's first online Ragnarok servers. Computer Engineering at UERJ.</p></div>
+        <div><span class="mono">2013</span><b>Motion</b><p>Advertising, then motion &amp; art direction at Magalu, BTG Pactual and Neon.</p></div>
+        <div><span class="mono">2016</span><b>Product</b><p>End-to-end product design at PAN, Santander, XP, TIM and Petz.</p></div>
+        <div><span class="mono">2021</span><b>Systems</b><p>Orange DS at Inter, then Soma at XP: 13+ brands, one language.</p></div>
+        <div><span class="mono">2026</span><b>AI</b><p>Staff AI Builder at XP, Innovation Lab at Holafly, independent AI consulting.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="frame" id="f-contact" data-name="08 · Contact" style="left:0;top:1600px;width:1100px;height:520px">
+    <span class="lbl">08 · Contact</span>
+    <div class="in" style="background:var(--mint);display:flex;flex-direction:column;justify-content:space-between">
+      <span class="mono" style="color:var(--ink)">Open to lead roles &amp; AI consulting</span>
+      <h2 style="font-size:96px">Let's build the<br><em>system</em> behind<br>your next product.</h2>
+      <div style="display:flex;gap:28px;font-family:var(--mono);font-size:14px"><a href="mailto:lucasreisum@gmail.com" style="color:var(--ink)">lucasreisum@gmail.com</a><a href="https://www.linkedin.com/in/lucasxr/" target="_blank" rel="noopener" style="color:var(--ink)">LinkedIn ↗</a></div>
+    </div>
+  </section>
+
+  <!-- agent comments -->
+  <div class="pin" style="left:2400px;top:-300px"><i>AI</i><div><small>design-director</small>The before/after carries this case. Lead with it.</div></div>
+  <div class="pin" style="left:-300px;top:500px"><i>AI</i><div><small>accessibility-reviewer</small>Contrast on stats: 15.8:1 ✓</div></div>
+
+</div></div>
+
+<!-- live cursors -->
+<div class="cur" id="cur-agent"><svg viewBox="0 0 18 18"><path d="M2 1l14 7-6 2-2 6z" fill="#FF4F1F" stroke="#fff" stroke-width="1.2"/></svg><span style="background:#FF4F1F">Agent · art director</span></div>
+<div class="cur" id="cur-lucas"><svg viewBox="0 0 18 18"><path d="M2 1l14 7-6 2-2 6z" fill="#2F5BFF" stroke="#fff" stroke-width="1.2"/></svg><span style="background:#2F5BFF">Lucas</span></div>
+
+<!-- chrome -->
+<div class="ui top">
+  <div class="pill"><span class="logo">LR</span><b>Lucas Reis</b><span class="mono">/ portfolio.fig</span>
+    <nav class="nav"><a href="../" style="color:var(--sel)">← Scroll view</a><a href="#" data-go="1">Work</a><a href="#" data-go="5">AI Lab</a><a href="#" data-go="7">About</a><a href="#" data-go="8">Contact</a></nav></div>
+  <div class="pill"><div class="avatars"><span style="background:#2F5BFF">LR</span><span style="background:#FF4F1F">AI</span><span style="background:#141414">+6</span></div></div>
+</div>
+
+<div class="ui layers" id="layers"><h6>Frames</h6></div>
+
+<div class="ui tools">
+  <button id="zOut" aria-label="Zoom out">−</button><span class="z" id="zPct">100%</span><button id="zIn" aria-label="Zoom in">+</button>
+  <span class="sep"></span><button id="fit">Fit all</button><button id="prev" aria-label="Previous frame">←</button><button id="next" aria-label="Next frame">→</button>
+  <span class="sep"></span><button id="listBtn">List view</button>
+</div>
+
+<div class="ui mini" id="mini"><canvas id="miniC" width="400" height="280"></canvas></div>
+
+<div id="list"><div class="wrap" id="listWrap"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const vp = document.getElementById('viewport'), world = document.getElementById('world');
+  const frames = [...document.querySelectorAll('.frame')];
+  const S = { x: 0, y: 0, z: 1 };
+  const MIN = .06, MAX = 2.5;
+
+  const box = f => ({ x: f.offsetLeft, y: f.offsetTop, w: f.offsetWidth, h: f.offsetHeight });
+  const bounds = () => {
+    let a = 1e9, b = 1e9, c = -1e9, d = -1e9;
+    frames.forEach(f => { const r = box(f); a = Math.min(a, r.x); b = Math.min(b, r.y - 40); c = Math.max(c, r.x + r.w); d = Math.max(d, r.y + r.h); });
+    return { x: a, y: b, w: c - a, h: d - b };
+  };
+
+  const apply = () => {
+    world.style.transform = `translate(${S.x}px,${S.y}px) scale(${S.z})`;
+    const g = 24 * S.z; vp.style.backgroundSize = `${g}px ${g}px`; vp.style.backgroundPosition = `${S.x}px ${S.y}px`;
+    document.getElementById('zPct').textContent = Math.round(S.z * 100) + '%';
+    // keep labels readable when zoomed out
+    const ls = Math.min(Math.max(1 / S.z, 1), 4);
+    frames.forEach(f => f.querySelector('.lbl').style.transform = `scale(${ls})`);
+    drawMini();
+  };
+
+  const viewFor = (r, pad = 80) => {
+    const ui = innerWidth > 860 ? { l: 250, t: 70, b: 80 } : { l: 0, t: 60, b: 70 };
+    const W = innerWidth - ui.l - pad * 2, H = innerHeight - ui.t - ui.b - pad * 2;
+    const z = Math.min(W / r.w, H / r.h, MAX);
+    return { z, x: ui.l + pad + (W - r.w * z) / 2 - r.x * z, y: ui.t + pad + (H - r.h * z) / 2 - r.y * z };
+  };
+  const goTo = (r, d = 1.1, pad) => {
+    const t = viewFor(r, pad);
+    gsap.killTweensOf(S);
+    if (reduce) { Object.assign(S, t); apply(); return; }
+    // fly: zoom out a little on long trips, then in
+    gsap.to(S, { ...t, duration: d, ease: 'power3.inOut', onUpdate: apply });
+  };
+
+  let current = 0;
+  const select = i => {
+    current = (i + frames.length) % frames.length;
+    frames.forEach((f, k) => f.classList.toggle('sel', k === current));
+    layerBtns.forEach((b, k) => b.classList.toggle('on', k === current));
+    goTo(box(frames[current]), 1.1, innerWidth > 860 ? 60 : 16);
+  };
+
+  /* layers panel + list */
+  const layers = document.getElementById('layers'), listWrap = document.getElementById('listWrap');
+  const icon = '<svg viewBox="0 0 12 12"><path d="M3 0v12M9 0v12M0 3h12M0 9h12" stroke="currentColor" fill="none"/></svg>';
+  const layerBtns = frames.map((f, i) => {
+    const b = document.createElement('button');
+    b.innerHTML = `${icon}${f.dataset.name.replace(/^\d+ · /, '')}<kbd>${i}</kbd>`;
+    b.onclick = () => select(i); layers.appendChild(b);
+    const a = document.createElement('article');
+    const h = f.querySelector('h1,h2');
+    a.innerHTML = `<span class="mono">${f.dataset.name}</span><h3>${h ? h.textContent : ''}</h3><p>${(f.querySelector('.lead') || {}).textContent || ''}</p>`;
+    a.onclick = () => { toggleList(false); select(i); };
+    listWrap.appendChild(a);
+    return b;
+  });
+  frames.forEach((f, i) => f.querySelector('.lbl').addEventListener('click', e => { e.stopPropagation(); select(i); }));
+  document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); select(+a.dataset.go); }));
+
+  /* pan + zoom input */
+  const pts = new Map(); let last = null, pinch0 = null, moved = 0;
+  vp.addEventListener('pointerdown', e => {
+    if (e.target.closest('.ba')) return;
+    vp.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    gsap.killTweensOf(S); vp.classList.add('drag'); moved = 0;
+    if (pts.size === 1) last = { x: e.clientX, y: e.clientY };
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch0 = { d: Math.hypot(a.x - b.x, a.y - b.y), z: S.z, cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2, sx: S.x, sy: S.y }; }
+  });
+  vp.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId)) return;
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 2 && pinch0) {
+      const [a, b] = [...pts.values()];
+      const z = Math.min(MAX, Math.max(MIN, pinch0.z * Math.hypot(a.x - b.x, a.y - b.y) / pinch0.d));
+      const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
+      S.x = cx - (pinch0.cx - pinch0.sx) * (z / pinch0.z); S.y = cy - (pinch0.cy - pinch0.sy) * (z / pinch0.z); S.z = z; apply();
+    } else if (last) {
+      S.x += e.clientX - last.x; S.y += e.clientY - last.y; moved += Math.abs(e.clientX - last.x) + Math.abs(e.clientY - last.y);
+      last = { x: e.clientX, y: e.clientY }; apply();
+    }
+  });
+  const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch0 = null; if (!pts.size) { last = null; vp.classList.remove('drag'); } };
+  vp.addEventListener('pointerup', up); vp.addEventListener('pointercancel', up);
+  vp.addEventListener('dblclick', e => { const f = e.target.closest('.frame'); if (f) select(frames.indexOf(f)); });
+
+  const zoomAt = (k, cx, cy) => {
+    const z = Math.min(MAX, Math.max(MIN, S.z * k));
+    S.x = cx - (cx - S.x) * (z / S.z); S.y = cy - (cy - S.y) * (z / S.z); S.z = z; apply();
+  };
+  vp.addEventListener('wheel', e => {
+    e.preventDefault(); gsap.killTweensOf(S);
+    if (e.ctrlKey || Math.abs(e.deltaY) > Math.abs(e.deltaX) && !e.shiftKey && e.deltaMode === 0 && Math.abs(e.deltaY) >= 40 || e.deltaMode === 1)
+      zoomAt(Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0015)), e.clientX, e.clientY);
+    else { S.x -= e.deltaX; S.y -= e.deltaY; apply(); }
+  }, { passive: false });
+
+  const zBtn = k => { gsap.killTweensOf(S); const o = { z: S.z }; const cx = innerWidth / 2, cy = innerHeight / 2;
+    gsap.to(o, { z: Math.min(MAX, Math.max(MIN, S.z * k)), duration: .35, ease: 'power2.out', onUpdate() { zoomAt(o.z / S.z, cx, cy); } }); };
+  document.getElementById('zIn').onclick = () => zBtn(1.4);
+  document.getElementById('zOut').onclick = () => zBtn(1 / 1.4);
+  document.getElementById('fit').onclick = () => { frames.forEach(f => f.classList.remove('sel')); layerBtns.forEach(b => b.classList.remove('on')); goTo(bounds(), 1.2, 40); };
+  document.getElementById('next').onclick = () => select(current + 1);
+  document.getElementById('prev').onclick = () => select(current - 1);
+
+  addEventListener('keydown', e => {
+    if (e.key >= '0' && e.key <= '9') { const i = +e.key; if (i < frames.length) select(i); }
+    if (e.key === 'f' || e.key === 'F') document.getElementById('fit').click();
+    if (e.key === 'ArrowRight') select(current + 1);
+    if (e.key === 'ArrowLeft') select(current - 1);
+    if (e.key === '+' || e.key === '=') zBtn(1.4);
+    if (e.key === '-') zBtn(1 / 1.4);
+  });
+
+  /* list view */
+  const list = document.getElementById('list'), listBtn = document.getElementById('listBtn');
+  const toggleList = on => { list.classList.toggle('on', on); listBtn.textContent = on ? 'Canvas' : 'List view'; };
+  listBtn.onclick = () => toggleList(!list.classList.contains('on'));
+
+  /* before/after */
+  const ba = document.getElementById('ba'), after = ba.querySelector('.after'), handle = ba.querySelector('.handle');
+  const setBA = p => { p = Math.max(0, Math.min(1, p)); after.style.clipPath = `inset(0 0 0 ${p * 100}%)`; handle.style.left = p * 100 + '%'; };
+  let baOn = false;
+  ba.addEventListener('pointerdown', e => { e.stopPropagation(); baOn = true; ba.setPointerCapture(e.pointerId); });
+  ba.addEventListener('pointermove', e => { if (!baOn) return; const r = ba.getBoundingClientRect(); setBA((e.clientX - r.left) / r.width); });
+  ba.addEventListener('pointerup', () => baOn = false);
+  if (!reduce) gsap.fromTo({ p: .5 }, { p: .5 }, { p: .25, duration: 1.4, ease: 'sine.inOut', yoyo: true, repeat: 3, delay: 3, onUpdate() { if (!baOn) setBA(this.targets()[0].p); } });
+
+  /* minimap */
+  const mc = document.getElementById('miniC'), mx = mc.getContext('2d');
+  function drawMini() {
+    const B = bounds(), k = Math.min(380 / B.w, 260 / B.h), ox = (400 - B.w * k) / 2, oy = (280 - B.h * k) / 2;
+    mx.clearRect(0, 0, 400, 280);
+    frames.forEach((f, i) => { const r = box(f); mx.fillStyle = i === current && f.classList.contains('sel') ? '#2F5BFF' : (f.id === 'f-intro' ? '#141414' : '#E2E0DA'); mx.fillRect(ox + (r.x - B.x) * k, oy + (r.y - B.y) * k, r.w * k, r.h * k); });
+    const vx = -S.x / S.z, vy = -S.y / S.z, vw = innerWidth / S.z, vh = innerHeight / S.z;
+    mx.strokeStyle = '#2F5BFF'; mx.lineWidth = 3; mx.strokeRect(ox + (vx - B.x) * k, oy + (vy - B.y) * k, vw * k, vh * k);
+    drawMini.m = { B, k, ox, oy };
+  }
+  document.getElementById('mini').addEventListener('click', e => {
+    const r = e.currentTarget.getBoundingClientRect(), { B, k, ox, oy } = drawMini.m;
+    const wx = ((e.clientX - r.left) * 2 - ox) / k + B.x, wy = ((e.clientY - r.top) * 2 - oy) / k + B.y;
+    gsap.to(S, { x: innerWidth / 2 - wx * S.z, y: innerHeight / 2 - wy * S.z, duration: .8, ease: 'power3.inOut', onUpdate: apply });
+  });
+
+  /* fake live cursors that wander between frames (world coords -> screen) */
+  const cursors = [
+    { el: document.getElementById('cur-agent'), path: [[2380, -280], [1900, 100], [2200, 400], [-600, 200], [-300, 520]], p: { x: 2380, y: -280 } },
+    { el: document.getElementById('cur-lucas'), path: [[500, 300], [1700, 1200], [-900, 900], [400, 1100], [800, 420]], p: { x: 500, y: 300 } },
+  ];
+  cursors.forEach(c => {
+    if (reduce) { c.el.style.display = 'none'; return; }
+    const tl = gsap.timeline({ repeat: -1, delay: 2 });
+    c.path.forEach(([x, y]) => tl.to(c.p, { x, y, duration: gsap.utils.random(2.2, 3.4), ease: 'sine.inOut' }).to({}, { duration: gsap.utils.random(.6, 1.4) }));
+  });
+  gsap.ticker.add(() => cursors.forEach(c => { c.el.style.transform = `translate(${S.x + c.p.x * S.z}px,${S.y + c.p.y * S.z}px)`; }));
+
+  /* intro: start zoomed out over everything, then fly into "Hello" */
+  Object.assign(S, viewFor(bounds(), 40)); apply();
+  if (!reduce) {
+    gsap.from(frames, { opacity: 0, scale: .96, duration: .8, stagger: .06, ease: 'power3.out' });
+    setTimeout(() => select(0), 1400);
+  } else select(0);
+
+  addEventListener('resize', () => apply());
+})();
+</script>
+</body>
+</html>

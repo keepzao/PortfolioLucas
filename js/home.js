@@ -1,0 +1,237 @@
+/* HOME · scroll-driven film
+   opening phrase builds with scroll → six project scenes, each made of layers from the real prototypes */
+(() => {
+  gsap.registerPlugin(MotionPathPlugin);
+  const { reduce, $, $$, lerp, M } = SITE;
+  const rnd = gsap.utils.random;
+
+  /* ---------- mouse layer: parallax on every floating layer + glow ---------- */
+  const P = { x: .5, y: .5 }, G = { x: 50, y: 60 };
+  const layers = $$('.L, .frag').map(el => ({ el, d: +el.dataset.d || 1, c: el.classList.contains('L') }));
+  // on phones, keep every floating card fully inside the screen (positions were set for wide screens)
+  const fitLayers = () => {
+    $$('.L').forEach(el => {
+      if (el.dataset.left == null) el.dataset.left = el.style.left;
+      if (innerWidth > 860) { el.style.left = el.dataset.left; return; }
+      const W = el.offsetParent ? el.offsetParent.clientWidth : innerWidth, w = el.offsetWidth, m = 10;
+      const want = parseFloat(el.dataset.left) / 100 * W;
+      el.style.left = (w + 2 * m >= W ? W / 2 : Math.min(W - m - w / 2, Math.max(m + w / 2, want))) + 'px';
+    });
+  };
+  fitLayers(); addEventListener('resize', fitLayers); addEventListener('load', fitLayers);
+  gsap.ticker.add(() => {
+    P.x = lerp(P.x, M.x / innerWidth, .07); P.y = lerp(P.y, M.y / innerHeight, .07);
+    const dx = (P.x - .5), dy = (P.y - .5);
+    layers.forEach(l => { const x = -dx * l.d * 26, y = -dy * l.d * 18; l.el.style.transform = (l.c ? 'translate(-50%,-50%) ' : '') + `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; });
+    G.x = lerp(G.x, P.x * 100, .05); G.y = lerp(G.y, P.y * 100, .05);
+    const g = $('#glow'); g.style.setProperty('--gx', G.x + '%'); g.style.setProperty('--gy', G.y + '%');
+  });
+
+  /* ---------- scroll-scrubbed videos (loaded as blobs so seeking always works) ---------- */
+  const vids = [];
+  const scrubVideo = v => {
+    const o = { v, target: 0, shown: 0 };
+    fetch(v.dataset.src).then(r => r.blob()).then(b => { v.src = URL.createObjectURL(b); }).catch(() => { v.src = v.dataset.src; });
+    vids.push(o); return o;
+  };
+  gsap.ticker.add(() => vids.forEach(o => {
+    if (!o.v.duration) return;
+    o.shown = lerp(o.shown, o.target * (o.v.duration - .05), .2);
+    if (Math.abs(o.v.currentTime - o.shown) > .03) o.v.currentTime = o.shown;
+  }));
+
+  /* =====================================================================
+     LOADING · a little Lucas pushes the night in, then the opening
+     ===================================================================== */
+  const hudEl = $('#hud'); const hud = on => gsap.to(hudEl, { autoAlpha: on ? 1 : 0, duration: .4 });
+  // shared state read by the WebGL scene (js/hero-glass.js): text lines, curve, shards
+  const HS = window.HERO_STATE = { p: 0, tint: 0, intro: 0, curve: 0, active: false };   // the 3D scene sleeps during the loader
+  // each line has two layers: .lt (intro) and .lt2 (scroll), so the two animations never fight
+  $$('.hl .lt').forEach(lt => { const w = document.createElement('span'); w.className = 'lt2'; w.style.display = 'inline-block'; while (lt.firstChild) w.appendChild(lt.firstChild); lt.appendChild(w); });
+  const lines1 = $$('#hl1 .lt'), in1 = $$('#hl1 .lt2'), in2 = $$('#hl2 .lt2');
+  gsap.set(lines1, { yPercent: 115 }); gsap.set(in2, { yPercent: 115 });
+
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  scrollTo(0, 0); SITE.lenis && SITE.lenis.stop(); document.documentElement.style.overflow = 'hidden';
+  const guy = $('#ldGuy'), panel = $('#ldPanel'), pct = $('#ldPct');
+  const frames = $$('img', guy);
+  const L = { p: 0 }, START = innerWidth <= 860 ? 50 : 38;   // panel's left edge: 38% of the screen (50% on phones, where he is bigger)
+  const placeLoader = () => {
+    const left = START + L.p * 86;                                 // at 100% he and the panel have just left the screen
+    panel.style.left = left + '%'; guy.style.left = left + '%';    // hands always on the panel
+    pct.textContent = String(Math.round(Math.min(1, L.p) * 100)).padStart(3, '0');
+  };
+  placeLoader();
+
+  const loaded = Promise.all([document.fonts.ready, new Promise(r => document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true }))]);
+  let isLoaded = false; loaded.then(() => isLoaded = true);
+  const unlock = () => { document.documentElement.style.overflow = ''; SITE.lenis && SITE.lenis.start(); ScrollTrigger.refresh(); };
+  const finishLoader = () => {
+    // the screen breaks and its pieces become the glass (WebGL); otherwise the loader simply slides up
+    if (!reduce && window.HERO_GLASS) { window.HERO_GLASS.break(() => { const l = $('#loader'); l && l.remove(); }, () => intro()).then(unlock); return; }
+    const tl = gsap.timeline({ onComplete: () => { $('#loader').remove(); unlock(); intro(); } });
+    tl.to('#loader', { yPercent: -100, duration: reduce ? 0 : .9, ease: 'expo.inOut' }, reduce ? 0 : .1);
+  };
+  if (reduce) { L.p = 1; placeLoader(); loaded.then(finishLoader); }
+  else {
+    // he walks the panel out, frame by frame (hand-drawn walk cycle), the panel moving with every step
+    const FPS = 6, RATE = .23;                     // frames per second · screen progress per second while walking
+    let t = 0, cur = 2, done = false;
+    const show = i => { if (i === cur) return; frames[cur].classList.remove('on'); frames[i].classList.add('on'); cur = i; };
+    gsap.ticker.add(function walkTick(_, dtMs) {
+      if (done) return;
+      const dt = Math.min(dtMs, 50) / 1000, target = isLoaded ? 1 : .74;
+      if (L.p < target) {                                       // walking
+        L.p = Math.min(target, L.p + dt * (isLoaded ? RATE * 1.3 : RATE)); placeLoader();
+        t += dt; show(Math.floor(t * FPS) % frames.length);
+      } else if (isLoaded) { done = true; gsap.ticker.remove(walkTick); finishLoader(); }
+      else show(2);                                             // waiting on the network: both feet planted, holding the panel
+    });
+  }
+
+  /* =====================================================================
+     OPENING · giant type, liquid-glass shards in front; a pink world rises; then night again
+     ===================================================================== */
+  const intro = () => {
+    if (reduce) { gsap.set(lines1, { yPercent: 0 }); HS.intro = 1; return; }
+    gsap.to(lines1, { yPercent: 0, duration: 1.3, stagger: .1, ease: 'expo.out' });
+    gsap.to(HS, { intro: 1, duration: 2.2, ease: 'power3.out' });
+    gsap.from('.badge', { opacity: 0, y: 30, duration: 1, delay: .5 });
+  };
+  if (!reduce) {
+    const tl = gsap.timeline({ scrollTrigger: { trigger: '#open', start: 'top top', end: '+=400%', pin: true, scrub: 1,
+      onUpdate: s => HS.active = s.progress < .995, onLeave: () => hud(true), onEnterBack: () => hud(false) } });
+    tl.fromTo(in1, { yPercent: 0 }, { yPercent: -115, duration: .5, stagger: .08, ease: 'power2.in', immediateRender: false }, 0)
+      .to(HS, { p: .4, duration: 1.1, ease: 'none' }, 0)
+      .fromTo('#curveP', { top: '100%' }, { top: '-40vh', duration: .9, ease: 'power2.inOut' }, .25)
+      .fromTo(HS, { curve: 0 }, { curve: 1, duration: .9, ease: 'power2.inOut', immediateRender: false }, .25)
+      .to(HS, { tint: 1, duration: .6 }, .55)
+      .fromTo(in2, { yPercent: 115 }, { yPercent: 0, duration: .55, stagger: .09, ease: 'power3.out', immediateRender: false }, .85)
+      .to({}, { duration: .5 })
+      .to(in2, { yPercent: -115, duration: .45, stagger: .06, ease: 'power2.in' })
+      .fromTo('#curveB', { top: '100%' }, { top: '-40vh', duration: .85, ease: 'power2.inOut' }, '<.1')
+      .to(HS, { p: 1, tint: 0, duration: .85 }, '<')
+      .to('.badge', { opacity: 0, duration: .3 }, '<');
+  }
+
+  /* =====================================================================
+     SCENES · generic enter / exit + a specific middle act
+     ===================================================================== */
+  const hudLinks = $$('#hud a');
+  const scene = (id, i, mid) => {
+    const s = $('#' + id);
+    const info = $$('.info > *', s), big = $('.big', s);
+    if (reduce) { mid && mid(null, s); return; }
+    const pre = mid ? mid.prep && mid.prep(s) : null;
+    const ins = $$('.L > .in', s).filter(el => !el.hasAttribute('data-pop'));
+    gsap.fromTo(big, { x: '35vw' }, { x: () => -(big.offsetWidth - innerWidth * .45), ease: 'none', scrollTrigger: { trigger: s, start: 'top bottom', end: 'bottom+=230% top', scrub: true, invalidateOnRefresh: true } });
+    const tl = gsap.timeline({ defaults: { ease: 'power3.out' }, scrollTrigger: { trigger: s, start: 'top top', end: '+=230%', pin: true, scrub: 1,
+      onToggle: st => hudLinks.forEach((a, k) => a.classList.toggle('on', st.isActive && k === i)) } });
+    tl.addLabel('in')
+      .from(ins, { y: (k, el) => 140 + (+el.parentElement.dataset.d || 1) * 60, opacity: 0, scale: .75, rotation: () => rnd(-10, 10), duration: .5, stagger: .06 }, 'in')
+      .from(info, { y: 40, opacity: 0, duration: .4, stagger: .06 }, 'in+=.15')
+      .addLabel('mid', '>');
+    mid && mid(tl, s);
+    tl.addLabel('out', '+=.1')
+      .to(ins, { y: (k, el) => -120 - (+el.parentElement.dataset.d || 1) * 70, opacity: 0, scale: 1.08, duration: .45, stagger: .03, ease: 'power2.in' }, 'out')
+      .to(info, { y: -30, opacity: 0, duration: .3 }, 'out');
+    return tl;
+  };
+  const pop = (...els) => els.forEach(e => e.setAttribute('data-pop', ''));
+
+  // 01 · Holafly Next: today wipes into Next, then the new app scrolls inside the phone
+  scene('s1', 0, (tl, s) => {
+    if (!tl) return;
+    const before = $('.before', s), after = $('.after', s), scr = $('.scr', s);
+    tl.fromTo(before, { clipPath: 'inset(0 0% 0 0)' }, { clipPath: 'inset(0 100% 0 0)', duration: .6, ease: 'power2.inOut' }, 'mid')
+      .to(after, { y: () => -(after.offsetHeight - scr.offsetHeight), duration: 1.2, ease: 'none' }, 'mid+=.5');
+  });
+
+  // 02 · Get Ready: the route draws, the plane flies, the checklist ticks itself
+  pop($('#readyPill'));
+  gsap.set('#readyPill', { scale: 0, opacity: 0 });
+  const plane = gsap.to('#readyPlane', { motionPath: { path: '#readyRoute', align: '#readyRoute', alignOrigin: [.5, .5], autoRotate: true }, ease: 'none', paused: true });
+  plane.progress(0);
+  scene('s2', 1, (tl, s) => {
+    const its = $$('.it', s), n = $('#chkN', s);
+    if (!tl) { its.forEach(i => i.classList.add('done')); gsap.set('#readyPill', { scale: 1, opacity: 1 }); plane.progress(1); return; }
+    const o = { p: 0 };
+    tl.to('#readyRoute', { strokeDashoffset: 0, duration: 1.1, ease: 'none' }, 'mid')
+      .to(o, { p: 1, duration: 1.1, ease: 'none', onUpdate: () => { plane.progress(o.p); const k = Math.min(4, Math.floor(o.p * 4.4)); its.forEach((it, j) => it.classList.toggle('done', j < k)); n.textContent = `${k}/4`; } }, 'mid')
+      .to('#readyPill', { scale: 1, opacity: 1, duration: .3, ease: 'back.out(2.5)' }, '>-.05');
+  });
+
+  // 03 · Agents: the card moves to Validation, a new one is created, APPROVED
+  const k45 = document.createElement('div'); k45.className = 'kc new'; k45.innerHTML = '<small>LAB-45</small>Run Travel Kit test · Mariana'; $('#s3 [data-c="todo"]').appendChild(k45);
+  pop($('#stamp')); gsap.set('#stamp', { opacity: 0 }); gsap.set(k45, { opacity: 0, scale: .6 });
+  scene('s3', 2, (tl, s) => {
+    if (!tl) return;
+    const k31 = $('#kc31', s), valid = $('[data-c="valid"]', s), first = valid.querySelector('.kc');
+    tl.to(k31, { x: () => valid.offsetLeft - k31.parentElement.offsetLeft, y: () => (first.offsetTop + first.offsetHeight + 8) - k31.offsetTop, rotation: 3, duration: .6, ease: 'power3.inOut' }, 'mid+=.1')
+      .to(k31, { rotation: 0, duration: .15 })
+      .to(k45, { opacity: 1, scale: 1, duration: .3, ease: 'back.out(2)' }, '+=.05')
+      .fromTo('#stamp', { scale: 3, opacity: 0, rotation: -30 }, { scale: 1, opacity: 1, rotation: -8, duration: .3, ease: 'power4.in' }, '+=.05')
+      .to({}, { duration: .3 });
+  });
+
+  // 04 · Nu Travel: the real prototype plays with scroll; price line draws; numbers and coins pop
+  const nuV = scrubVideo($('#nuVid'));
+  const NU_A = 20 / 88.8, NU_B = 25.5 / 88.8;   // only a thin slice of the film follows the scroll: 0:20 → 0:25.5 (good time to buy)
+  const pts = []; for (let i = 0; i <= 60; i++) { const t = i / 60; pts.push([t * 1000, 80 + Math.sin(i * .5) * 18 + Math.sin(i * .17) * 26 + t * t * 160]); }
+  $('#nuLine').setAttribute('d', pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' '));
+  const NL = $('#nuLine').getTotalLength(); gsap.set('#nuLine', { strokeDasharray: NL, strokeDashoffset: NL });
+  const nuPops = ['#nuA', '#nuB', '#nuC', '#nuD'].map(q => $(q)); pop(...nuPops); gsap.set(nuPops, { opacity: 0, scale: .5 }); $('#nuD').parentElement.style.display = 'none';
+  const coins = (s, target) => {
+    if (reduce) return;
+    const box = s.getBoundingClientRect(), dev = $('.device', s).getBoundingClientRect(), t = target.getBoundingClientRect();
+    for (let i = 0; i < 10; i++) {
+      const c = document.createElement('i'); c.className = 'coin'; s.appendChild(c);
+      const sx = dev.left - box.left + dev.width / 2, sy = dev.top - box.top + dev.height * .4, ex = t.left - box.left + t.width / 2, ey = t.top - box.top + t.height / 2;
+      gsap.set(c, { x: sx, y: sy, scale: 0 });
+      gsap.timeline({ delay: i * .04, onComplete: () => c.remove() }).to(c, { scale: 1, duration: .12 })
+        .to(c, { duration: .8, ease: 'power2.inOut', motionPath: { path: [{ x: sx, y: sy }, { x: (sx + ex) / 2 + rnd(-60, 60), y: Math.min(sy, ey) - rnd(80, 180) }, { x: ex, y: ey }], curviness: 1.4 } }, 0)
+        .to(c, { scale: 0, duration: .15 }, '-=.1');
+    }
+  };
+  scene('s4', 3, (tl, s) => {
+    if (!tl) { gsap.set(nuPops, { opacity: 1, scale: 1 }); return; }
+    const o = { p: 0 }; let burst = 0;
+    tl.to(o, { p: 1, duration: 1.6, ease: 'none', onUpdate: () => {
+        nuV.target = NU_A + o.p * (NU_B - NU_A);
+        if (o.p > .72 && burst < 1) { burst = 1; coins(s, nuPops[2]); }
+        if (o.p < .6) burst = 0;
+      } }, 'mid')
+      .to('#nuLine', { strokeDashoffset: 0, duration: 1.6, ease: 'none' }, 'mid')
+      .to(nuPops[0], { opacity: 1, scale: 1, duration: .2, ease: 'back.out(3)' }, 'mid+=.05')
+      .to(nuPops[1], { opacity: 1, scale: 1, duration: .2, ease: 'back.out(3)' }, 'mid+=.35')
+      .to(nuPops[2], { opacity: 1, scale: 1, duration: .2, ease: 'back.out(3)' }, 'mid+=1.15')
+      .to(nuPops.slice(0, 3), { opacity: 0, y: -40, duration: .3 }, 'mid+=1.65');
+  });
+
+  // 05 · Cartão XP: the real Investback film plays with scroll
+  const xpVid = $('#xpVid'); xpVid.src = 'assets/xp-investback.mp4'; xpVid.loop = true;
+  ScrollTrigger.create({ trigger: '#s5', start: 'top bottom', end: 'bottom+=230% top', onToggle: st => st.isActive ? xpVid.play().catch(() => {}) : xpVid.pause() });
+  scene('s5', 4, (tl, s) => {
+    if (!tl) return;
+    const fr = $('.frame.vid', s);
+    tl.fromTo(fr, { rotateY: -14, rotateX: 6, transformPerspective: 1400 }, { rotateY: 10, rotateX: -4, duration: 1.4, ease: 'none' }, 'mid')
+      .fromTo($('.frame.cards', s), { y: 40, rotate: -4 }, { y: -60, rotate: 3, duration: 1.4, ease: 'none' }, 'mid');
+  });
+
+  // 06 · Soma: the semantic-driven film plays with scroll; tokens pop
+  const somaV = scrubVideo($('#somaVid'));
+  const toks = $$('#s6 .token'); pop(...toks); gsap.set(toks, { scale: 0 });
+  scene('s6', 5, tl => {
+    if (!tl) { gsap.set(toks, { scale: 1 }); return; }
+    const o = { p: 0 };
+    tl.to(o, { p: 1, duration: 1.4, ease: 'none', onUpdate: () => somaV.target = .34 + o.p * .26 }, 'mid')   // a thin slice: ~4s → ~7.5s
+      .to(toks, { scale: 1, duration: .25, stagger: .25, ease: 'back.out(3)' }, 'mid+=.1')
+      .to(toks, { scale: 0, duration: .2 }, 'mid+=1.4');
+  });
+
+  /* ---------- about: horizontal ---------- */
+  const track = $('#track');
+  if (!reduce) gsap.to(track, { x: () => -(track.scrollWidth - innerWidth), ease: 'none',
+    scrollTrigger: { trigger: '#about', start: 'top top', end: () => '+=' + (track.scrollWidth - innerWidth), pin: true, scrub: 1, invalidateOnRefresh: true } });
+  SITE.reveal('.more h3, .ref');
+})();

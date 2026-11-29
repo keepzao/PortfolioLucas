@@ -1,0 +1,89 @@
+/* Lucas Reis — base: pink & black */
+:root{
+  --black:#0B0A0B; --ink-0:#111012; --ink-1:#18161A; --line:#2A2629;
+  --pink:#FF4F9A; --pink-2:#FF8CC0; --blush:#FFD3E6; --cream:#F6EFEA;
+  --mute:#A29A9E; --mute-2:#6E676B;
+  --serif:"DM Sans",system-ui,sans-serif; --sans:"DM Sans",system-ui,sans-serif; --mono:"DM Sans",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,0,0,1);
+  --pad:clamp(16px,5vw,80px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--black);color:var(--cream);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{background:var(--black);overflow-x:hidden}
+::selection{background:var(--pink);color:var(--black)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img,video{display:block;max-width:100%}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.serif{font-family:var(--serif);font-weight:400}
+.pink{color:var(--pink)}
+em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--pink);letter-spacing:-.01em}
+
+/* grain */
+body::after{content:"";position:fixed;inset:-50%;z-index:300;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
+
+/* cursor */
+@media (hover:hover) and (pointer:fine){ html.cc, html.cc *{cursor:none !important} }
+.cur{position:fixed;left:0;top:0;z-index:400;pointer-events:none;width:14px;height:14px;border-radius:50%;background:var(--pink);mix-blend-mode:difference;transition:width .35s var(--ease),height .35s var(--ease);display:grid;place-items:center}
+.cur span{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--black);opacity:0;transition:opacity .2s;white-space:nowrap}
+.cur.big{width:86px;height:86px;mix-blend-mode:normal}
+.cur.big span{opacity:1}
+.cur.link{width:48px;height:48px}
+@media not ((hover:hover) and (pointer:fine)){ .cur{display:none} }
+
+/* top bar */
+.bar{position:fixed;inset:0 0 auto 0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:18px var(--pad);pointer-events:none;mix-blend-mode:difference;color:#fff}
+.bar > *{pointer-events:auto}
+.bar .logo{font-family:var(--serif);font-size:24px;letter-spacing:-.01em;line-height:1}
+.bar .logo i{font-style:italic}
+.bar nav{display:flex;gap:26px;align-items:center}
+.bar nav a{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;position:relative}
+.bar nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.bar nav a:hover::after,.bar nav a.on::after{transform:scaleX(1);transform-origin:left}
+.prog{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--pink);transform-origin:0 50%;transform:scaleX(0);z-index:101}
+
+/* shared bits */
+.btn-pill{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding:12px 18px;border-radius:99px;background:var(--pink);color:var(--black)}
+.btn-pill.ghost{background:transparent;color:var(--cream);border:1px solid var(--line)}
+.marquee{overflow:hidden;white-space:nowrap;border-block:1px solid var(--line);padding:18px 0}
+.marquee .track{display:inline-flex;gap:48px;font-family:var(--serif);font-size:clamp(28px,4vw,56px);will-change:transform}
+.marquee .track span{display:inline-flex;align-items:center;gap:48px}
+.marquee .track span::after{content:"✳";color:var(--pink);font-size:.6em}
+
+/* footer */
+.foot{position:relative;padding:18vh var(--pad) 40px;border-top:1px solid var(--line);overflow:hidden}
+.foot h2{font-family:var(--serif);font-weight:400;font-size:clamp(56px,11vw,190px);line-height:.86;letter-spacing:-.03em}
+.foot h2 em{color:var(--pink)}
+.foot .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px;margin-top:70px}
+.foot .row a{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);transition:color .2s}
+.foot .row a:hover{color:var(--pink)}
+.mag{display:inline-block}
+
+/* next-case link at end of case pages */
+.next{display:block;padding:14vh var(--pad);border-top:1px solid var(--line);position:relative;overflow:hidden}
+.next .mono{display:block;margin-bottom:16px}
+.next b{font-family:var(--serif);font-weight:400;font-size:clamp(56px,10vw,170px);line-height:.9;letter-spacing:-.03em;display:inline-block;transition:transform .6s var(--ease),color .3s}
+.next:hover b{transform:translateX(24px);color:var(--pink)}
+
+@media (max-width:760px){ .bar nav a:not(.keep){display:none} }
+@media (prefers-reduced-motion:reduce){ body::after{animation:none} }
+
+/* ---------- type: DM Sans everywhere ---------- */
+html{font-optical-sizing:auto}
+.mono{font-weight:500;letter-spacing:.08em}
+em{font-weight:inherit}
+.c-hero h1,.c-sec h2,.foot h2,.next b,.cs-step h3,.chap .c h3,.manifesto h2,.work-head h3,.about-head h3,.era b,.principles b,.q h4,.shift b,.benefits b{font-weight:500;letter-spacing:-.045em}
+.c-hero h1{letter-spacing:-.06em;font-weight:600}
+.stat-row b,.num b,.facts b,.meter b,.era .yr{letter-spacing:-.05em}
+.note q,.asks button,.ideas span{letter-spacing:-.02em}
+
+/* ---------- language switcher ---------- */
+.bar .lang{display:inline-flex;gap:2px;margin-left:6px;padding:3px;border-radius:99px;border:1px solid currentColor}
+.bar .lang button{font:600 10px/1 var(--sans);letter-spacing:.08em;padding:5px 7px;border-radius:99px;color:inherit;opacity:.55;cursor:pointer}
+.bar .lang button.on{opacity:1;background:currentColor}
+.bar .lang button.on{color:inherit}
+.bar .lang button.on{-webkit-text-fill-color:#000;mix-blend-mode:normal}
+@media (max-width:760px){ .bar nav .lang{display:inline-flex} }

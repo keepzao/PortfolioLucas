@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nubank — Lucas Reis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css?v=6">
+<link rel="stylesheet" href="css/case.css?v=4">
+<style>
+:root{--nu:#820AD1;--nu-2:#B57BFF}
+.c-hero h1 em{color:var(--nu-2)}
+/* ---------- video story ---------- */
+.trip{position:relative;height:100vh;overflow:hidden;border-top:1px solid var(--line);background:radial-gradient(circle at 50% 55%,rgba(130,10,209,.28) 0,rgba(130,10,209,0) 55%),var(--black)}
+.phone{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);height:min(80vh,720px);aspect-ratio:384/816;border-radius:clamp(28px,4.4vh,46px);padding:10px;background:#050505;box-shadow:0 0 0 1px #2c262b,0 0 0 9px #141114,0 50px 120px rgba(130,10,209,.35);z-index:2}
+.phone video{width:100%;height:100%;object-fit:cover;border-radius:clamp(20px,3.4vh,36px);background:#000}
+.chap{position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);width:min(340px,28vw);z-index:3}
+.chap .c{position:absolute;left:0;top:0;width:100%;opacity:0}
+.chap .c .mono{display:block;margin-bottom:14px;color:var(--nu-2)}
+.chap .c h3{font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.4vw,58px);line-height:.95}
+.chap .c p{margin-top:14px;color:var(--mute);line-height:1.6}
+.num{position:absolute;right:var(--pad);top:50%;transform:translateY(-50%);text-align:right;z-index:3}
+.num .lbl{display:block;margin-bottom:8px}
+.num b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(56px,7vw,124px);line-height:.85;color:var(--cream)}
+.num b.good{color:#3DDC97}
+.num b.nu{color:var(--nu-2)}
+.tline{position:absolute;left:50%;bottom:4.5vh;transform:translateX(-50%);display:flex;gap:4px;z-index:3;width:min(560px,80vw)}
+.tline button{flex:1;height:22px;position:relative}
+.tline button::before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;border-radius:2px;background:var(--line)}
+.tline button i{position:absolute;left:0;top:9px;height:3px;border-radius:2px;background:var(--nu-2);width:0}
+.tline button span{position:absolute;left:0;top:-18px;font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute-2);white-space:nowrap;opacity:0;transition:opacity .2s}
+.tline button:hover span,.tline button.on span{opacity:1;color:var(--blush)}
+.scrub-hint{position:absolute;right:var(--pad);bottom:4.5vh;z-index:3}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:8vh}
+.benefits div{background:var(--black);padding:22px;transition:background .3s}
+.benefits div:hover{background:#1a0f22}
+.benefits b{display:block;font-family:var(--serif);font-weight:400;font-size:28px;margin-bottom:6px}
+.benefits span{color:var(--mute);font-size:14px;line-height:1.5}
+.shift{display:grid;grid-template-columns:1fr auto 1fr;gap:28px;align-items:center;margin-top:8vh}
+.shift div{border:1px solid var(--line);border-radius:22px;padding:28px}
+.shift div:last-child{border-color:var(--nu-2);background:rgba(130,10,209,.12)}
+.shift b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(30px,3vw,46px);margin-top:8px}
+.shift .arrow{font-family:var(--serif);font-size:60px;color:var(--pink)}
+@media (max-width:900px){
+  .chap{left:var(--pad);right:var(--pad);top:11vh;transform:none;width:auto}
+  .chap .c h3{font-size:30px}.chap .c p{display:none}
+  .phone{top:54%;height:52vh}
+  .num{right:var(--pad);top:auto;bottom:8.5vh;transform:none;background:rgba(11,10,11,.85);padding:6px 10px;border-radius:12px}
+  .num b{font-size:36px}
+  .scrub-hint{display:none}
+  .benefits{grid-template-columns:1fr}
+  .shift{grid-template-columns:1fr}
+  .shift .arrow{transform:rotate(90deg);text-align:center}
+}
+</style>
+</head>
+<body>
+<div class="prog"></div>
+<header class="bar">
+  <a class="logo" href="index.html">Lucas <i>Reis</i></a>
+  <nav><a href="index.html#work" class="keep">← All work</a><a href="#context">Context</a><a href="#trip">The trip</a></nav>
+</header>
+
+<section class="c-hero">
+  <div class="crumb mono"><a href="index.html#work">Work</a><span>/</span><span>02</span></div>
+  <h1 id="title">Nubank</h1>
+  <div class="lede">
+    <p>Revamping Nu Viagens for Ultravioleta, Nubank's premium customers. The goal: stop being a place to book a flight and become the <em>command centre of the trip.</em></p>
+    <div class="meta-grid">
+      <div><span class="mono">Team</span><b>Affluent BU · Ultravioleta</b></div>
+      <div><span class="mono">Product</span><b>Nu Viagens → My Trip</b></div>
+      <div><span class="mono">Focus</span><b>Journey, motion, prototype</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="c-sec" id="context">
+  <div class="sec-head"><span class="mono">( 01 · Context )</span><h2 class="words">The benefits were everywhere. <em>The trip was nowhere.</em></h2></div>
+  <div class="body">
+    <span class="mono">The problem</span>
+    <p>Ultravioleta already gave travellers a lot: cashback or points, price alerts, price protection, insurance. But each benefit lived in its own corner of the app and showed up at the wrong time, or never.</p>
+    <p>The idea was to flip the model: <strong>put the trip at the centre</strong> and let every benefit appear exactly when it matters, from the first price alert to the day you board.</p>
+  </div>
+  <div class="benefits">
+    <div><b>5% or 9 pts</b><span>cashback or points per dollar on flights and hotels</span></div>
+    <div><b>Price alerts</b><span>a forecast that tells you the right time to buy</span></div>
+    <div><b>Price protection</b><span>if the fare drops after you buy, the difference comes back</span></div>
+    <div><b>Free cancellation</b><span>one a year, with no airline fee</span></div>
+    <div><b>Travel insurance</b><span>for international trips, companions included</span></div>
+    <div><b>Lounges &amp; zero IOF</b><span>the premium layer around the trip</span></div>
+  </div>
+  <div class="shift">
+    <div><span class="mono">Before</span><b>A booking tool.</b></div>
+    <span class="arrow">→</span>
+    <div><span class="mono">After</span><b>A trip that pays you back.</b></div>
+  </div>
+</section>
+
+<!-- ============ THE TRIP · scroll-driven video ============ -->
+<section class="trip" id="trip">
+  <div class="chap" id="chap"></div>
+  <div class="phone"><video id="vid" data-src="assets/nubank-scrub.mp4" poster="assets/nubank-1.jpg" muted playsinline preload="auto"></video></div>
+  <div class="num"><span class="mono lbl" id="numLbl">Disney box</span><b id="numVal">R$ 31.100</b></div>
+  <div class="tline" id="tline"></div>
+  <span class="scrub-hint mono">Scroll to live the trip</span>
+</section>
+
+<section class="c-sec">
+  <div class="sec-head"><span class="mono">( 02 · What I did )</span><h2 class="words">Designing time, <em>not just screens.</em></h2></div>
+  <div class="body">
+    <span class="mono">My role</span>
+    <p>I designed the My Trip journey end to end and built the prototype as a story: days pass, prices move, money comes back. Showing time passing was what made stakeholders <strong>feel</strong> the value of each benefit.</p>
+    <p>The motion is part of the product: numbers that count, a price line that keeps moving, cashback that visibly travels from the flight to the hotel. Every animation explains a benefit.</p>
+  </div>
+  <div class="pill-list" style="margin-left:240px"><span>Journey mapping</span><span>Interaction design</span><span>Motion</span><span>Prototyping</span><span>Storytelling</span></div>
+</section>
+
+<a class="next" href="xp.html" data-cursor="next"><span class="mono">Next brand</span><b>XP Inc. →</b></a>
+
+<footer class="foot">
+  <h2>Let's make something <em>you can feel.</em></h2>
+  <div class="row"><a class="mag" href="mailto:lucasreisum@gmail.com">lucasreisum@gmail.com</a><a class="mag" href="https://www.linkedin.com/in/lucasxr/" target="_blank" rel="noopener">LinkedIn ↗</a><span class="mono">© 2026</span></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/i18n-dict.js?v=3"></script>
+<script src="js/i18n.js?v=2"></script>
+<script src="js/base.js?v=4"></script>
+<script src="js/case.js?v=4"></script>
+<script>
+(() => {
+  const { reduce, $, $$, lerp, lenis } = SITE;
+  const vid = $('#vid');
+  // chapters: [start second, label, title, text, number label, number, style]
+  const CH = [
+    [0,  'Day 0 · My Trip',     'Your next trip, <em>at the centre.</em>', 'Orlando, July. A Disney box already saving for it.', 'Disney box', 31100, ''],
+    [4,  'Watching',            'Know when <em>to buy.</em>',               'A forecast says the price is likely to drop. One tap creates an alert.', 'Best price today', 17640, ''],
+    [15, '3 days later',        'The alert <em>was right.</em>',            'R$ 2.300 below the 60-day average. Good time to buy.', 'Price now', 16800, 'good'],
+    [31, 'Buying',              'Cashback, <em>instantly.</em>',            '5% of the flight comes back, ready to use on the hotel.', 'Cashback', 840, 'nu'],
+    [40, 'Hotel',               'The flight pays <em>for the hotel.</em>',  'Cashback applied at checkout, and more cashback earned for the next trip.', 'Earned now', 668, 'nu'],
+    [53, '2 days later',        'The price dropped. <em>You get it back.</em>', 'Price protection returns the difference to the card. Nobody had to ask.', 'Back to you', 380, 'good'],
+    [64, 'Boarding in 2 days',  'Everything, <em>in one place.</em>',       'Bookings, preparation and savings, together in My Trip.', 'Items ready', 7, ''],
+    [73, 'Plans change',        'Cancel <em>for free.</em>',                'One free cancellation a year on Ultravioleta. Hold to cancel, money back.', 'Refunded', 4921, 'good'],
+  ];
+  const chap = $('#chap'), tline = $('#tline');
+  const cEls = CH.map(c => { const d = document.createElement('div'); d.className = 'c'; d.innerHTML = `<span class="mono">${c[1]}</span><h3>${c[2]}</h3><p>${c[3]}</p>`; chap.appendChild(d); return d; });
+  const tBtns = CH.map((c, i) => { const b = document.createElement('button'); b.innerHTML = `<i></i><span>${c[1]}</span>`; b.dataset.cursor = 'jump'; tline.appendChild(b); return b; });
+  const numVal = $('#numVal'), numLbl = $('#numLbl');
+  const fmt = (v, i) => i === 6 ? `${Math.round(v)} / 8` : (CH[i][6] === 'nu' || CH[i][6] === 'good' && i !== 2 ? '+' : '') + 'R$ ' + Math.round(v).toLocaleString('pt-BR');
+  const N = { v: CH[0][5] };
+  let cur = -1;
+  const setChap = i => {
+    if (i === cur) return; const prev = cur; cur = i;
+    cEls.forEach((e, k) => gsap.to(e, { opacity: k === i ? 1 : 0, y: k === i ? 0 : (k < i ? -24 : 24), duration: .45, overwrite: true }));
+    tBtns.forEach((b, k) => b.classList.toggle('on', k === i));
+    numLbl.textContent = CH[i][4];
+    numVal.className = CH[i][6];
+    gsap.to(N, { v: CH[i][5], duration: reduce ? 0 : .9, ease: 'power3.out', overwrite: true, onUpdate: () => numVal.textContent = fmt(N.v, i) });
+    if (!reduce && prev >= 0) gsap.fromTo(numVal, { scale: .9 }, { scale: 1, duration: .6, ease: 'back.out(3)' });
+  };
+  setChap(0);
+
+  let dur = 88.8, target = 0, shown = 0, st;
+  vid.addEventListener('loadedmetadata', () => { dur = vid.duration || dur; });
+  // load as a blob so seeking works on any host (some static servers don't support range requests)
+  fetch(vid.dataset.src).then(r => r.blob()).then(b => { vid.src = URL.createObjectURL(b); }).catch(() => { vid.src = vid.dataset.src; });
+  const chapterAt = t => { let i = 0; CH.forEach((c, k) => { if (t >= c[0]) i = k; }); return i; };
+  if (!reduce) {
+    st = ScrollTrigger.create({ trigger: '#trip', start: 'top top', end: '+=900%', pin: true, scrub: true,
+      onUpdate: s => { target = s.progress * (dur - .1); } });
+    gsap.ticker.add(() => {
+      shown = lerp(shown, target, .18);
+      if (vid.readyState >= 1 && Math.abs(vid.currentTime - shown) > .03) vid.currentTime = shown;
+      setChap(chapterAt(shown));
+      tBtns.forEach((b, k) => { const a = CH[k][0], z = CH[k + 1] ? CH[k + 1][0] : dur; b.firstChild.style.width = Math.max(0, Math.min(1, (shown - a) / (z - a))) * 100 + '%'; });
+    });
+    tBtns.forEach((b, k) => b.onclick = () => { const y = st.start + (CH[k][0] + .3) / dur * (st.end - st.start); lenis ? lenis.scrollTo(y, { duration: 1.4 }) : scrollTo(0, y); });
+  } else { vid.controls = true; }
+})();
+</script>
+</body>
+</html>

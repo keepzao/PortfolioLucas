@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Private case — Lucas Reis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6EFEA;--fg:#0B0A0B;--accent:#FF4F9A;--muted:rgba(11,10,11,.55);--pad:clamp(16px,5vw,64px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:"DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;transition:color .5s cubic-bezier(.2,0,0,1)}
+a{color:inherit;text-decoration:none}
+.sheet{position:fixed;inset:0;z-index:0;pointer-events:none;will-change:clip-path}
+.ui{position:fixed;inset:0;z-index:2;display:grid;grid-template-rows:auto 1fr auto;padding:22px var(--pad)}
+.top,.bottom{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.logo{font-size:22px;font-weight:500;letter-spacing:-.02em}
+.logo i{font-style:italic}
+.mono{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);transition:color .5s}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(18px,3vh,30px)}
+.case{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(64px,17vw,250px);line-height:.85;letter-spacing:.005em;white-space:nowrap}
+.case span{display:inline-block;will-change:transform}
+.lock{display:flex;align-items:center;gap:10px}
+.lock svg{width:16px;height:16px}
+form{display:flex;flex-direction:column;align-items:center;gap:16px}
+.cells{display:flex;gap:10px;min-height:58px;align-items:center;justify-content:center;flex-wrap:wrap;max-width:min(92vw,720px);cursor:text}
+.cell{width:46px;height:58px;border-radius:14px;border:2px solid currentColor;display:grid;place-items:center;font-size:22px;opacity:.9}
+.cell.dot::after{content:"";width:12px;height:12px;border-radius:50%;background:currentColor}
+.cell.caret{border-style:dashed;opacity:.5}
+.cell.caret::after{content:"";width:2px;height:26px;background:currentColor;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hint{font-size:14px;color:var(--muted);transition:color .5s}
+.hint b{color:var(--fg);font-weight:600}
+.go{font:600 12px/1 "DM Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:14px 22px;border-radius:99px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s,background .3s,color .3s}
+.go.on{opacity:1;pointer-events:auto}
+.go:hover{background:var(--fg);color:var(--bg)}
+.pw{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.err{font-size:15px;font-weight:500;color:var(--accent);min-height:20px}
+.glyph{position:fixed;z-index:1;font-family:"Anton",sans-serif;pointer-events:none;line-height:1;will-change:transform,opacity}
+.crack{position:fixed;inset:0;z-index:3;pointer-events:none;width:100%;height:100%}
+.crack path{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round}
+.count{font-variant-numeric:tabular-nums}
+@media (max-width:640px){.cell{width:38px;height:50px;border-radius:12px}.cells{gap:7px}}
+@media (prefers-reduced-motion:reduce){.cell.caret::after{animation:none}}
+</style>
+</head>
+<body>
+<div class="ui" id="ui">
+  <div class="top">
+    <a class="logo" href="/">Lucas <i>Reis</i></a>
+    <a class="mono" href="/#s1">← All work</a>
+  </div>
+  <div class="center">
+    <div class="lock mono"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="7" width="11" height="7.5" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>( Private case )</div>
+    <h1 class="case" id="case">{{CASE}}</h1>
+    <form method="post" id="form" autocomplete="on">
+      <input class="pw" id="pw" name="password" type="password" autocomplete="current-password" autofocus aria-label="Password" required>
+      <div class="cells" id="cells" aria-hidden="true"></div>
+      <p class="err" id="err" role="alert"></p>
+      <button class="go" id="go" type="submit">Open the case →</button>
+    </form>
+    <p class="hint" id="hint">Type the password, then <b>Enter</b>.</p>
+  </div>
+  <div class="bottom">
+    <span class="mono">No password? <a href="mailto:lucasreisum@gmail.com" style="text-decoration:underline">Ask me</a></span>
+    <span class="mono count" id="count">00</span>
+  </div>
+</div>
+
+<script>
+/* language: same choice as the rest of the site (EN default) */
+window.GT = (() => {
+  let l = 'en'; try { l = localStorage.getItem('lr-lang') || 'en'; } catch (e) {}
+  const D = {
+    pt: { all: '← Todos os trabalhos', priv: '( Case privado )', open: 'Abrir o case →', hint: 'Digite a senha e aperte <b>Enter</b>.', ask: 'Sem senha? <a href="mailto:lucasreisum@gmail.com" style="text-decoration:underline">Me pede</a>', opening: 'Abrindo…', err: 'Não foi dessa vez. Tenta de novo.', title: 'case privado', pw: 'Senha' },
+    es: { all: '← Todos los trabajos', priv: '( Caso privado )', open: 'Abrir el caso →', hint: 'Escribe la contraseña y pulsa <b>Enter</b>.', ask: '¿Sin contraseña? <a href="mailto:lucasreisum@gmail.com" style="text-decoration:underline">Pídemela</a>', opening: 'Abriendo…', err: 'Casi. Inténtalo de nuevo.', title: 'caso privado', pw: 'Contraseña' },
+  };
+  const d = D[l]; const t = (k, en) => d ? d[k] : en;
+  if (d) {
+    document.documentElement.lang = l === 'pt' ? 'pt-BR' : l;
+    const q = s2 => document.querySelector(s2);
+    q('.top a.mono').textContent = d.all;
+    const lock = q('.lock'); lock.lastChild.textContent = d.priv;
+    q('#go').textContent = d.open; q('#hint').innerHTML = d.hint; q('#pw').setAttribute('aria-label', d.pw);
+    q('.bottom .mono').innerHTML = d.ask;
+  }
+  return t;
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const q = new URLSearchParams(location.search);
+  // values injected by the edge function (with a fallback for local previews)
+  const caseEl = $('#case');
+  if (caseEl.textContent.includes('{{')) caseEl.textContent = q.get('case') || 'Case';
+  const ERR = '{{ERR}}' === '1' || q.get('err') === '1';
+  document.title = `${caseEl.textContent} · ${GT('title', 'private case')} — Lucas Reis`;
+  caseEl.innerHTML = [...caseEl.textContent].map(c => `<span>${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+  const letters = [...caseEl.querySelectorAll('span')];
+
+  // every character paints a new world: [background, text, muted]
+  const THEMES = [
+    ['#FF4F9A', '#0B0A0B', 'rgba(11,10,11,.6)'],
+    ['#0B0A0B', '#F6EFEA', 'rgba(246,239,234,.55)'],
+    ['#FFD3E6', '#0B0A0B', 'rgba(11,10,11,.55)'],
+    ['#F6EFEA', '#0B0A0B', 'rgba(11,10,11,.55)'],
+  ];
+  const BASE = ['#F6EFEA', '#0B0A0B', 'rgba(11,10,11,.55)'];
+  const GLYPHS = ['✳', '●', '◆', '▲', '■', '✦', '✕', '♥', '✺'];
+  const root = document.documentElement.style;
+  const setTheme = t => { root.setProperty('--fg', t[1]); root.setProperty('--muted', t[2]); root.setProperty('--accent', t[0] === '#FF4F9A' ? '#0B0A0B' : '#FF4F9A'); };
+
+  const pw = $('#pw'), cells = $('#cells'), go = $('#go'), count = $('#count');
+  const sheets = [];                       // one coloured sheet per typed character
+  let len = 0;
+
+  const renderCells = () => {
+    cells.innerHTML = '';
+    for (let i = 0; i < len; i++) { const c = document.createElement('span'); c.className = 'cell dot'; cells.appendChild(c); }
+    const caret = document.createElement('span'); caret.className = 'cell caret'; cells.appendChild(caret);
+    go.classList.toggle('on', len > 0);
+    count.textContent = String(len).padStart(2, '0');
+  };
+  const lastCellCenter = () => {
+    const c = cells.children[Math.max(0, len - 1)] || cells.lastElementChild, r = c.getBoundingClientRect();
+    return [r.left + r.width / 2, r.top + r.height / 2];
+  };
+
+  const add = () => {
+    renderCells();
+    const t = THEMES[(len - 1) % THEMES.length], [x, y] = lastCellCenter();
+    const sheet = document.createElement('div'); sheet.className = 'sheet'; sheet.style.background = t[0];
+    document.body.insertBefore(sheet, $('#ui')); sheets.push(sheet);
+    const R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 20;
+    if (reduce) { sheet.style.clipPath = 'none'; setTheme(t); return; }
+    gsap.fromTo(sheet, { clipPath: `circle(0px at ${x}px ${y}px)` }, { clipPath: `circle(${R}px at ${x}px ${y}px)`, duration: .75, ease: 'expo.out' });
+    gsap.delayedCall(.12, () => setTheme(t));
+    // the new dot pops
+    gsap.from(cells.children[len - 1], { scale: 0, rotation: -40, duration: .5, ease: 'back.out(3)' });
+    // a giant glyph bursts out of the field (never the typed character)
+    const g = document.createElement('span'); g.className = 'glyph'; g.textContent = GLYPHS[(Math.random() * GLYPHS.length) | 0];
+    g.style.color = THEMES[len % THEMES.length][0]; document.body.appendChild(g);
+    const size = Math.min(innerWidth, innerHeight) * (.5 + Math.random() * .4);
+    gsap.set(g, { left: x, top: y, xPercent: -50, yPercent: -50, fontSize: size, scale: 0, rotation: gsap.utils.random(-90, 90) });
+    gsap.timeline({ onComplete: () => g.remove() })
+      .to(g, { scale: 1, rotation: '+=' + gsap.utils.random(-60, 60), x: gsap.utils.random(-innerWidth * .3, innerWidth * .3), y: gsap.utils.random(-innerHeight * .25, innerHeight * .25), duration: .7, ease: 'expo.out' })
+      .to(g, { opacity: 0, scale: 1.3, duration: .45, ease: 'power2.in' }, '-=.25');
+    // the case name jolts and settles
+    gsap.fromTo(letters, { y: () => gsap.utils.random(-40, 40), rotation: () => gsap.utils.random(-14, 14) },
+      { y: 0, rotation: 0, duration: .9, ease: 'elastic.out(1,.45)', stagger: { each: .03, from: 'random' } });
+    // keep the DOM light: older sheets are hidden under the new one
+    while (sheets.length > 3) sheets.shift().remove();
+  };
+  const remove = () => {
+    renderCells();
+    const top = sheets.pop();
+    const prev = len > 0 ? THEMES[(len - 1) % THEMES.length] : BASE;
+    if (!top || reduce) { top && top.remove(); setTheme(prev); return; }
+    const [x, y] = lastCellCenter();
+    gsap.to(top, { clipPath: `circle(0px at ${x}px ${y}px)`, duration: .45, ease: 'expo.in', onComplete: () => top.remove() });
+    gsap.delayedCall(.2, () => setTheme(prev));
+    gsap.fromTo(letters, { x: () => gsap.utils.random(-12, 12) }, { x: 0, duration: .5, ease: 'elastic.out(1,.4)' });
+    // a sheet we pruned earlier? repaint the colour underneath
+    if (!sheets.length && len > 0) { const s = document.createElement('div'); s.className = 'sheet'; s.style.background = prev[0]; document.body.insertBefore(s, $('#ui')); sheets.push(s); }
+  };
+
+  pw.addEventListener('input', () => {
+    const n = pw.value.length;
+    if (n > len) while (len < n) { len++; add(); }
+    else while (len > n) { len--; remove(); }
+    $('#err').textContent = '';
+  });
+  const focus = () => pw.focus({ preventScroll: true });
+  document.addEventListener('pointerdown', e => { if (!e.target.closest('a,button')) { e.preventDefault(); focus(); } });
+  addEventListener('keydown', e => { if (document.activeElement !== pw && e.key.length === 1) focus(); });
+
+  // submitting: the dots line up and pulse while the server checks
+  $('#form').addEventListener('submit', () => {
+    go.textContent = GT('opening', 'Opening…');
+    if (!reduce) gsap.to(cells.querySelectorAll('.dot'), { y: -10, duration: .35, yoyo: true, repeat: -1, ease: 'sine.inOut', stagger: .06 });
+  });
+
+  renderCells();
+  if (!reduce) {
+    gsap.from(letters, { yPercent: 110, opacity: 0, duration: 1.1, stagger: .05, ease: 'expo.out' });
+    gsap.from('.lock, .cells, .hint, .top, .bottom', { opacity: 0, y: 20, duration: .9, stagger: .08, delay: .2, ease: 'power3.out' });
+  }
+
+  // wrong password: the screen cracks from the field, shakes, and lets you try again
+  if (ERR) {
+    $('#err').textContent = GT('err', 'Not quite. Try again.');
+    if (!reduce) {
+      const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'crack');
+      svg.setAttribute('viewBox', `0 0 ${innerWidth} ${innerHeight}`); document.body.appendChild(svg);
+      const r = cells.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      for (let i = 0; i < 14; i++) {
+        const a = i / 14 * Math.PI * 2 + gsap.utils.random(-.2, .2); let x = cx, y = cy, d = `M${x} ${y}`;
+        const L = Math.hypot(innerWidth, innerHeight) * gsap.utils.random(.25, .6);
+        for (let s = 1; s <= 6; s++) { const rr = L * s / 6; x = cx + Math.cos(a + gsap.utils.random(-.12, .12)) * rr; y = cy + Math.sin(a + gsap.utils.random(-.12, .12)) * rr; d += ` L${x.toFixed(1)} ${y.toFixed(1)}`; }
+        const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); svg.appendChild(p);
+        const len2 = p.getTotalLength(); p.style.strokeDasharray = len2; p.style.strokeDashoffset = len2;
+      }
+      gsap.to(svg.querySelectorAll('path'), { strokeDashoffset: 0, duration: .35, ease: 'power4.out', stagger: .01 });
+      gsap.fromTo('#ui', { x: -14 }, { x: 0, duration: .6, ease: 'elastic.out(1,.25)' });
+      gsap.to(svg, { opacity: 0, duration: .8, delay: 1.4, onComplete: () => svg.remove() });
+    }
+  }
+  focus();
+})();
+</script>
+</body>
+</html>

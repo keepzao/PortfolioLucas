@@ -1,0 +1,79 @@
+/* shared: smooth scroll, cursor, progress, reveals, magnetic, marquee */
+window.SITE = (() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  gsap.registerPlugin(ScrollTrigger);
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  let lenis = null;
+  if (!reduce && window.Lenis) {
+    lenis = new Lenis({ duration: 1.1 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  const M = { x: innerWidth / 2, y: innerHeight / 2, speed: 0 };
+  addEventListener('pointermove', e => {
+    M.speed = Math.min(80, Math.hypot(e.clientX - M.x, e.clientY - M.y));
+    M.x = e.clientX; M.y = e.clientY;
+  }, { passive: true });
+
+  // cursor
+  const cur = document.createElement('div'); cur.className = 'cur'; cur.innerHTML = '<span></span>'; document.body.appendChild(cur);
+  if (fine) {
+    document.documentElement.classList.add('cc');
+    const C = { x: M.x, y: M.y };
+    gsap.ticker.add(() => { C.x = lerp(C.x, M.x, .22); C.y = lerp(C.y, M.y, .22); cur.style.transform = `translate(${C.x}px,${C.y}px) translate(-50%,-50%)`; });
+    document.addEventListener('pointerover', e => {
+      const t = e.target.closest('[data-cursor]');
+      cur.classList.toggle('big', !!t);
+      cur.classList.toggle('link', !t && !!e.target.closest('a,button,input'));
+      cur.querySelector('span').textContent = t ? t.dataset.cursor : '';
+    });
+  }
+
+  // progress
+  const prog = $('.prog'); if (prog) gsap.to(prog, { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });
+
+  // reveals
+  const reveal = sel => { if (reduce) return; $$(sel).forEach(el => gsap.from(el, { opacity: 0, y: 50, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' } })); };
+
+  // split a heading into lines-of-words for masked reveals
+  const splitWords = el => {
+    const words = el.innerHTML.split(/(<em>.*?<\/em>|\s+)/).filter(Boolean);
+    el.innerHTML = words.map(w => /^\s+$/.test(w) ? ' ' : `<span style="display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em"><span class="wd" style="display:inline-block">${w}</span></span>`).join('');
+    return $$('.wd', el);
+  };
+  const revealWords = sel => $$(sel).forEach(el => {
+    const w = splitWords(el); if (reduce) return;
+    gsap.from(w, { yPercent: 110, duration: 1, ease: 'power4.out', stagger: .04, scrollTrigger: { trigger: el, start: 'top 85%' } });
+  });
+
+  // counters
+  const counters = () => $$('[data-count]').forEach(b => {
+    const to = +b.dataset.count, d = +b.dataset.dec || 0, pre = b.dataset.pre || '', suf = b.dataset.suf || '';
+    const o = { v: reduce ? to : 0 }, draw = () => b.textContent = pre + o.v.toFixed(d).replace('.', b.dataset.comma ? ',' : '.') + suf; draw();
+    if (!reduce) gsap.to(o, { v: to, duration: 1.8, ease: 'power2.out', onUpdate: draw, scrollTrigger: { trigger: b, start: 'top 90%' } });
+  });
+
+  // magnetic
+  if (fine && !reduce) $$('.mag').forEach(m => {
+    const qx = gsap.quickTo(m, 'x', { duration: .5, ease: 'power3' }), qy = gsap.quickTo(m, 'y', { duration: .5, ease: 'power3' });
+    m.addEventListener('pointermove', e => { const r = m.getBoundingClientRect(); qx((e.clientX - r.left - r.width / 2) * .4); qy((e.clientY - r.top - r.height / 2) * .4); });
+    m.addEventListener('pointerleave', () => { qx(0); qy(0); });
+  });
+
+  // marquee (scroll-direction aware)
+  $$('.marquee .track').forEach(tr => {
+    tr.innerHTML += tr.innerHTML;
+    if (reduce) return;
+    const tw = gsap.to(tr, { xPercent: -50, duration: 28, ease: 'none', repeat: -1 });
+    ScrollTrigger.create({ onUpdate: s => gsap.to(tw, { timeScale: s.direction * Math.min(4, 1 + Math.abs(s.getVelocity()) / 600), duration: .3, overwrite: true }) });
+  });
+
+  addEventListener('load', () => ScrollTrigger.refresh());
+  return { reduce, fine, $, $$, lerp, M, lenis, reveal, revealWords, counters };
+})();

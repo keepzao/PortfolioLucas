@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holafly — Lucas Reis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css?v=6">
+<link rel="stylesheet" href="css/case.css?v=4">
+<style>
+:root{--hf-green:#48EC86;--hf-mag:#E6485C;--hf-ink:#292B2E;--hf-bg:#FAFAF7}
+.play{border-radius:28px;overflow:hidden;margin-top:8vh;position:relative}
+.play .tag{position:absolute;left:18px;top:16px;z-index:3;display:flex;gap:8px;align-items:center}
+.play .tag i{width:7px;height:7px;border-radius:50%;background:var(--hf-green);box-shadow:0 0 10px var(--hf-green)}
+/* get ready */
+.gr{display:grid;grid-template-columns:1.4fr 1fr;background:var(--hf-bg);color:var(--hf-ink)}
+.gr .tag .mono{color:#6b6d70}
+.gr-map{position:relative;padding:56px 24px 24px}
+.gr-map img{width:100%;opacity:.5}
+.gr-map svg{position:absolute;left:24px;top:56px;width:calc(100% - 48px);height:auto;overflow:visible}
+.gr-side{padding:56px 24px 24px;display:flex;flex-direction:column;gap:16px;border-left:1px solid #ECECEF}
+.ring{position:relative;width:130px;height:130px;align-self:center}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}
+.ring .bgc{stroke:#ECECEF}
+.ring .fg{stroke:var(--hf-green);stroke-linecap:round;transition:stroke-dashoffset .6s var(--ease)}
+.ring div{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:12px;color:#6b6d70}
+.ring div b{display:block;font-size:30px;font-weight:500;color:var(--hf-ink)}
+.steps{display:flex;flex-direction:column;gap:8px}
+.steps button{display:flex;gap:12px;align-items:center;text-align:left;padding:12px;border-radius:14px;background:#fff;border:1px solid #ECECEF;color:var(--hf-ink);transition:all .25s var(--ease)}
+.steps button:hover{border-color:var(--hf-ink);transform:translateX(4px)}
+.steps button i{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #C9CBD0;display:grid;place-items:center;transition:all .25s}
+.steps button.done i{background:var(--hf-green);border-color:var(--hf-green)}
+.steps button.done i::after{content:"";width:8px;height:4px;border-left:2px solid #0b3d22;border-bottom:2px solid #0b3d22;transform:rotate(-45deg) translate(1px,-1px)}
+.steps button span{font-size:14px;line-height:1.3}
+.steps button small{display:block;color:#8a8c90;font-size:12px}
+.ready{position:absolute;left:36%;top:46%;transform:translate(-50%,-50%) scale(.8);background:var(--hf-ink);color:#fff;padding:14px 22px;border-radius:99px;font-weight:500;display:flex;gap:10px;align-items:center;opacity:0;pointer-events:none;z-index:4;white-space:nowrap}
+.ready i{width:10px;height:10px;border-radius:50%;background:var(--hf-green)}
+.confetti{position:absolute;width:8px;height:12px;border-radius:2px;pointer-events:none;z-index:5}
+/* before / after */
+.ba{position:relative;overflow:hidden;border-radius:28px;background:#F3F3F1;user-select:none;margin:8vh auto 0;width:min(780px,100%);aspect-ratio:780/480;cursor:ew-resize;touch-action:none}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:top center;pointer-events:none}
+.ba .after{clip-path:inset(0 0 0 50%)}
+.ba .handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--pink)}
+.ba .handle::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:var(--pink);color:var(--black);display:grid;place-items:center;font-size:18px}
+.ba .t{position:absolute;top:14px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.06em;padding:5px 10px;border-radius:99px;background:var(--black);color:var(--cream);z-index:2}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:6vh}
+.principles div{border-top:1px solid var(--line);padding-top:18px}
+.principles b{display:block;font-family:var(--serif);font-weight:400;font-size:32px;margin:8px 0}
+.principles p{color:var(--mute);line-height:1.55}
+.ideas{display:flex;flex-wrap:wrap;gap:10px;margin-top:6vh}
+.ideas span{font-family:var(--serif);font-size:clamp(24px,2.6vw,40px);padding:10px 22px;border:1px solid var(--line);border-radius:99px;transition:all .3s var(--ease)}
+.ideas span:hover{background:var(--pink);color:var(--black);border-color:var(--pink);transform:rotate(-2deg)}
+/* holaflow */
+.flow{display:grid;grid-template-columns:1fr 1fr;background:var(--ink-0);border:1px solid var(--line)}
+.notes{padding:56px 20px 20px;display:flex;flex-direction:column;gap:12px;border-right:1px solid var(--line)}
+.note{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--black);transition:opacity .3s}
+.note .src{display:flex;justify-content:space-between;margin-bottom:8px}
+.note q{display:block;font-family:var(--serif);font-size:22px;line-height:1.2}
+.note .acts{display:flex;gap:8px;margin-top:12px}
+.note .acts button{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.06em;padding:8px 12px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.note .acts button.ok{background:var(--pink);color:var(--black);border-color:var(--pink)}
+.note .prop{display:none;margin-top:12px;padding:10px;border-radius:10px;background:var(--ink-1);font-size:13px;line-height:1.45;color:var(--blush)}
+.note .prop b{color:var(--pink);font-weight:500}
+.note.open .prop{display:block}
+.note.done{opacity:.45}.note.done .acts{display:none}
+.board{padding:56px 20px 20px;display:flex;flex-direction:column;gap:14px}
+.kanban{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:1}
+.col{background:var(--black);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:220px}
+.col h6{font-family:var(--mono);font-size:10px;font-weight:400;text-transform:uppercase;letter-spacing:.06em;color:var(--mute-2);padding:4px 2px}
+.kc{background:var(--ink-1);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px;line-height:1.35}
+.kc small{display:block;font-family:var(--mono);font-size:9px;color:var(--mute-2);margin-bottom:4px}
+.kc.new{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink),0 0 24px rgba(255,79,154,.25)}
+.meter{display:flex;gap:28px;border-top:1px solid var(--line);padding-top:14px}
+.meter b{display:block;font-family:var(--serif);font-weight:400;font-size:40px;line-height:1;color:var(--pink)}
+.asks{display:flex;flex-wrap:wrap;gap:8px;margin-top:6vh}
+.asks button{font-family:var(--serif);font-size:22px;padding:10px 18px;border-radius:99px;border:1px solid var(--line);transition:all .25s}
+.asks button:hover,.asks button.on{border-color:var(--pink);color:var(--pink)}
+.chain{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chain span{font-family:var(--mono);font-size:11px;padding:8px 12px;border-radius:99px;border:1px solid var(--line);color:var(--mute-2);transition:all .3s var(--ease)}
+.chain span.lit{color:var(--black);background:var(--pink);border-color:var(--pink)}
+@media (max-width:900px){
+  .gr,.flow{grid-template-columns:1fr}
+  .gr-side{border-left:0;border-top:1px solid #ECECEF}
+  .notes{border-right:0;border-bottom:1px solid var(--line)}
+  .principles{grid-template-columns:1fr}
+}
+@media (max-width:760px){ .asks button{font-size:17px;padding:9px 14px;max-width:100%} .asks{max-width:100%} }
+</style>
+</head>
+<body>
+<div class="prog"></div>
+<header class="bar">
+  <a class="logo" href="index.html">Lucas <i>Reis</i></a>
+  <nav><a href="index.html#work" class="keep">← All work</a><a href="#ready">Get Ready</a><a href="#next">Holafly Next</a><a href="#tools">Tools</a></nav>
+</header>
+
+<section class="c-hero">
+  <div class="crumb mono"><a href="index.html#work">Work</a><span>/</span><span>01</span></div>
+  <h1 id="title">Holafly</h1>
+  <div class="lede">
+    <p>Product designer at Holafly's Innovation Lab: a small team that turns traveller problems into tested ideas, fast. Research, prototypes, art direction, and the tools that keep us moving.</p>
+    <div class="meta-grid">
+      <div><span class="mono">Team</span><b>Innovation Lab · Lead, Researcher, Designer</b></div>
+      <div><span class="mono">When</span><b>2026</b></div>
+      <div><span class="mono">Areas</span><b>Get Ready, Holafly Next, AI tools</b></div>
+    </div>
+  </div>
+</section>
+<div class="c-cover"><img src="assets/holafly-always-on.png" alt="Holafly Always On" id="cover"></div>
+
+<!-- ============ GET READY ============ -->
+<section class="c-sec" id="ready">
+  <div class="sec-head"><span class="mono">( 01 · Get Ready )</span><h2 class="words">Everything before the trip, <em>in four calm steps.</em></h2></div>
+  <div class="body">
+    <span class="mono">Research → concept</span>
+    <p><strong>61% of eSIM support contacts</strong> were about installing or activating it, and travellers kept their documents in screenshots. The trip prep was scattered and stressful.</p>
+    <p>Get Ready turns it into one companion: trip checks, connectivity, offline essentials and health, ending in a single confirmation that the trip is ready. Tick the steps below.</p>
+  </div>
+  <div class="play gr" id="gr">
+    <div class="tag"><i></i><span class="mono">São Paulo → Madrid</span></div>
+    <div class="gr-map">
+      <img src="assets/map-dots.svg" alt="">
+      <svg viewBox="0 0 379 243">
+        <path id="route" d="M146 178 Q 158 92 209 76" fill="none" stroke="#E6485C" stroke-width="1.4" stroke-dasharray="3 4"/>
+        <circle cx="146" cy="178" r="3.5" fill="#292B2E"/><circle cx="209" cy="76" r="3.5" fill="#E6485C"/>
+        <g id="plane"><circle r="6.5" fill="#292B2E"/><path d="M-3.5 0 L4 0 M0 -3 L1.2 0 L0 3" stroke="#fff" stroke-width="1.2" fill="none"/></g>
+      </svg>
+      <div class="ready" id="readyPill"><i></i>This trip is ready</div>
+    </div>
+    <div class="gr-side">
+      <div class="ring"><svg viewBox="0 0 120 120"><circle class="bgc" cx="60" cy="60" r="50"/><circle class="fg" id="ringFg" cx="60" cy="60" r="50" stroke-dasharray="314" stroke-dashoffset="314"/></svg><div><span><b id="ringN">0/4</b>ready</span></div></div>
+      <div class="steps" id="steps">
+        <button data-cursor="tick"><i></i><span>Trip checks<small>Visa, entry rules, flight status</small></span></button>
+        <button data-cursor="tick"><i></i><span>Connectivity<small>Install the eSIM before flying</small></span></button>
+        <button data-cursor="tick"><i></i><span>Offline pack<small>Bookings and maps saved</small></span></button>
+        <button data-cursor="tick"><i></i><span>Health &amp; security<small>Insurance and safety tips</small></span></button>
+      </div>
+    </div>
+  </div>
+  <div class="stat-row">
+    <div><b data-count="68.5" data-dec="1" data-suf="%">0</b><span>likely to use it · survey, n = 1,114</span></div>
+    <div><b data-count="74" data-suf="%">0</b><span>say it beats how they prepare today</span></div>
+    <div><b data-count="61" data-suf="%">0</b><span>of eSIM support contacts are install issues</span></div>
+    <div><b data-count="25" data-pre="≈ €" data-suf="k">0</b><span>estimated support savings a year</span></div>
+  </div>
+</section>
+
+<!-- ============ HOLAFLY NEXT ============ -->
+<section class="c-sec" id="next">
+  <div class="sec-head"><span class="mono">( 02 · Holafly Next )</span><h2 class="words">Same app, same rules. <em>A new language.</em></h2></div>
+  <div class="body">
+    <span class="mono">Art direction study</span>
+    <p>An exploration on top of the real app: same view model, same translations, same Volare tokens. Only the visual language changes.</p>
+    <p>Drag the line to compare <strong>today</strong> with <strong>Holafly Next</strong>.</p>
+  </div>
+  <div class="ba" id="ba" data-cursor="drag">
+    <img src="assets/holafly-before-top.png" alt="Holafly home today">
+    <img class="after" src="assets/holafly-next-top.png" alt="Holafly Next home">
+    <span class="t" style="left:14px">Today</span><span class="t" style="right:14px">Holafly Next</span>
+    <div class="handle"></div>
+  </div>
+  <div class="principles">
+    <div><span class="mono">01</span><b>Brand first</b><p>The home opens on a soft gradient of Volare tints, with the greeting and the shortcuts your state needs.</p></div>
+    <div><span class="mono">02</span><b>Type carries the plan</b><p>Unlimited is said in words, not drawn as a fake meter. Data plans show what is left, trips show days.</p></div>
+    <div><span class="mono">03</span><b>One action in context</b><p>The phone-number offer sits inside the plan it belongs to, with the only filled button on screen.</p></div>
+  </div>
+  <div class="ideas"><span>Get Ready</span><span>Fix Connection</span><span>Heads Up</span><span>Offline Pack</span><span>Phone Number</span><span>Trip Planner</span><span>Hola Family</span><span>Travel Kit</span></div>
+  <p class="mono caption">Ideas prototyped in the Lab · synthetic data</p>
+</section>
+
+<!-- ============ TOOLS ============ -->
+<section class="c-sec" id="tools">
+  <div class="sec-head"><span class="mono">( 03 · Tools )</span><h2 class="words">The Lab ships faster because <em>we built our own tools.</em></h2></div>
+  <div class="body">
+    <span class="mono">HolaFlow</span>
+    <p>Our meetings decide things, and then someone has to update Jira. <strong>HolaFlow</strong> reads the daily, Slack and docs, and proposes the changes. A person approves; nothing is written without a yes.</p>
+    <p>In the pilot it read 71 cards on the first sync and proposed 4 new tasks from a single daily. Try it: process and approve the notes.</p>
+  </div>
+  <div class="play flow">
+    <div class="tag"><i style="background:var(--pink);box-shadow:0 0 10px var(--pink)"></i><span class="mono">HolaFlow · demo with sample data</span></div>
+    <div class="notes" id="notes"></div>
+    <div class="board">
+      <div class="kanban"><div class="col" data-col="todo"><h6>To do</h6></div><div class="col" data-col="doing"><h6>In progress</h6></div><div class="col" data-col="valid"><h6>Validation</h6></div></div>
+      <div class="meter"><div><b id="mA">0</b><span class="mono">approved</span></div><div><b>0</b><span class="mono">written without approval</span></div></div>
+    </div>
+  </div>
+  <div class="body" style="margin-top:12vh">
+    <span class="mono">Holafly Design</span>
+    <p><strong>Holafly Design</strong> is the company's design plugin: 15 capabilities and 7 specialist reviewers, on Holafly's design system. Nobody needs to know which skill exists; you just ask.</p>
+    <p>Pick a request and watch the plan it builds.</p>
+  </div>
+  <div class="asks" id="asks" style="margin-left:240px"><button data-c="0">Make a deck for the ExCo</button><button data-c="1">I want to test a new idea</button><button data-c="2">Publish it for the team</button></div>
+  <div class="chain" id="chain" style="margin-left:240px"></div>
+</section>
+
+<a class="next" href="nubank.html" data-cursor="next"><span class="mono">Next brand</span><b>Nubank →</b></a>
+
+<footer class="foot">
+  <h2>Let's make something <em>you can feel.</em></h2>
+  <div class="row"><a class="mag" href="mailto:lucasreisum@gmail.com">lucasreisum@gmail.com</a><a class="mag" href="https://www.linkedin.com/in/lucasxr/" target="_blank" rel="noopener">LinkedIn ↗</a><span class="mono">© 2026</span></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/i18n-dict.js?v=3"></script>
+<script src="js/i18n.js?v=2"></script>
+<script src="js/base.js?v=4"></script>
+<script src="js/case.js?v=4"></script>
+<script>
+(() => {
+  gsap.registerPlugin(MotionPathPlugin);
+  const { reduce, $, $$ } = SITE;
+  const rnd = gsap.utils.random;
+
+  // ---- Get Ready
+  const plane = gsap.to('#plane', { motionPath: { path: '#route', align: '#route', alignOrigin: [.5, .5], autoRotate: true }, ease: 'none', paused: true });
+  plane.progress(0);
+  const btns = $$('#steps button'); let wasReady = false;
+  const confetti = () => {
+    if (reduce) return; const box = $('#gr'), cols = ['#48EC86', '#E6485C', '#292B2E', '#FF4F9A', '#FFD3E6'];
+    for (let i = 0; i < 50; i++) { const c = document.createElement('i'); c.className = 'confetti'; c.style.background = cols[i % cols.length]; c.style.left = '36%'; c.style.top = '46%'; box.appendChild(c);
+      gsap.to(c, { x: rnd(-340, 340), y: rnd(-240, 260), rotation: rnd(-540, 540), opacity: 0, duration: rnd(1.1, 1.9), ease: 'power3.out', onComplete: () => c.remove() }); }
+  };
+  btns.forEach(b => b.onclick = () => {
+    b.classList.toggle('done');
+    const n = btns.filter(x => x.classList.contains('done')).length;
+    $('#ringFg').style.strokeDashoffset = 314 * (1 - n / 4); $('#ringN').textContent = `${n}/4`;
+    gsap.to(plane, { progress: n / 4, duration: reduce ? 0 : .9, ease: 'power2.inOut' });
+    if (n === 4 && !wasReady) { gsap.to('#readyPill', { opacity: 1, scale: 1, duration: .5, ease: 'back.out(2)' }); confetti(); }
+    if (n < 4) gsap.to('#readyPill', { opacity: 0, scale: .8, duration: .2 });
+    wasReady = n === 4;
+  });
+
+  // ---- before / after
+  const ba = $('#ba'), after = $('.after', ba), h = $('.handle', ba);
+  const setBA = p => { p = gsap.utils.clamp(0, 1, p); after.style.clipPath = `inset(0 0 0 ${p * 100}%)`; h.style.left = p * 100 + '%'; };
+  let down = false; const ev = e => { const r = ba.getBoundingClientRect(); setBA((e.clientX - r.left) / r.width); };
+  ba.addEventListener('pointerdown', e => { down = true; ba.setPointerCapture(e.pointerId); ev(e); });
+  ba.addEventListener('pointermove', e => { if (down || e.pointerType === 'mouse') ev(e); });
+  ba.addEventListener('pointerup', () => down = false);
+  ScrollTrigger.create({ trigger: ba, start: 'top 75%', once: true, onEnter: () => { if (reduce) return; const o = { p: .5 }; gsap.to(o, { p: .12, duration: 1.1, yoyo: true, repeat: 1, ease: 'sine.inOut', onUpdate: () => setBA(o.p) }); } });
+
+  // ---- HolaFlow demo
+  const cols = Object.fromEntries($$('.col').map(c => [c.dataset.col, c]));
+  const add = (col, id, t, isNew) => { const k = document.createElement('div'); k.className = 'kc' + (isNew ? ' new' : ''); k.dataset.id = id; k.innerHTML = `<small>${id}</small>${t}`; cols[col].appendChild(k); return k; };
+  add('todo', 'LAB-12', 'Offline pack · research'); add('doing', 'LAB-31', 'Travel Kit prototype'); add('doing', 'LAB-27', 'Fix connection flow'); add('valid', 'LAB-08', 'Get Ready survey');
+  const move = (id, col) => { const k = $(`.kc[data-id="${id}"]`); const a = k.getBoundingClientRect(); cols[col].appendChild(k); const b = k.getBoundingClientRect(); k.classList.add('new'); gsap.fromTo(k, { x: a.left - b.left, y: a.top - b.top }, { x: 0, y: 0, duration: reduce ? 0 : .8, ease: 'power3.inOut' }); };
+  const ensure = () => $('.kc[data-id="LAB-45"]') || add('todo', 'LAB-45', 'Run Travel Kit test · Mariana', true);
+  const notes = [
+    { s: 'Daily · notes', q: 'The Travel Kit prototype is ready for testing.', p: 'Move <b>LAB-31</b> · In progress → <b>Validation</b> · match 88%', a: () => move('LAB-31', 'valid') },
+    { s: 'Slack · #innovation-lab', q: 'Mariana runs the test next week.', p: 'Create <b>LAB-45</b> · “Run Travel Kit test” · owner Mariana', a: () => { const k = ensure(); gsap.from(k, { scale: .6, opacity: 0, duration: .5, ease: 'back.out(2)' }); } },
+    { s: 'Shared doc', q: 'Agreed deadline: December 5.', p: 'Set <b>LAB-45</b> due date → <b>Dec 5</b>', a: () => { const k = ensure(); if (!k.querySelector('em')) k.insertAdjacentHTML('beforeend', ' <em style="font-family:var(--sans);font-style:normal;font-size:12px">· Dec 5</em>'); gsap.fromTo(k, { scale: 1.08 }, { scale: 1, duration: .5 }); } },
+  ];
+  let approved = 0;
+  notes.forEach(n => {
+    const el = document.createElement('div'); el.className = 'note';
+    el.innerHTML = `<div class="src"><span class="mono">${n.s}</span><span class="mono" style="color:var(--mute-2)">sample</span></div><q>${n.q}</q><div class="prop">${n.p}</div><div class="acts"><button class="go" data-cursor="process">Process</button></div>`;
+    $('#notes').appendChild(el);
+    const acts = $('.acts', el);
+    $('.go', el).onclick = () => {
+      el.classList.add('open'); acts.innerHTML = '<button class="ok" data-cursor="yes">Approve</button><button class="no">Reject</button>';
+      $('.ok', el).onclick = () => { n.a(); approved++; $('#mA').textContent = approved; el.classList.add('done'); };
+      $('.no', el).onclick = () => { el.classList.add('done'); $('.prop', el).innerHTML += ' · <i>rejected, nothing written</i>'; };
+    };
+  });
+
+  // ---- Holafly Design chain
+  const skills = ['design-assistant', 'design-strategy', 'ux-research', 'benchmark', 'prototyping', 'motion-design', 'presentation', 'design-to-site', 'accessibility', 'publish-to-google', 'quality-gate'];
+  const plans = [['design-assistant', 'benchmark', 'presentation', 'motion-design', 'quality-gate'], ['design-assistant', 'design-strategy', 'prototyping', 'motion-design', 'accessibility'], ['design-assistant', 'design-to-site', 'publish-to-google', 'quality-gate']];
+  const sEls = skills.map(s => { const e = document.createElement('span'); e.textContent = s; $('#chain').appendChild(e); return e; });
+  $$('#asks button').forEach(b => b.onclick = () => {
+    $$('#asks button').forEach(x => x.classList.toggle('on', x === b)); sEls.forEach(e => e.classList.remove('lit'));
+    plans[+b.dataset.c].forEach((s, i) => gsap.delayedCall(reduce ? 0 : i * .35, () => { const e = sEls[skills.indexOf(s)]; e.classList.add('lit'); gsap.fromTo(e, { scale: 1.15 }, { scale: 1, duration: .4 }); }));
+  });
+  SITE.reveal('.play, .principles > div, .ideas span, .asks, .chain');
+})();
+</script>
+</body>
+</html>
