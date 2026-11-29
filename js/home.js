@@ -270,9 +270,8 @@
       .to(toks, { scale: 0, duration: .2 }, 'mid+=1.4');
   });
 
-  /* ---------- about: horizontal ---------- */
-  const track = $('#track');
-  if (!reduce) gsap.to(track, { x: () => -(track.scrollWidth - innerWidth), ease: 'none',
-    scrollTrigger: { trigger: '#about', start: 'top top', end: () => '+=' + (track.scrollWidth - innerWidth), pin: true, scrub: 1, invalidateOnRefresh: true } });
   SITE.reveal('.more h3, .ref');
+  // the About frame is clean like the reference: the scene index steps aside while it is on screen
+  // (created last, so its position accounts for every pinned scene above it)
+  ScrollTrigger.create({ trigger: '#about', start: 'top 60%', end: 'bottom 40%', onToggle: st => gsap.to(hudEl, { autoAlpha: st.isActive ? 0 : 1, duration: .3, overwrite: true }) });
 })();
