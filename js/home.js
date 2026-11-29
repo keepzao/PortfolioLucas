@@ -55,11 +55,17 @@
   scrollTo(0, 0); SITE.lenis && SITE.lenis.stop(); document.documentElement.style.overflow = 'hidden';
   const guy = $('#ldGuy'), panel = $('#ldPanel'), pct = $('#ldPct');
   const frames = $$('img', guy);
-  const L = { p: 0 }, START = innerWidth <= 860 ? 50 : 38;   // panel's left edge: 38% of the screen (50% on phones, where he is bigger)
+  // the screen starts black; he comes in from the left edge with his hands on the panel and pushes it all the way out.
+  // L.x = where the panel's edge is, in % of the screen (his hands are always on it)
+  const START = 6;
+  let GW = 25;                                                     // his width, % of the screen
+  const measureGuy = () => { GW = guy.offsetWidth / innerWidth * 100; };
+  measureGuy(); addEventListener('resize', measureGuy);
+  const END = () => 100 + GW + 2;                                  // he and the panel have just left the screen
+  const L = { x: START };
   const placeLoader = () => {
-    const left = START + L.p * 86;                                 // at 100% he and the panel have just left the screen
-    panel.style.left = left + '%'; guy.style.left = left + '%';    // hands always on the panel
-    pct.textContent = String(Math.round(Math.min(1, L.p) * 100)).padStart(3, '0');
+    panel.style.left = L.x + '%'; guy.style.left = L.x + '%';
+    pct.textContent = String(Math.round(Math.max(0, Math.min(1, (L.x - START) / (END() - START))) * 100)).padStart(3, '0');
   };
   placeLoader();
 
@@ -72,21 +78,45 @@
     const tl = gsap.timeline({ onComplete: () => { $('#loader').remove(); unlock(); intro(); } });
     tl.to('#loader', { yPercent: -100, duration: reduce ? 0 : .9, ease: 'expo.inOut' }, reduce ? 0 : .1);
   };
-  if (reduce) { L.p = 1; placeLoader(); loaded.then(finishLoader); }
+  if (reduce) { L.x = END(); placeLoader(); loaded.then(finishLoader); }
   else {
-    // he walks the panel out, frame by frame (hand-drawn walk cycle), the panel moving with every step
-    const FPS = 6, RATE = .23;                     // frames per second · screen progress per second while walking
-    let t = 0, cur = 2, done = false;
-    const show = i => { if (i === cur) return; frames[cur].classList.remove('on'); frames[i].classList.add('on'); cur = i; };
-    gsap.ticker.add(function walkTick(_, dtMs) {
-      if (done) return;
-      const dt = Math.min(dtMs, 50) / 1000, target = isLoaded ? 1 : .74;
-      if (L.p < target) {                                       // walking
-        L.p = Math.min(target, L.p + dt * (isLoaded ? RATE * 1.3 : RATE)); placeLoader();
-        t += dt; show(Math.floor(t * FPS) % frames.length);
-      } else if (isLoaded) { done = true; gsap.ticker.remove(walkTick); finishLoader(); }
-      else show(2);                                             // waiting on the network: both feet planted, holding the panel
-    });
+    // the push follows the character's own take (116 frames at 30 fps, his effort marked per frame):
+    // light steps with two shoves (0–1.2 s), then he gets stuck and strains at full force (1.3–2.9 s, the face changes),
+    // then the panel gives and flies out. The full stop is also where it waits for the page.
+    const K = [[0, 2], [.1, 9.3], [.2, 17.6], [.3, 27], [.4, 29.7], [.5, 29.9], [.6, 29.9], [.7, 30], [.8, 31.3], [.9, 34.3],
+      [1, 45.9], [1.1, 52.9], [1.2, 58.6], [1.3, 60.1], [1.6, 60.2], [2, 60.3], [2.3, 60.6], [2.5, 61.3], [2.7, 62.6], [2.85, 64.5],
+      [2.95, 68], [3.05, 76], [3.15, 90]];
+    K.push([3.15 + (END() - 90) / 150, END()]);
+    // smooth curve through the samples that never goes backwards (monotone cubic, Fritsch–Carlson)
+    const n = K.length, d = [], m = [];
+    for (let i = 0; i < n - 1; i++) d[i] = (K[i + 1][1] - K[i][1]) / (K[i + 1][0] - K[i][0]);
+    m[0] = d[0]; m[n - 1] = d[n - 2];
+    for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2;
+    for (let i = 0; i < n - 1; i++) { if (!d[i]) { m[i] = m[i + 1] = 0; continue; }
+      const a = m[i] / d[i], b = m[i + 1] / d[i], h = a * a + b * b; if (h > 9) { const k = 3 / Math.sqrt(h); m[i] = k * a * d[i]; m[i + 1] = k * b * d[i]; } }
+    const at = u => {
+      let i = 0; while (i < n - 2 && u > K[i + 1][0]) i++;
+      const h = K[i + 1][0] - K[i][0], s = Math.max(0, Math.min(1, (u - K[i][0]) / h)), s2 = s * s, s3 = s2 * s;
+      return (2 * s3 - 3 * s2 + 1) * K[i][1] + (s3 - 2 * s2 + s) * h * m[i] + (-2 * s3 + 3 * s2) * K[i + 1][1] + (s3 - s2) * h * m[i + 1];
+    };
+    // the drawing is one continuous take at 30 fps, so the frame simply follows the clock of the push.
+    // While the page is still loading at the full stop he keeps straining (the full-effort frames, back and forth).
+    const T = K[n - 1][0], NF = frames.length, PU = { u: 0 };
+    let cur = 0, waiting = false, wt = 0;
+    // a frame that hasn't arrived yet is skipped (the previous one stays), so a slow connection never shows a blank
+    const show = i => { if (i === cur || !frames[i].complete) return; frames[cur].classList.remove('on'); frames[i].classList.add('on'); cur = i; };
+    const STUCK = [45, 80];
+    const walk = (_, dtMs) => {
+      if (!waiting) { show(Math.min(NF - 1, Math.floor(PU.u * 30))); return; }
+      wt += Math.min(dtMs, 50) / 1000 * 30; const span = STUCK[1] - STUCK[0], k = Math.floor(wt) % (span * 2);
+      show(STUCK[0] + (k < span ? k : span * 2 - k));
+    };
+    gsap.ticker.add(walk);
+    const tl = gsap.timeline({ onComplete: () => { gsap.ticker.remove(walk); finishLoader(); } });
+    const run = (from, to) => tl.fromTo(PU, { u: from }, { u: to, duration: to - from, ease: 'none', immediateRender: false, onUpdate: () => { L.x = at(PU.u); placeLoader(); } });
+    run(0, 2);
+    tl.add(() => { if (!isLoaded) { waiting = true; tl.pause(); loaded.then(() => { waiting = false; tl.play(); }); } });   // the full stop waits for the page
+    run(2, T);
   }
 
   /* =====================================================================

@@ -15,7 +15,7 @@ async function init() {
   await document.fonts.load('100px Anton');
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-  let DPR = Math.min(devicePixelRatio, mobile ? 1 : 1.25);
+  let DPR = Math.min(devicePixelRatio, mobile ? 1.25 : 1.5);
   renderer.setPixelRatio(DPR);
   renderer.transmissionResolutionScale = .7;   // refraction buffer at half resolution: same look, much lighter
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -37,29 +37,93 @@ async function init() {
   const curve = new THREE.Mesh(new THREE.CircleGeometry(1, 160), new THREE.MeshBasicMaterial({ color: 0xff4f9a, toneMapped: false }));
   curve.position.z = -.6; scene.add(curve);
 
-  /* ---------- headline lines as textured planes (opaque via alphaTest so the glass refracts them) ---------- */
+  /* ---------- headline lines: one plane per line, drawn in a shader ----------
+     · sharp: each texture covers only the letters, at up to 2.5x the screen pixels
+     · opaque (discard) so the glass refracts them; edges smoothed with alpha-to-coverage
+     · the highlighted word (FEEL / BEHIND THEM.) has a soft gloss
+     · hover: the letters crack where the mouse passes. A small "damage" map follows the mouse; the letters are cut
+       into glass-like cells, damaged cells split along the cracks, shift and tilt, then slowly mend. */
   const domLines = [...document.querySelectorAll('#hl1 .ln, #hl2 .ln')];
   const gsap = window.gsap;
   const lineEls = domLines.map(ln => [ln.querySelector('.lt'), ln.querySelector('.lt2') || ln.querySelector('.lt')]);
-  const planes = domLines.map(() => {
-    const cv = document.createElement('canvas');
-    const tex = new THREE.CanvasTexture(cv);
-    tex.colorSpace = THREE.SRGBColorSpace; tex.generateMipmaps = false; tex.minFilter = THREE.LinearFilter;
-    tex.wrapT = THREE.ClampToEdgeWrapping; tex.repeat.set(1, 1 / 3);
-    const mat = new THREE.MeshBasicMaterial({ map: tex, alphaTest: .5, toneMapped: false });
-    const U = { uMx: { value: 0 }, uAmp: { value: 0 }, uTilt: { value: 0 }, uW: { value: .08 }, uT: { value: 0 } };
-    mat.onBeforeCompile = sh => {
-      Object.assign(sh.uniforms, U);
-      sh.vertexShader = 'uniform float uMx, uAmp, uTilt, uW, uT;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
-        float d = (position.x - uMx) / uW, g = exp(-d * d);
-        transformed.x += (position.x - uMx) * g * uAmp * .9;                       // letters push apart (lens)
-        transformed.y *= 1. + g * uAmp * (.55 + .12 * sin(uT * 9. + position.x * 40.));   // and swell taller, jiggling
-        transformed.y += g * uTilt * (position.x - uMx) * 6.;                       // lean with the mouse speed
-      `);
-    };
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1, 240, 1), mat);
-    scene.add(m); return { m, cv, tex, U, amp: 0, vel: 0, tilt: 0, mx: 0, half: .5 };
+  const NONE = new THREE.DataTexture(new Uint8Array(4), 1, 1); NONE.needsUpdate = true;
+  const col = h => new THREE.Color(h);
+  const LIQ = { pink: [col(0xff4f9a), col(0xffa3c9)], white: [col(0xffffff), col(0xffd3e6)] };
+  const CELL = 34;                                   // size of a glass cell, css px
+  const VERT = `
+    varying vec2 vUv;
+    void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`;
+  const FRAG = `
+    uniform sampler2D map, mask, dmg; uniform float uOff, uT, uHas, uHot, uMx; uniform vec3 uC2, uC3; uniform vec2 uPx;
+    varying vec2 vUv;
+    vec2 h22(vec2 p) { p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3))); return fract(sin(p) * 43758.5453); }
+    vec4 letters(vec2 s) {
+      vec2 uv = vec2(s.x, clamp(s.y, 0., 1.) / 3. + uOff);
+      vec4 c = texture2D(map, uv); float a = c.a; vec3 rgb = c.rgb;
+      if (uHas > .5) {
+        float m = texture2D(mask, uv).a;
+        float pos = mod(uT * .22, 1.6) - .3;
+        float sweep = exp(-pow((s.x - (s.y - .5) * .25 - pos) / .07, 2.));
+        float near = exp(-pow((s.x - .5 - uMx) / .09, 2.)) * uHot;
+        rgb = mix(rgb, mix(uC2, uC3, clamp(sweep * .55 + near * .6, 0., 1.)), m); a = max(a, m);
+      }
+      return vec4(rgb, a);
+    }
+    void main() {
+      vec2 cells = uPx / ${CELL}.;
+      vec2 q = vUv * cells, ip = floor(q), fp = fract(q);
+      float d1 = 9., d2 = 9.; vec2 rel = vec2(0.), id = vec2(0.);
+      for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+        vec2 g = vec2(float(i), float(j)), o = .15 + .7 * h22(ip + g), r = g + o - fp; float d = dot(r, r);
+        if (d < d1) { d2 = d1; d1 = d; rel = r; id = ip + g; } else if (d < d2) d2 = d;
+      }
+      float edge = sqrt(d2) - sqrt(d1);                       // ~ distance to the crack, in cells
+      vec2 cc = (q + rel) / cells;                            // this cell's centre, in plane uv
+      float dm = texture2D(dmg, cc).r;
+      vec2 s = vUv; vec2 rn = h22(id * 1.7 + 3.1) - .5;
+      if (dm > .02) {
+        float k = smoothstep(.2, 1., dm);                      // light damage: nothing yet; then the cracks open
+        if (k > 0. && edge < .025 + .07 * k) discard;
+        float ang = rn.x * .6 * k, cs = cos(ang), sn = sin(ang);
+        vec2 px = (vUv - cc) * uPx;
+        px = mat2(cs, -sn, sn, cs) * px;
+        vec2 off = rn * vec2(16., 12.) * k + vec2(0., -12. * k * k);    // the piece shifts and sags a little
+        s = cc + (px - off) / uPx;
+      }
+      vec4 c = letters(s);
+      vec3 rgb = c.rgb;
+      if (dm > .02) {
+        float k2 = smoothstep(.2, 1., dm);
+        rgb *= 1. + rn.y * .22 * k2;                                         // each piece catches the light differently
+        rgb = mix(rgb, vec3(1.), smoothstep(.12, .03, edge) * k2 * .18);     // a faint glint along the crack
+      }
+      float fw = max(fwidth(c.a), 1e-4);
+      float cov = smoothstep(.5 - fw, .5 + fw, c.a);
+      if (cov < .02) discard;
+      gl_FragColor = vec4(rgb, cov);
+      #include <colorspace_fragment>
+    }`;
+  const planes = domLines.map(ln => {
+    const mk = () => { const cv = document.createElement('canvas'), tex = new THREE.CanvasTexture(cv);
+      tex.colorSpace = THREE.SRGBColorSpace; tex.generateMipmaps = false; tex.minFilter = THREE.LinearFilter; tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping; return { cv, tex }; };
+    const base = mk(), special = ln.querySelector('em, .wt') ? mk() : null;
+    const kind = ln.querySelector('.wt') ? 'white' : 'pink';
+    const U = { map: { value: base.tex }, mask: { value: special ? special.tex : NONE }, dmg: { value: NONE }, uHas: { value: special ? 1 : 0 },
+      uC2: { value: LIQ[kind][0] }, uC3: { value: LIQ[kind][1] }, uPx: { value: new THREE.Vector2(1, 1) },
+      uOff: { value: 1 / 3 }, uT: { value: 0 }, uHot: { value: 0 }, uMx: { value: 0 } };
+    const mat = new THREE.ShaderMaterial({ uniforms: U, vertexShader: VERT, fragmentShader: FRAG, alphaToCoverage: true });
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
+    scene.add(m);
+    return { m, base, special, U, mx: 0, hot: 0, half: .5, wpx: 1, lh: 1, D: null, any: false, last: null };
   });
+  // damage map of a line: one value per ~10 css px, 0 (whole) → 1 (broken)
+  const makeDamage = p => {
+    const nx = Math.max(8, Math.ceil(p.wpx / 10)), ny = Math.max(4, Math.ceil(p.lh / 10));
+    const data = new Uint8Array(nx * ny * 4), tex = new THREE.DataTexture(data, nx, ny);
+    tex.magFilter = tex.minFilter = THREE.LinearFilter; tex.needsUpdate = true;
+    if (p.D) p.D.tex.dispose();
+    p.D = { nx, ny, v: new Float32Array(nx * ny), data, tex }; p.U.dmg.value = tex;
+  };
 
   let K = 1, W = 1, H = 1;                       // world units per css pixel
   const toWorld = (x, y) => [(x - W / 2) * K, -(y - H / 2) * K];
@@ -67,22 +131,29 @@ async function init() {
     W = canvas.clientWidth; H = canvas.clientHeight;
     renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix();
     K = (2 * CAMZ * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) / H;
-    const box = open.getBoundingClientRect(), dpr = Math.min(devicePixelRatio, 2);
+    const box = open.getBoundingClientRect();
     domLines.forEach((ln, i) => {
       const lt = ln.querySelector('.lt2') || ln.querySelector('.lt'), r = ln.getBoundingClientRect(), cs = getComputedStyle(ln);
-      const fs = parseFloat(cs.fontSize), lh = r.height, { cv, tex, m } = planes[i];
-      cv.width = Math.round(W * dpr); cv.height = Math.round(lh * 3 * dpr);
-      const c = cv.getContext('2d'); c.clearRect(0, 0, cv.width, cv.height);
-      c.font = `400 ${fs * dpr}px Anton`; c.textBaseline = 'alphabetic';
-      const segs = [...lt.childNodes].map(n => [n.textContent.toUpperCase(), getComputedStyle(n.nodeType === 1 ? n : lt).color]);
-      const total = segs.reduce((a, [t]) => a + c.measureText(t).width, 0);
-      const mH = c.measureText('H'), asc = mH.actualBoundingBoxAscent;
-      let x = (cv.width - total) / 2; const y = cv.height / 2 + asc / 2;
-      segs.forEach(([t, col]) => { c.fillStyle = col; c.fillText(t, x, y); x += c.measureText(t).width; });
-      planes[i].half = total / cv.width / 2; planes[i].U.uW.value = Math.min(.09, 150 / W);
-      tex.needsUpdate = true;
+      const fs = parseFloat(cs.fontSize), lh = r.height, P = planes[i];
+      const whole = !!ln.querySelector('.wt');
+      const segs = [...lt.childNodes].map(n => [n.textContent.toUpperCase(), getComputedStyle(n.nodeType === 1 ? n : lt).color, whole || n.nodeType === 1]);
+      const meas = document.createElement('canvas').getContext('2d'); meas.font = `400 ${fs}px Anton`;
+      const textW = segs.reduce((a, [t]) => a + meas.measureText(t).width, 0);
+      const wpx = textW + fs * .9;                                         // room for the swell on both sides
+      const R = Math.max(1, Math.min(2.5, 4096 / wpx, 4096 / (lh * 3)));   // texture pixels per css pixel
+      const paint = (cv, onlySpecial) => {
+        cv.width = Math.round(wpx * R); cv.height = Math.round(lh * 3 * R);
+        const c = cv.getContext('2d'); c.clearRect(0, 0, cv.width, cv.height);
+        c.font = `400 ${fs * R}px Anton`; c.textBaseline = 'alphabetic';
+        const asc = c.measureText('H').actualBoundingBoxAscent;
+        let x = (cv.width - textW * R) / 2; const y = cv.height / 2 + asc / 2;
+        segs.forEach(([t, color, sp]) => { if (sp === onlySpecial) { c.fillStyle = onlySpecial ? '#fff' : color; c.fillText(t, x, y); } x += c.measureText(t).width; });
+      };
+      paint(P.base.cv, false); P.base.tex.dispose(); P.base.tex.needsUpdate = true;
+      if (P.special) { paint(P.special.cv, true); P.special.tex.dispose(); P.special.tex.needsUpdate = true; }
+      P.half = textW / wpx / 2; P.wpx = wpx; P.lh = lh; P.U.uPx.value.set(wpx, lh); makeDamage(P);
       const [wx, wy] = toWorld(W / 2, r.top - box.top + lh / 2);
-      m.scale.set(W * K, lh * K, 1); m.position.set(wx, wy, 0);
+      P.m.scale.set(wpx * K, lh * K, 1); P.m.position.set(wx, wy, 0);
     });
     curve.scale.setScalar(Math.max(W, H) * 1.4 * K);
   };
@@ -227,6 +298,7 @@ async function init() {
   addEventListener('pointermove', e => { M.tx = e.clientX / innerWidth - .5; M.ty = e.clientY / innerHeight - .5;
     if (e.pointerType === 'mouse') { P.vx = e.clientX - P.x; P.x = e.clientX; P.y = e.clientY; } }, { passive: true });
   document.addEventListener('pointerleave', () => { P.x = P.y = -1e4; });
+
   const clock = new THREE.Clock();
   const PINK = new THREE.Color(0xffe3ef), PALE = new THREE.Color(0xffffff);
   // adaptive quality: if the machine can't keep up, drop resolution and the colour dispersion
@@ -245,23 +317,50 @@ async function init() {
     // headline lines: v = 1 (below) → 0 (in place) → -1 (rolled out upwards)
     planes.forEach((p, i) => {   // follow the DOM lines (intro layer + scroll layer), in percent of the line height
       const v = (gsap.getProperty(lineEls[i][0], 'yPercent') + gsap.getProperty(lineEls[i][1], 'yPercent')) / 115;
-      p.tex.offset.y = 1 / 3 + Math.max(-1, Math.min(1, v)) / 3;
-      // hover: only over the letters of a line that is on screen
-      const r = domLines[i].getBoundingClientRect(), lx = P.x / W - .5;
-      const on = !reduce && !BRK.on && Math.abs(v) < .3 && P.y > r.top && P.y < r.bottom && Math.abs(lx) < p.half + .01;
-      if (on) p.mx += (lx - p.mx) * .25;
-      p.vel += ((on ? 1 : 0) - p.amp) * .09; p.vel *= .8; p.amp += p.vel;           // spring: overshoots, then settles
-      p.tilt += ((on ? Math.max(-1, Math.min(1, P.vx / 40)) : 0) - p.tilt) * .12;
-      p.U.uMx.value = p.mx; p.U.uAmp.value = p.amp * .6; p.U.uTilt.value = p.tilt * .05; p.U.uT.value = t;
+      p.U.uOff.value = 1 / 3 + Math.max(-1, Math.min(1, v)) / 3; p.U.uT.value = t;
+      const r = domLines[i].getBoundingClientRect(), live = !reduce && !BRK.on && Math.abs(v) < .3;
+      const lx = (P.x - W / 2) / p.wpx;                                   // mouse in plane units
+      const on = live && P.y > r.top - 20 && P.y < r.bottom + 20 && Math.abs(lx) < p.half + .04;
+      if (on) p.mx += (lx - p.mx) * .3;
+      p.hot += ((on ? 1 : 0) - p.hot) * .06;
+      p.U.uMx.value = p.mx; p.U.uHot.value = p.hot;
+      // cracks: paint damage along the path the mouse just travelled, then let it mend
+      const D = p.D; if (!D) return;
+      const mx = (lx + .5) * p.wpx, my = (1 - (P.y - r.top) / r.height) * p.lh;    // mouse in plane px (y up)
+      const moved = p.last ? Math.hypot(mx - p.last[0], my - p.last[1]) : 0;
+      let dirty = p.any;
+      if (on && moved > .5) {
+        const R = 46, steps = Math.min(12, Math.ceil(moved / 12));
+        for (let k = 1; k <= steps; k++) {
+          const cx = p.last[0] + (mx - p.last[0]) * k / steps, cy = p.last[1] + (my - p.last[1]) * k / steps;
+          const i0 = Math.max(0, Math.floor((cx - R) / p.wpx * D.nx)), i1 = Math.min(D.nx - 1, Math.ceil((cx + R) / p.wpx * D.nx));
+          const j0 = Math.max(0, Math.floor((cy - R) / p.lh * D.ny)), j1 = Math.min(D.ny - 1, Math.ceil((cy + R) / p.lh * D.ny));
+          for (let j = j0; j <= j1; j++) for (let ii = i0; ii <= i1; ii++) {
+            const dx = (ii + .5) / D.nx * p.wpx - cx, dy = (j + .5) / D.ny * p.lh - cy, f = 1 - Math.hypot(dx, dy) / R;
+            if (f > 0) { const n = j * D.nx + ii; D.v[n] = Math.max(D.v[n], Math.min(1, f * 1.8)); }
+          }
+        }
+        dirty = true;
+      }
+      p.last = on ? [mx, my] : null;
+      if (dirty) {
+        let any = false;
+        for (let n = 0; n < D.v.length; n++) {
+          let x = D.v[n]; if (x > 0) { x = Math.max(0, x - dt * .55); D.v[n] = x; any = any || x > 0; }   // mends in ~2s
+          D.data[n * 4] = x * 255;
+        }
+        D.tex.needsUpdate = true; p.any = any;
+      }
     });
-    P.vx *= .85;
+    P.vx *= .85; P.tap = null;
     // pink world rising from the bottom (same motion as the DOM curve)
     const R = curve.scale.x, topPx = H + (-.4 * H - H) * S.curve;           // top edge: 100% → -40vh
     curve.position.y = -((topPx - H / 2) * K) - R;
     // shards
-    const spin = reduce ? 0 : 1 + S.p * 3;
+    const spin = reduce ? 0 : 1 + S.p * .6;
     shards.forEach((o, i) => {
-      if (!BRK.on) { o.m.rotation.x = o.r0.x + Math.sin(t * .35 + o.ph) * .12 + o.spin.x * t * spin; o.m.rotation.y = o.r0.y + Math.cos(t * .3 + o.ph) * .14 + o.spin.y * t * spin; o.m.rotation.z = o.r0.z + o.spin.z * t * spin; }
+      o.acc = (o.acc || 0) + dt * spin;
+      if (!BRK.on) { o.m.rotation.x = o.r0.x + Math.sin(t * .35 + o.ph) * .12 + o.spin.x * o.acc; o.m.rotation.y = o.r0.y + Math.cos(t * .3 + o.ph) * .14 + o.spin.y * o.acc; o.m.rotation.z = o.r0.z + o.spin.z * o.acc; }
       const k = Math.min(1, Math.max(0, S.intro * 1.5 - i / N * .5));
       o.m.scale.setScalar(o.sc * k);
       o.m.position.set(o.base.x + Math.sin(t * .3 + o.ph) * .3, o.base.y + S.p * o.lift + (reduce ? 0 : Math.sin(t * .6 + o.ph) * .25), o.base.z);
