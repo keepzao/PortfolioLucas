@@ -144,12 +144,11 @@ main{position:relative;z-index:1}
 .about .mono{color:var(--soft)}
 .about ul,.about ol{list-style:none;margin:0;padding:0}
 .ab-big{font-family:"Barlow Condensed","DM Sans",sans-serif;font-weight:500;text-transform:uppercase;color:var(--pink);font-size:clamp(18px,2.1vw,42px);line-height:.98;letter-spacing:0}
-/* 1996 behind the character: light grey, readable */
-.ab-years{position:absolute;left:0;right:0;top:50%;transform:translateY(-46%);pointer-events:none;height:min(40vh,24vw)}
-.ab-years span{position:absolute;top:0;font-family:"Inter Tight","DM Sans",sans-serif;font-weight:700;font-size:min(46vh,27.5vw);line-height:.84;letter-spacing:-.065em;color:#D3CCC5;user-select:none}
-.ab-years .y1{left:calc(var(--pad) - .06em)}
-.ab-years .y2{left:var(--col)}
-.ab-since{position:absolute;left:var(--pad);top:calc(50% - min(23vh,14vw) - 26px);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+/* 1996: one huge word filling the background, the head floats in front of it */
+.ab-years{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.ab-word{position:relative;display:flex;font-family:"Inter Tight","DM Sans",sans-serif;font-weight:700;font-size:min(41vw,86vh);line-height:.76;letter-spacing:-.065em;color:#DCD5CE;user-select:none;transform:translateY(4%)}
+.ab-word span.y1,.ab-word span.y2{display:block}
+.ab-since{position:absolute;left:.04em;bottom:calc(100% + 14px);font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.14em;line-height:1;text-transform:uppercase}
 .ab-facts{position:absolute;left:var(--col);top:max(76px,9vh);right:var(--pad);z-index:3}
 .ab-andw{position:absolute;left:var(--col);top:50%;transform:translateY(-50%);z-index:3}
 .ab-line{position:absolute;left:var(--col);right:calc(var(--pad) + max(118px,9.5vw));bottom:max(22px,3.5vh);z-index:3;margin:0}
@@ -194,11 +193,10 @@ main{position:relative;z-index:1}
   .ab-years,.ab-since,.ab-facts,.ab-andw,.ab-line,.ab-head,.ab-cols,.ab-trust{position:relative;inset:auto;transform:none;width:auto;max-width:none}
   .ab-big{font-size:clamp(20px,6.2vw,30px)}
   .ab-facts{order:1}
-  .ab-years{order:2;height:0;margin-top:14px}
-  .ab-years span{font-size:40vw;top:min(64vw,330px)}
-  .ab-years .y1{left:-1vw} .ab-years .y2{left:auto;right:-1vw}
+  .ab-years{order:2;height:0;margin-top:14px;overflow:visible;display:block}
+  .ab-word{position:absolute;left:50%;top:min(52vw,280px);transform:translateX(-50%);font-size:27vw}
   .ab-head{order:2;height:min(118vw,620px);align-self:center;margin-top:8px}
-  .ab-since{display:none}
+  .ab-since{bottom:calc(100% + 8px);font-size:10px}
   .ab-andw{order:3;margin-top:16px}
   .ab-line{order:4;margin-top:6px}
   .ab-bubble{right:auto;left:-6%;top:40%;max-width:160px;font-size:15px}

@@ -1,7 +1,7 @@
 /* About · "since 1996"
-   Closed: a small head floats in the middle of 1996, blinking (and winking now and then); it looks up when the mouse
-   comes near and a bubble asks if you want to see inside.
-   Click: it grows into the frame, squashes, pops open (star eyes) and everything it holds bursts out, each object on
+   Closed: a small head floats in front of the big 1996, right in its middle, blinking (and winking now and then); when the mouse
+   comes near a bubble asks if you want to see inside.
+   Click: in one go it pops open (star eyes), grows into the frame and everything it holds bursts out, each object on
    its own arc and spin, with a puff and twinkling sparks; then the objects float, follow the mouse a little and react
    when touched. Click again: they get sucked back in, the head closes and shrinks back into 1996.
    Keyboard: Enter / Space. Phones: no shrinking, the layout is stacked. */
@@ -19,7 +19,7 @@
 
   let shown = layers['01'], open = false, busy = false, near = false;
   const face = k => { const n = layers[k]; if (!n || n === shown) return; n.classList.add('on'); shown.classList.remove('on'); shown = n; };
-  const rest = () => open ? '18' : (near ? '07' : '01');          // open: always star eyes
+  const rest = () => open ? '18' : '01';                          // open: always star eyes; the eyes don't react to hover
   layers['01'].classList.add('on');
 
   /* ---------- closed: small, centred in 1996 ---------- */
@@ -27,10 +27,9 @@
   const wide = () => innerWidth > 860;
   const closedPose = () => {
     if (!wide()) return { x: 0, y: 0, scale: 1 };
-    const sec = section.getBoundingClientRect(), yrs = section.querySelector('.ab-years').getBoundingClientRect();
-    const y1 = section.querySelector('.ab-years .y1').getBoundingClientRect(), y2 = section.querySelector('.ab-years .y2').getBoundingClientRect();
-    const H = sec.height, s = Math.max(.32, Math.min(1, (yrs.height * 1.12) / ((1 - HEAD_TOP) * H)));
-    const cx = (y1.right + y2.left) / 2 - sec.left, cy = yrs.top + yrs.height / 2 - sec.top;
+    const sec = section.getBoundingClientRect(), yrs = section.querySelector('.ab-word').getBoundingClientRect();
+    const H = sec.height, s = Math.max(.32, Math.min(1, (yrs.height * 1.02) / ((1 - HEAD_TOP) * H)));
+    const cx = yrs.left + yrs.width / 2 - sec.left, cy = yrs.top + yrs.height / 2 - sec.top;
     return { x: cx - sec.width * .47, y: cy - H * (1 - (1 - HEAD_MID) * s), scale: s };
   };
   const setInv = s => root.style.setProperty('--inv', (1 / s).toFixed(3));   // the bubble keeps its size
@@ -85,12 +84,11 @@
     busy = true; open = true; root.setAttribute('aria-expanded', 'true'); root.dataset.cursor = 'close'; showBubble(false); float(false);
     const tl = gsap.timeline({ onComplete: () => { busy = false; face(rest()); startFloat(); } });
     if (reduce) { gsap.set(root, { x: 0, y: 0, scale: 1 }); setInv(1); face('18'); root.classList.add('is-open'); gsap.set([...items, ...sparks], { autoAlpha: 1, x: 0, y: 0, scale: 1, rotation: 0 }); return tl; }
-    tl.to(root, { x: 0, y: 0, scale: 1, duration: .75, ease: 'power3.inOut', onUpdate: () => setInv(gsap.getProperty(root, 'scale')) })
-      .call(() => face('08'), null, '-=.25')
-      .to(stage, { scaleY: .92, scaleX: 1.05, duration: .16, ease: 'power2.in', transformOrigin: '50% 100%' })
-      .call(() => { face('18'); root.classList.add('is-open'); puff(); })
-      .to(stage, { scaleY: 1, scaleX: 1, duration: .9, ease: 'elastic.out(1, .32)' });
-    const t0 = tl.duration() - .9;
+    // it all happens at once: the head pops open and grows into the frame while everything bursts out
+    tl.call(() => { face('18'); root.classList.add('is-open'); puff(); }, null, 0)
+      .to(root, { x: 0, y: 0, scale: 1, duration: .8, ease: 'back.out(1.3)', onUpdate: () => setInv(gsap.getProperty(root, 'scale')) }, 0)
+      .fromTo(stage, { scaleY: .9, scaleX: 1.06 }, { scaleY: 1, scaleX: 1, duration: .9, ease: 'elastic.out(1, .32)', transformOrigin: '50% 100%' }, 0);
+    const t0 = 0;
     // every object on its own arc: sideways eased out, up with an overshoot, spinning into place
     items.slice().sort(() => Math.random() - .5).forEach((el, i) => {
       const from = inHead(el), cap = el.classList.contains('is-cap'), t = t0 + .02 + i * .05, d = rnd(.95, 1.3);
