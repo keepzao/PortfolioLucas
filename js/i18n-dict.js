@@ -347,6 +347,7 @@
   [`Working worldwide`, `Trabalhando com o mundo todo`, `Trabajando con todo el mundo`],
   [`close`, `fechar`, `cerrar`],
   [`About me`, `Sobre mim`, `Sobre mí`],
+  [`iF Design Award ✦ Finalist ✦ Nominee ✦`, `iF Design Award ✦ Finalista ✦ Indicado ✦`, `iF Design Award ✦ Finalista ✦ Nominado ✦`],
   ];
   const D = { pt: {}, es: {} };
   T.forEach(([en, pt, es]) => { D.pt[en] = pt; D.es[en] = es; });

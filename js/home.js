@@ -263,11 +263,22 @@
   const somaV = scrubVideo($('#somaVid'));
   slowScrub(somaV, '#s6');   // a 4-second clip, over the whole scene
   const toks = $$('#s6 .token'); pop(...toks); gsap.set(toks, { scale: 0 });
-  scene('s6', 5, tl => {
-    if (!tl) { gsap.set(toks, { scale: 1 }); return; }
-    const o = { p: 0 };
+  // the iF Design Award seal: falls on the screen like a stamp, the scene shakes, waves and rays go out, a shine crosses it
+  const ifB = $('#ifBadge'), ifShine = $('.if-shine', ifB), ifWaves = $$('.if-wave', ifB), ifRays = $$('.if-rays i', ifB);
+  pop(ifB); gsap.set(ifB, { opacity: 0 });
+  scene('s6', 5, (tl, s) => {
+    if (!tl) { gsap.set(toks, { scale: 1 }); gsap.set(ifB, { opacity: 1, rotation: -8 }); return; }
     tl.to(toks, { scale: 1, duration: .25, stagger: .25, ease: 'back.out(3)' }, 'mid+=.1')
-      .to(toks, { scale: 0, duration: .2 }, 'mid+=1.4');
+      .fromTo(ifB, { opacity: 0, scale: 3.4, rotation: -38, y: -60 }, { opacity: 1, scale: 1, rotation: -8, y: 0, duration: .32, ease: 'power4.in' }, 'mid+=.2')
+      .addLabel('land')
+      .fromTo($('.frame.vid', s), { x: 0 }, { keyframes: { x: [-9, 7, -4, 2, 0] }, duration: .2, ease: 'none' }, 'land')
+      .fromTo(ifB, { scale: 1 }, { keyframes: { scale: [.9, 1.06, 1] }, duration: .22, ease: 'none', immediateRender: false }, 'land')
+      .fromTo(ifWaves, { scale: 1, opacity: .9 }, { scale: i => 1.9 + i * .5, opacity: 0, duration: .45, stagger: .08, ease: 'power2.out', immediateRender: false }, 'land')
+      .fromTo(ifRays, { '--d': '70px', '--s': 0, opacity: 1 }, { '--d': '128px', '--s': 1, opacity: 0, duration: .4, stagger: { each: .01, from: 'random' }, ease: 'power3.out', immediateRender: false }, 'land')
+      .fromTo(ifShine, { '--sx': '0%' }, { '--sx': '420%', duration: .4, ease: 'power2.inOut', immediateRender: false }, 'land+=.15')
+      .to(ifB, { rotation: 4, y: -12, duration: .8, ease: 'none' }, 'land+=.2')
+      .to(toks, { scale: 0, duration: .2 }, 'mid+=1.4')
+      .to(ifB, { opacity: 0, scale: .6, y: -120, rotation: 20, duration: .3, ease: 'power2.in' }, 'mid+=1.45');
   });
 
   SITE.reveal('.more h3, .ref');
