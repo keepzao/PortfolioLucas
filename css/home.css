@@ -56,7 +56,7 @@ main{position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){ .badge svg{animation:none} }
 
 /* ---------- SCENES ---------- */
-.scene{position:relative;height:100vh;overflow:hidden;background:var(--black)}
+.scene{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--black)}
 .scene .big{position:absolute;left:0;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:clamp(120px,22vw,380px);font-weight:700;letter-spacing:-.07em;line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(255,79,154,.35);z-index:0;will-change:transform;pointer-events:none}
 .scene .info{position:absolute;left:var(--pad);bottom:7vh;z-index:6;max-width:min(440px,40vw)}
 .scene .idx{display:flex;align-items:center;gap:12px;margin-bottom:16px}
@@ -224,3 +224,76 @@ main{position:relative;z-index:1}
 @keyframes ifspin{to{transform:rotate(-360deg)}}
 @media (prefers-reduced-motion:reduce){.if-spin{animation:none}}
 @media (max-width:860px){.ifl{left:calc(4% + 59px)!important;top:calc(34% - 12px)!important}.ifb{width:118px}}
+
+/* private cases (Holafly, Nubank): blurred behind a lock until the password is typed */
+.scene.lk .L{filter:blur(calc(var(--lk,0) * 22px)) brightness(calc(1 - var(--lk,0) * .45)) saturate(calc(1 - var(--lk,0) * .5))}
+.scene .lk-chip{display:none}
+.scene.lk .lk-chip{display:flex;position:absolute;left:50%;top:44%;z-index:7;transform:translate(-50%,-50%);align-items:center;gap:14px;padding:12px 22px 12px 12px;border-radius:99px;background:rgba(246,239,234,.94);color:#0B0A0B;border:0;cursor:pointer;text-align:left;box-shadow:0 20px 60px rgba(0,0,0,.5);backdrop-filter:blur(6px);transition:background .3s}
+.scene.lk .lk-chip:hover{background:var(--pink)}
+.lk-ico{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#0B0A0B;color:var(--cream)}
+.lk-ico svg,.lkm-lock svg{width:22px;height:22px;overflow:visible}
+.lk-kh{fill:#0B0A0B}
+.lk-t b{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.lk-t small{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.6;margin-top:2px}
+.scene.lk .lk-chip .lk-ico{animation:lkpulse 2.4s var(--ease) infinite}
+@keyframes lkpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,79,154,.55)}60%{box-shadow:0 0 0 14px rgba(255,79,154,0)}}
+.scene.lk .open-case::before{content:"";width:12px;height:12px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.5 11V8a4.5 4.5 0 0 1 9 0v3' fill='none' stroke='%23000' stroke-width='2.6'/%3E%3Crect x='4.5' y='11' width='15' height='10.5' rx='2.6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.5 11V8a4.5 4.5 0 0 1 9 0v3' fill='none' stroke='%23000' stroke-width='2.6'/%3E%3Crect x='4.5' y='11' width='15' height='10.5' rx='2.6'/%3E%3C/svg%3E") center/contain no-repeat}
+.lk-ring{position:absolute;left:50%;top:44%;z-index:6;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;border:2px solid var(--pink);pointer-events:none}
+
+/* the login: sober frosted glass (light, Apple-like) over worlds of colour that change with every character */
+.lkm{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:16px;perspective:900px}
+.lkm[hidden]{display:none}
+.lkm-bg{position:absolute;inset:0;background:rgba(8,7,8,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.lkm-sheet{position:fixed;inset:0;pointer-events:none}
+.lkm-sheet.lkm-go{background:radial-gradient(circle at 50% 45%,#5BE07F,#34C759 45%,#1F9E44)}
+.lkm-glyph{position:fixed;z-index:1;pointer-events:none;line-height:1;font-family:system-ui,sans-serif}
+.lkm-card{--glow:0;position:relative;z-index:2;width:min(460px,100%);padding:36px 30px 24px;border-radius:32px;color:#111;text-align:center;transform-style:preserve-3d;
+  background:rgba(250,249,247,.62);
+  backdrop-filter:blur(30px) saturate(170%);-webkit-backdrop-filter:blur(30px) saturate(170%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px rgba(255,255,255,.45),0 0 calc(var(--glow) * 40px) rgba(255,255,255,calc(var(--glow) * .5)),0 30px 90px rgba(0,0,0,.35),0 2px 8px rgba(0,0,0,.08)}
+.lkm-card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(60% 45% at var(--gx,30%) var(--gy,0%),rgba(255,255,255,.55),transparent 65%)}
+.lkm-x{position:absolute;right:14px;top:12px;z-index:3;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.06);font-size:20px;line-height:1;color:#111;cursor:pointer;opacity:.7}
+.lkm-x:hover{opacity:1}
+.lkm-lock{display:grid;place-items:center;width:62px;height:62px;margin:0 auto 16px;border-radius:50%;color:#fff;background:#111;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.lkm-lock svg{width:26px;height:26px;overflow:visible}
+.lkm-lock .lk-kh{fill:#111}
+.lkm-k{color:rgba(17,17,17,.5)}
+.lkm-card h3{margin-top:8px;font-size:clamp(23px,2.8vw,29px);line-height:1.04;letter-spacing:-.035em;font-weight:600}
+.lkm-p{margin:10px auto 0;max-width:330px;font-size:14px;line-height:1.5;color:rgba(17,17,17,.62)}
+.lkm-slots{position:relative;display:grid;grid-template-columns:repeat(9,1fr);gap:clamp(5px,1.4vw,8px);max-width:380px;margin:24px auto 0;cursor:text;perspective:400px}
+.lkm-slots input{position:absolute;inset:0;z-index:2;width:100%;height:100%;opacity:0;border:0;font-size:16px;cursor:text}
+.lkm-s{position:relative;display:grid;place-items:center;aspect-ratio:3/4;border-radius:12px;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.05);transition:background .35s,box-shadow .35s}
+.lkm-s.on{background:rgba(255,255,255,.85)}
+.lkm-s.now{box-shadow:inset 0 0 0 1.5px #111,0 1px 2px rgba(0,0,0,.05)}
+.lkm-s.now::after{content:"";position:absolute;left:32%;right:32%;bottom:20%;height:2px;border-radius:2px;background:#111;animation:lkcaret 1s steps(2) infinite}
+@keyframes lkcaret{50%{opacity:0}}
+.lkm-s > i{width:11px;height:11px;border-radius:50%;background:#111;opacity:0;transform:scale(0)}
+.lkm-sp{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:#111;pointer-events:none}
+.lkm-rg{position:absolute;inset:0;border-radius:12px;border:1.5px solid #111;pointer-events:none}
+.lkm-shock,.lkm-cf,.lkm-comet{position:fixed;z-index:3;pointer-events:none}
+.lkm-shock{width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;border:2px solid var(--pink)}
+.lkm-cf{width:9px;height:14px;margin:-7px 0 0 -4.5px;border-radius:2px}
+.lkm-comet{width:22px;height:12px;margin:-6px 0 0 -11px;border-radius:99px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff);box-shadow:0 0 18px #fff,0 0 40px var(--pink)}
+.lkm-flash{position:fixed;inset:0;left:0!important;top:0!important;z-index:1;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.8),rgba(255,255,255,.2) 50%,transparent 75%)}
+.lkm-card.bad .lkm-s{background:rgba(255,59,48,.12);box-shadow:inset 0 0 0 1.5px #FF3B30}
+.lkm-card.ok .lkm-s{background:#34C759;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05)}
+.lkm-card.ok .lkm-s > i{background:#fff}
+.lkm-msg{min-height:20px;margin-top:12px;font-size:13px;color:rgba(17,17,17,.6)}
+.lkm-card.bad .lkm-msg{color:#D70015}
+.lkm-card.ok .lkm-msg{color:#1F9E44;font-weight:600}
+.lkm-ask{display:block;margin-top:4px;color:rgba(17,17,17,.45)}
+.lkm-ask a{text-decoration:underline;color:#111}
+.lk-ring.ok{border-color:#34C759}
+
+@media (max-width:860px){
+  /* Open case sits clear of the phone's browser bar and reads as the main action */
+  .scene .info{bottom:calc(9svh + env(safe-area-inset-bottom))}
+  .scene .open-case{margin-top:16px;padding:15px 22px;font-size:15px;background:var(--pink);color:#0B0A0B;box-shadow:0 10px 30px rgba(255,79,154,.35)}
+  .scene.lk .lk-chip{gap:10px;padding:8px 16px 8px 8px;white-space:nowrap;top:40%}
+  .lk-ico{width:38px;height:38px}
+  .lk-t b{font-size:14px}
+  .lk-t small{font-size:10px}
+  .lkm-card{padding:32px 18px 22px}
+  .lkm-s{border-radius:10px}
+  .lkm-s > i{width:9px;height:9px}
+}

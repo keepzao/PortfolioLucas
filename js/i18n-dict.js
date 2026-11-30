@@ -347,6 +347,17 @@
   [`Working worldwide`, `Trabalhando com o mundo todo`, `Trabajando con todo el mundo`],
   [`close`, `fechar`, `cerrar`],
   [`About me`, `Sobre mim`, `Sobre mí`],
+  // private cases on the home
+  [`Private case`, `Case privado`, `Caso privado`],
+  [`Not public yet · unlock`, `Ainda não é público · desbloquear`, `Aún no es público · desbloquear`],
+  [`Private work`, `Trabalho privado`, `Trabajo privado`],
+  [`These cases aren't public yet`, `Esses cases ainda não são públicos`, `Estos casos aún no son públicos`],
+  [`The Holafly and Nubank projects are still under wraps. Type the password to see them.`, `Os projetos da Holafly e do Nubank ainda são confidenciais. Digite a senha para ver.`, `Los proyectos de Holafly y Nubank aún son confidenciales. Escribe la contraseña para verlos.`],
+  [`No password?`, `Sem senha?`, `¿Sin contraseña?`],
+  [`Ask me`, `Me peça`, `Pídemela`],
+  [`Checking…`, `Verificando…`, `Verificando…`],
+  [`Wrong password. Try again.`, `Senha errada. Tente de novo.`, `Contraseña incorrecta. Inténtalo de nuevo.`],
+  [`Unlocked`, `Desbloqueado`, `Desbloqueado`],
   [`iF Design Award ✦ Finalist ✦ Nominee ✦`, `iF Design Award ✦ Finalista ✦ Indicado ✦`, `iF Design Award ✦ Finalista ✦ Nominado ✦`],
   ];
   const D = { pt: {}, es: {} };

@@ -42,8 +42,26 @@ export default async (request, context) => {
   const token = pass ? await tokenFor(pass) : "";
 
   const isProto = url.pathname.startsWith("/protos/");   // the live prototypes inside the case iPhones
+  const open = !!token && sameString(readCookie(request, COOKIE), token);
 
-  if (token && sameString(readCookie(request, COOKIE), token)) {
+  // the home asks whether the cases are open ("ready" says only whether a password is configured on Netlify)
+  // and unlocks them in place, without leaving the page
+  if (url.pathname === "/_case/status" || url.pathname === "/_case/unlock") {
+    const json = (body, status, extra = {}) => new Response(JSON.stringify(body), {
+      status, headers: { "content-type": "application/json", "cache-control": "no-store", "x-robots-tag": "noindex", ...extra },
+    });
+    if (url.pathname === "/_case/status") return json({ open, ready: !!token }, 200);
+    if (request.method !== "POST") return json({ open }, 405);
+    const form = await request.formData().catch(() => null);
+    const typed = String((form && form.get("password")) || "");
+    if (token && typed && sameString(await tokenFor(typed), token)) {
+      return json({ open: true }, 200, { "set-cookie": `${COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${TWO_WEEKS}` });
+    }
+    await new Promise((r) => setTimeout(r, 700));      // slow down guessing
+    return json({ open: false, ready: !!token }, 401);
+  }
+
+  if (open) {
     const res = await context.next();
     res.headers.set("cache-control", isProto ? "private, max-age=3600" : "private, no-store");
     return res;
@@ -73,5 +91,5 @@ export default async (request, context) => {
 };
 
 export const config = {
-  path: ["/holafly", "/holafly.html", "/nubank", "/nubank.html", "/xp", "/xp.html", "/protos/*"],
+  path: ["/holafly", "/holafly.html", "/nubank", "/nubank.html", "/xp", "/xp.html", "/protos/*", "/_case/status", "/_case/unlock"],
 };
